@@ -4,10 +4,12 @@ Each exhibit shows how a programmer in one language would build a useful calcula
 
 ## Language checklist
 
-These 135 candidates include historical dialects and programmable calculator languages. The ticks show potential Linux implementations based on documentation. The museum has yet to build and test them.
+These 135 candidates include historical dialects and programmable calculator languages. Ticks identify documented implementation options for Linux. They do not certify a working calculator.
 
-- **✓** The language can use its usual runtime, libraries or bindings. A CLI accepts expressions from the command line or standard input. A GUI provides interactive graphical controls, including a hand-drawn keypad. A text-only terminal form by itself earns neither tick.
-- **✓†** The proposed interface uses an additional host or helper, such as a browser, editor, GTK-server, compatibility layer or emulator.
+**GUI means a Linux desktop interface.** Count interactive desktop widgets and hand-drawn controls. Exclude pages in a browser, local web servers serving the interface, offline web apps and browser engines embedded in a desktop window. A graphical editor or database viewer alone does not qualify.
+
+- **✓** The language can use its usual runtime, libraries or bindings. A CLI accepts input from the command line or standard input. A text-only terminal form by itself earns neither tick.
+- **✓†** The proposed interface uses an additional host or helper, such as the `sqlite3` client, an editor, GTK-server, a compatibility layer or an emulator. The same desktop rule applies to these GUIs.
 - **—** No suitable route identified so far.
 
 Keep the calculator logic, input handling and interface behavior in the featured language. An existing toolkit or compiler can be implemented in another language. Avoid a custom front end in a second language or a shared calculator engine.
@@ -39,7 +41,7 @@ Keep the calculator logic, input handling and interface behavior in the featured
 | CLIPS | ✓ | ✓ |
 | Clojure | ✓ | ✓ |
 | COBOL | ✓ | ✓† |
-| CoffeeScript | ✓ | ✓† |
+| CoffeeScript | ✓ | ✓ |
 | Common Lisp | ✓ | ✓ |
 | Crystal | ✓ | ✓ |
 | D | ✓ | ✓ |
@@ -48,7 +50,7 @@ Keep the calculator logic, input handling and interface behavior in the featured
 | Dylan | ✓ | ✓ |
 | Eiffel | ✓ | ✓ |
 | Elixir | ✓ | ✓ |
-| Elm | ✓ | ✓† |
+| Elm | ✓ | — |
 | Emacs Lisp | ✓ | ✓† |
 | Erlang | ✓ | ✓ |
 | F# | ✓ | ✓ |
@@ -61,7 +63,7 @@ Keep the calculator logic, input handling and interface behavior in the featured
 | Gleam | ✓ | ✓† |
 | Go | ✓ | ✓ |
 | Groovy | ✓ | ✓ |
-| Hack | ✓ | ✓† |
+| Hack | ✓ | — |
 | Hare | ✓ | ✓ |
 | Haskell | ✓ | ✓ |
 | Haxe | ✓ | ✓ |
@@ -73,7 +75,7 @@ Keep the calculator logic, input handling and interface behavior in the featured
 | Java | ✓ | ✓ |
 | JavaScript | ✓ | ✓ |
 | Julia | ✓ | ✓ |
-| K | ✓ | ✓† |
+| K | ✓ | — |
 | KornShell | ✓ | ✓† |
 | Kotlin | ✓ | ✓ |
 | LabVIEW (G) | — | ✓ |
@@ -107,9 +109,9 @@ Keep the calculator logic, input handling and interface behavior in the featured
 | Processing (Java mode) | — | ✓ |
 | Prolog | ✓ | ✓ |
 | PureBasic | ✓ | ✓ |
-| PureScript | ✓ | ✓† |
+| PureScript | ✓ | ✓ |
 | Python | ✓ | ✓ |
-| q | ✓ | ✓† |
+| q | ✓ | — |
 | R | ✓ | ✓ |
 | Racket | ✓ | ✓ |
 | Raku | ✓ | ✓ |
@@ -126,9 +128,9 @@ Keep the calculator logic, input handling and interface behavior in the featured
 | Shell (POSIX sh) | ✓ | ✓† |
 | Simula 67 | ✓ | — |
 | Smalltalk | ✓ | ✓ |
-| Snap! | — | ✓† |
+| Snap! | — | — |
 | SNOBOL4 | ✓ | — |
-| SQL (SQLite dialect) | ✓† | ✓† |
+| SQL (SQLite dialect) | ✓† | — |
 | Standard ML | ✓ | ✓ |
 | Stata | ✓ | ✓† |
 | Swift | ✓ | ✓ |
@@ -165,9 +167,9 @@ Each entry names a starting point. Some require older libraries, a particular CP
   https://www.algol60.org/3translators.htm
 - **ALGOL 68** — Algol 68 Genie.
   https://algol68genie.nl/en/algol-68-genie/
-- **APL** — GNU APL for the terminal. Dyalog HTMLRenderer on x86-64 Linux can dispatch form submissions to APL code.
+- **APL** — GNU APL for the terminal. Its `⎕GTK` system function drives GTK 3 widgets through a separate process. Handle events in APL.
   https://packages.debian.org/unstable/main/apl
-  https://docs.dyalog.com/21.0/object-reference/objects/htmlrenderer/
+  https://fossies.org/linux/apl/HOWTOs/Quad-GTK.html
 - **Assembly (x86-64)** — NASM with Linux system calls and X11. Draw the keypad and handle X events directly.
   https://github.com/isene/chasm
 - **AWK** — GNU awk and GTK-server.
@@ -209,8 +211,9 @@ Each entry names a starting point. Some require older libraries, a particular CP
   https://github.com/clj-commons/seesaw
 - **COBOL** — GnuCOBOL with GTK-server. SCREEN SECTION alone is a terminal interface.
   https://gnucobol.sourceforge.io/faq/gcfaq.html
-- **CoffeeScript** — CoffeeScript CLI and compiled browser code.
+- **CoffeeScript** — Compile CoffeeScript for Node.js. Use NodeGui's Qt widgets and write the event handlers in CoffeeScript.
   https://coffeescript.org/
+  https://docs.nodegui.org/docs/guides/tutorial/
 - **Common Lisp** — SBCL with McCLIM.
   https://mcclim.common-lisp.dev/main.html
 - **Crystal** — Crystal with `gtk4.cr`.
@@ -233,7 +236,7 @@ Each entry names a starting point. Some require older libraries, a particular CP
   https://www.eiffel.org/resources/libraries/eiffelvision2
 - **Elixir** — Elixir and Erlang/OTP’s wx binding.
   https://github.com/ijcd/wx_widgets
-- **Elm** — elm-pages scripts with CLI options and an Elm browser application.
+- **Elm** — Use elm-pages scripts with CLI options. The Elm browser interface falls outside the desktop scope.
   https://elm-pages.com/blog/introducing-v3/
   https://guide.elm-lang.org/architecture/
 - **Emacs Lisp** — Emacs batch mode and interactive controls in a graphical Emacs frame.
@@ -256,13 +259,14 @@ Each entry names a starting point. Some require older libraries, a particular CP
   https://gambaswiki.org/wiki
 - **GDScript** — Godot in headless script mode and Godot Control nodes.
   https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html
-- **Gleam** — Gleam CLI and Lustre in the browser.
-  https://hexdocs.pm/lustre/
+- **Gleam** — Gleam CLI and Plushie. Gleam defines the widgets and handles events. A separate Iced renderer draws the desktop window.
+  https://gleam.run/command-line-reference/
+  https://plushie-gleam.hexdocs.pm/0.4.0/index.html
 - **Go** — Go and Fyne.
   https://docs.fyne.io/
 - **Groovy** — Groovy on the JVM with SwingBuilder.
   https://docs.groovy-lang.org/latest/html/gapi/groovy/swing/SwingBuilder.html
-- **Hack** — HHVM command-line mode and XHP forms generated in Hack.
+- **Hack** — HHVM command-line mode. XHP produces HTML forms, which do not qualify.
   https://docs.hhvm.com/hhvm/basic-usage/command-line/
   https://docs.hhvm.com/hack/XHP/introduction/
 - **Hare** — Hare with hare-raylib.
@@ -296,9 +300,10 @@ Each entry names a starting point. Some require older libraries, a particular CP
 <details>
 <summary>K–O</summary>
 
-- **K** — The oK terminal interpreter and iKe’s mouse and drawing callbacks in a browser.
+- **K** — Use the oK terminal interpreter. The iKe canvas runs in a browser. Older K3 had a built-in GUI, but a usable Linux distribution with that GUI remains unconfirmed.
   https://github.com/johnearnest/ok
   https://beyondloom.com/ok/docs/ikeManual.html
+  https://forum.kx.com/t/cant-run-k-code-from-nsl-com-k-n00b-warning/12142
 - **KornShell** — ksh93 and GTK-server.
   https://www.gtk-server.org/intro.html
 - **Kotlin** — Kotlin/JVM and Compose Multiplatform for desktop.
@@ -319,8 +324,9 @@ Each entry names a starting point. Some require older libraries, a particular CP
   https://docs.yottadb.com/ProgrammersGuide/langfeat.html
 - **Maple** — Command-line Maple and interactive Maplets.
   https://www.maplesoft.com/support/help/maple/view.aspx?path=Maplets%2FElements%2FButton
-- **MATLAB** — Batch mode and programmatic UI components or App Designer.
-  https://www.mathworks.com/products/matlab/app-designer.html
+- **MATLAB** — Use batch mode for the CLI. On a release with Java support, create Swing controls through MATLAB's Java interface and implement callbacks in MATLAB.
+  https://www.mathworks.com/help/matlab/ref/matlablinux.html
+  https://www.mathworks.com/matlabcentral/answers/93642-how-do-i-create-listeners-for-my-java-gui-in-matlab
 - **Maxima** — Maxima batch files. A worksheet displaying output in wxMaxima alone would not qualify as a calculator GUI.
   https://maxima.sourceforge.io/
 - **Mercury** — Mercury compiler and the standard I/O module.
@@ -371,11 +377,12 @@ Each entry names a starting point. Some require older libraries, a particular CP
   https://www.swi-prolog.org/packages/xpce/index.md
 - **PureBasic** — PureBasic console and window libraries.
   https://www.purebasic.com/
-- **PureScript** — Node.js target and Halogen in the browser.
-  https://github.com/purescript-halogen/purescript-halogen
+- **PureScript** — Node.js for the CLI. Use the PureScript GJS bindings for GTK 4 controls on the GNOME desktop.
+  https://github.com/purescript-contrib/purescript-optparse
+  https://github.com/purescript-gjs/purescript-gjs
 - **Python** — Python 3 with tkinter.
   https://docs.python.org/3/library/tkinter.html
-- **q** — q terminal and browser forms handled by q HTTP callbacks.
+- **q** — Use the q terminal. HTTP callbacks can serve a page but do not supply desktop widgets.
   https://code.kx.com/kdb-x/how_to/general_guidance/use-the-q-terminal.html
   https://code.kx.com/q/ref/dotz/
 - **R** — Rscript and the tcltk package.
@@ -403,8 +410,9 @@ Each entry names a starting point. Some require older libraries, a particular CP
   https://www.gtk.org/docs/language-bindings/
 - **Scilab** — Scilab CLI and uicontrol.
   https://help.scilab.org/docs/2025.0.0/en_US/uicontrol.html
-- **Scratch** — Sprites as keys and variables for the display in the Scratch player.
-  https://scratch.mit.edu/about
+- **Scratch** — Use the Linux Scratch 1.4 environment running on Squeak. Draw the keys with sprites and use variables for the display.
+  https://packages.debian.org/bookworm/scratch
+  https://packages.debian.org/bookworm/squeak-vm
 - **Shell (POSIX sh)** — An ash implementation and GTK-server. Use fixed-point arithmetic.
   https://www.gtk-server.org/intro.html
 - **Simula 67** — A Simula 67 compiler. A graphical IDE does not establish GUI support in the target language.
@@ -412,11 +420,12 @@ Each entry names a starting point. Some require older libraries, a particular CP
 - **Smalltalk** — Pharo headless scripts and Spec 2 in the Pharo image.
   https://get.pharo.org/
   https://books.pharo.org/BuildingApplicationsWithSpec/book/2024-10-26-Spec2.pdf#page=9
-- **Snap!** — A keypad built from blocks in the browser player.
-  https://snap.berkeley.edu/about
+- **Snap!** — Retained for historical coverage. The documented offline options still use a browser engine. Neither a CLI nor a qualifying desktop player was identified.
+  https://snap.berkeley.edu/offline
 - **SNOBOL4** — CSNOBOL4 for pattern-driven expression parsing.
   https://www.regressive.org/snobol4/csnobol4/
-- **SQL (SQLite dialect)** — SQL in the sqlite3 shell with math functions enabled. Use SQLPage for a browser form defined in SQL.
+- **SQL (SQLite dialect)** — CLI only. Use the `sqlite3` shell to bind input parameters and run SQL expressions with SQLite's math functions enabled. SQLPage serves web pages. A query editor's own controls do not give SQL a desktop calculator interface.
+  https://www.sqlite.org/cli.html
   https://www.sqlite.org/lang_mathfunc.html
   https://github.com/sqlpage/SQLPage
 - **Standard ML** — Poly/ML or MLton with the Giraffe GTK library.
@@ -435,8 +444,8 @@ Each entry names a starting point. Some require older libraries, a particular CP
   https://tkdocs.com/tutorial/
 - **TI-BASIC** — A calculator program that draws its own screen and handles keys in TilEm.
   https://packages.debian.org/bookworm/tilem
-- **TypeScript** — Run the compiled CLI with Node.js and the desktop version with Electron. Author the event handlers in TypeScript.
-  https://www.electronjs.org/
+- **TypeScript** — Node.js for the CLI and NodeGui for Qt desktop widgets. Keep the callbacks in TypeScript.
+  https://docs.nodegui.org/docs/guides/tutorial/
 - **Uiua** — Uiua CLI with the experimental rayua bindings.
   https://github.com/raysan5/raylib/blob/master/BINDINGS.md
 - **Unicon** — Unicon with integrated graphics and widgets.
