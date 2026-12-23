@@ -4,7 +4,7 @@ The museum honors programmers by preserving how they wrote useful software. As A
 
 **Start with Linux.** Aim for a command-line and a desktop scientific calculator wherever the language supports them. A terminal-only exhibit or a period GUI with rough edges still belongs in the collection. Later targets are macOS, Windows, FreeBSD, OpenBSD, NetBSD and DragonFly BSD. This survey makes no compatibility claims for those ports.
 
-**No browser GUIs.** The calculator must draw its interface with desktop widgets or graphics. This excludes browser tabs, localhost web pages, offline web apps and embedded browsers such as Electron or a WebView. Desktop helpers, emulators and older graphical runtimes still qualify when the calculator uses their own controls or drawing facilities.
+**Electron counts as a desktop GUI.** The distinction is how the visitor runs the calculator. A desktop application can own its window and render the controls with Chromium, a WebView, a widget toolkit or custom graphics. A page that visitors open in a separate browser falls outside the collection, even if it works offline or runs on localhost.
 
 ## Findings and evidence
 
@@ -20,29 +20,29 @@ The 2026-12-24 survey covers **135 candidates**. The count includes historical d
 
 | Routes identified | No extra host or helper | Uses a host or helper | Total |
 | --- | ---: | ---: | ---: |
-| CLI and desktop GUI | 83 | 20 | 103 |
-| CLI only | 20 | 2 | 22 |
-| Desktop GUI only | 2 | 7 | 9 |
-| **Candidates with a route** | **105** | **29** | **134** |
+| CLI and desktop GUI | 83 | 21 | 104 |
+| CLI only | 19 | 2 | 21 |
+| Desktop GUI only | 2 | 8 | 10 |
+| **Candidates with a route** | **104** | **31** | **135** |
 
-That gives **125 CLI candidates** and **112 desktop GUI candidates**. Snap! remains in the checklist with two dashes. Its offline player still requires a browser, and no CLI was identified. Compilers, runtimes and library bindings count as part of the language ecosystem. A dagger marks an additional host or helper.
+That gives **125 CLI candidates** and **114 desktop GUI candidates**. Compilers, runtimes and library bindings count as part of the language ecosystem. A dagger marks an additional host or helper.
 
-The checklist contains 157 source references across 138 distinct URLs. Every row has a matching toolchain note and at least one source. Some sources describe an interpreter or a graphical library. A tick records a plausible route to an exhibit. A dash leaves that route open for further research. Neither mark reports a completed calculator build.
+The checklist contains 162 source references across 143 distinct URLs. Every row has a matching toolchain note and at least one source. Some sources describe an interpreter or a graphical library. A tick records a plausible route to an exhibit. A dash leaves that route open for further research. Neither mark reports a completed calculator build.
 
 ### Desktop reassessment
 
-**SQL is CLI-only.** The SQLite shell can bind operands and run a SQL calculator with math functions enabled. SQLPage renders forms in a browser even when the server runs locally. No Linux desktop toolkit was identified that lets SQLite SQL define the keypad and handle its events. A database viewer or a custom GUI written in another language would not meet the museum's criteria.
+**SQL is CLI-only in this survey.** The SQLite shell can bind operands and run a SQL calculator with math functions enabled. SQLPage serves a web page and supplies no desktop window on its own. Writing a custom Electron front end in JavaScript for this exhibit would break the single-language rule.
 
-The review removed six GUI ticks. The language notes in `LANGUAGES.md` give the evidence for each decision.
+The language notes in `LANGUAGES.md` give the evidence for each decision.
 
 | Finding | Languages |
 | --- | --- |
-| Keep only the CLI route | Elm, Hack, K, q and SQL |
-| No qualifying interface identified | Snap! |
+| Keep only the CLI route | Hack, K, q and SQL |
+| Use a desktop application with an embedded renderer | JavaScript and TypeScript with Electron, Snap! with Snap!Desktop, Elm with NW.js |
 | Use desktop widgets through GTK or Qt | APL with `⎕GTK`, CoffeeScript and TypeScript with NodeGui, PureScript with GJS |
 | Use a dedicated desktop renderer or runtime | Gleam with Plushie, MATLAB with Swing, Scratch 1.4 with Squeak |
 
-Electron uses Chromium to render its windows. NodeGui uses Qt widgets directly. JavaScript and languages that compile to it can therefore qualify when the chosen toolkit draws a desktop interface.
+Electron creates desktop windows and uses Chromium to render their contents. NodeGui uses Qt widgets directly. Both qualify for the JavaScript and TypeScript exhibits.
 
 - https://www.electronjs.org/docs/latest/tutorial/process-model
 - https://docs.nodegui.org/docs/guides/tutorial/
