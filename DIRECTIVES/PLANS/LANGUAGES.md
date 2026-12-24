@@ -1,6 +1,6 @@
 # Scientific calculators for Linux
 
-Each exhibit shows how a programmer in one language would build a useful calculator. A Forth version can expose its stack, an APL version can calculate across a whole array, and a Smalltalk version can let visitors inspect a button while it runs.
+**Choose for character.** Visitors should recognize a programming tradition in the way the calculator looks and responds. Start with the language's signature framework, library or environment for the era on display. See [the museum brief](README.md#character).
 
 ## Language checklist
 
@@ -154,7 +154,7 @@ Keep the calculator logic, input handling and interface behavior in the featured
 
 ## Linux tools and sources
 
-Each entry names a starting point. Some require older libraries, a particular CPU, commercial software or calculator firmware. The links document tools and examples. They do not establish that a complete scientific calculator already exists.
+Each entry gives evidence for a possible implementation. The final design choice depends on the character of the exhibit. Some options require older libraries, a particular CPU, commercial software or calculator firmware.
 
 <details>
 <summary>A–D</summary>

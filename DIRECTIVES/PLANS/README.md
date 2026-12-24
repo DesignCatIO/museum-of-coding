@@ -1,6 +1,25 @@
 # Digital Museum of Code · Scientific calculators
 
-The museum honors programmers by preserving how they wrote useful software. As AI changes how people write and read code, visitors should be able to run a calculator, open its source and see how programmers working in different languages approached the same problem.
+## Character
+
+This is an art project, a digital museum of software. The calculator is a familiar object that visitors can pick up and use. **The UI expresses the character of the language, its tools and the people who built software with them.** We want the whole range, from elegant to goofy.
+
+As AI changes how people write and read code, we want to preserve the small decisions programmers made by hand. Visitors can run the software, then open its source and find those decisions.
+
+Put two working calculators side by side. On one, a raised Tk key sinks under the pointer and the answer appears in a recessed display. On the other, a Visual Basic 6 form has a tight grid of gray buttons, a little frame around the angle options and a heavy border around the default button. The visitor can feel the difference before reading a line of code.
+
+The calculator still has to work. In degree mode, the sine of 30 degrees is 0.5 in every exhibit that supports it. The pleasure is in how you choose the mode, enter the number, operate the control and see the answer. An incorrect result, a lost keystroke or an unreadable display is a bug.
+
+### Choosing the tools
+
+1. **Choose a language in its time.** Start with the framework, library or programming environment that programmers from that community would recognize. When several traditions fit, pick one and explain the choice. A modern release and a historical dialect can deserve different treatments.
+2. **Let the toolkit show.** Keep its controls, layout conventions, typography, keyboard habits and feedback. A clunky Windows 95–era form is welcome. A modern toolkit can look modern. Give each its own face and resist applying a house theme across the collection.
+3. **Find character in use.** Look at what happens when a visitor presses a key, corrects a mistake or recalls a result. In a CLI, the prompt, spacing, number formatting and rhythm of the session do this work. A language logo alone tells us very little.
+4. **Keep the scope modest.** Make a good, dependable scientific calculator. Spend the extra effort on the details that make this version unmistakable. A feature belongs when it helps someone calculate or reveals something about the software.
+
+When reviewing an exhibit, cover its title. What can a visitor see, hear or do that gives away the toolkit or the era? Open the source afterward to show how the programmer made that happen.
+
+### Platforms
 
 **Start with Linux.** Aim for a command-line and a desktop scientific calculator wherever the language supports them. A terminal-only exhibit or a period GUI with rough edges still belongs in the collection. Later targets are macOS, Windows, FreeBSD, OpenBSD, NetBSD and DragonFly BSD. This survey makes no compatibility claims for those ports.
 
@@ -17,6 +36,8 @@ The museum honors programmers by preserving how they wrote useful software. As A
 ### Linux feasibility survey
 
 The 2026-12-24 survey covers **135 candidates**. The count includes historical dialects, visual languages and programmable calculator languages. Separate entries preserve differences such as ISO Pascal versus Object Pascal, and FORTRAN 77 versus modern Fortran.
+
+The survey answers what can run on Linux. A tick leaves the artistic choice open. If a historical toolkit needs a compatible runtime, identify both. A convenient binding can establish feasibility without being the best way to represent a language.
 
 | Routes identified | No extra host or helper | Uses a host or helper | Total |
 | --- | ---: | ---: | ---: |
@@ -55,10 +76,8 @@ Bash and Zenity displayed the correct results for 0!, 1!, 5!, 10! and 20! on a p
 
 - Write the parser, calculator state, math operations and interface behavior in the featured language. Use its normal math libraries, idioms and tools.
 - Use existing bindings and GUI toolkits. For example, a Fortran program can create GTK widgets through gtk-fortran. Keep the event handlers in Fortran.
-- Share specifications, input examples and expected answers across exhibits. Give each language its own implementation. A shared calculation engine or a hand-written second-language front end would hide much of the work on display.
+- Share mathematical expectations and examples. Give each language its own implementation and interface. A shared calculation engine or a hand-written second-language front end would hide much of the work on display.
 - Record limitations alongside the source. Include dependencies such as an older toolkit, a particular CPU, commercial software or firmware. Distinguish a graphical keypad from a text interface running inside a terminal window.
-
-One way to make the differences visible is to follow a single calculation through the program. A Forth exhibit could show its operand stack as the visitor enters `3 4 +`. APL could apply the operation to a whole array. In Smalltalk, visitors could inspect a live button and follow its message to the calculator.
 
 ## How the candidate list was assembled
 
