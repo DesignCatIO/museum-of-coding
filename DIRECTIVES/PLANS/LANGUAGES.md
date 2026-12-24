@@ -1,6 +1,6 @@
 # Scientific calculators for Linux
 
-**Choose for character.** Visitors should recognize a programming tradition in the way the calculator looks and responds. Start with the language's signature framework, library or environment for the era on display. See [the museum brief](README.md#character).
+**Choose for character.** Let the calculator's appearance and behavior express its language's programming culture. Pick its signature framework, library or environment for the chosen era. Plan and implement [one independent calculator at a time](README.md#repository-and-build-plan).
 
 ## Language checklist
 
@@ -154,7 +154,7 @@ Keep the calculator logic, input handling and interface behavior in the featured
 
 ## Linux tools and sources
 
-Each entry gives evidence for a possible implementation. The final design choice depends on the character of the exhibit. Some options require older libraries, a particular CPU, commercial software or calculator firmware.
+Each entry gives evidence for a possible implementation. The final design choice depends on the character of the language and its tools. Some options require older libraries, a particular CPU, commercial software or calculator firmware.
 
 <details>
 <summary>A–D</summary>
@@ -222,7 +222,7 @@ Each entry gives evidence for a possible implementation. The final design choice
   https://www.gtk.org/docs/language-bindings/
 - **Dart** — Dart CLI and Flutter desktop for Linux.
   https://docs.flutter.dev/platform-integration/desktop
-- **dc** — GNU dc macros. The stack and registers are part of the exhibit. Implement missing scientific functions as macros.
+- **dc** — GNU dc macros. Show the stack and registers in the terminal. Implement missing scientific functions as macros.
   https://manpages.debian.org/trixie/dc/dc.1.en.html
 - **Dylan** — Open Dylan and the GTK backend of DUIM.
   https://package.opendylan.org/opendylan/hacker-guide/duim/index.html

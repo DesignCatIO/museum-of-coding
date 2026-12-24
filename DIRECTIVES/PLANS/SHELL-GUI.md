@@ -10,11 +10,11 @@ The two windows below came from a Bash script running on Linux. Zenity returned 
 
 ## Choosing a shell GUI
 
-| Tool | What the shell can control | Use in this exhibit | Evidence |
+| Tool | What the shell can control | Use in a Bash calculator | Evidence |
 | --- | --- | --- | --- |
 | Zenity | Standard GTK dialogs, sliders and messages | Demonstrate one operation at a time | Tested below |
 | YAD | Forms, buttons and tabbed dialogs | Try a keypad layout and test repeated input | Manual |
-| GTK-server | GTK widgets, events and updates over a text connection | First candidate for a persistent calculator window | Manual and upstream Bash examples |
+| GTK-server | GTK widgets, events and updates over a text connection | Possible persistent calculator window | Manual and upstream Bash examples |
 | KDialog | KDE input and message dialogs | Alternative for individual questions | KDE guide |
 | Xdialog | Traditional graphical dialog boxes | Historical desktop option | Project documentation |
 | dialog | Text boxes and menus in a terminal | Optional terminal UI | Manual |
@@ -34,7 +34,7 @@ GTK-server documents a text interface to GTK and lists Bash, KornShell, Zsh, C s
 
 For the first trial, press `2`, `+`, `3`, `=`, then clear and repeat in the same window. Check that closing the window also ends the helper.
 
-**Where the code belongs.** Bash should define the layout, interpret input, maintain state and do the math. Zenity, YAD or GTK-server can supply controls. A custom Python, C or JavaScript front end would move part of the exhibit out of Bash. Forwarding expressions to Python or `bc` would also hide the implementation visitors came to see.
+**Where the code belongs.** Bash should define the layout, interpret input, maintain state and do the math. Zenity, YAD or GTK-server can supply controls. Keep the character of a shell session in the prompts, history and printed results. A custom Python, C or JavaScript front end or a separate calculator engine would defeat the purpose of a Bash implementation.
 
 ## Reproduce the Bash experiment
 
