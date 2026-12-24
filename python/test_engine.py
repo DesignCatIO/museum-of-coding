@@ -11,6 +11,7 @@ class Arithmetic(unittest.TestCase):
             ("sqrt(3**2 + 4**2)", 5), ("2(1+3)(4-2)", 16), (".5π", math.pi / 2),
             ("1e-3 ÷ 2", .0005), ("5! + 0!", 121), ("80×25%", 20),
             ("log10(100) + ln(e)", 3), ("abs(-2)", 2), ("2sin(30)", 1),
+            ("3²%", 0.09), ("2²!", 24), ("2³²", 64), ("2²**3", 64),
         ]:
             with self.subTest(expression=expression):
                 self.assertAlmostEqual(evaluate(expression), expected)

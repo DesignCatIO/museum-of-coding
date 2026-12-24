@@ -22,7 +22,7 @@ SECOND = {"sin": "sin⁻¹", "cos": "cos⁻¹", "tan": "tan⁻¹", "log": "10ˣ"
 PREFIX = {"sin⁻¹": "asin", "cos⁻¹": "acos", "tan⁻¹": "atan", "√x": "sqrt",
           "10ˣ": "10**", "eˣ": "exp", "1/x": "1÷", "abs": "abs",
           **{name: name for name in ("sin", "cos", "tan", "log", "ln")}}
-INSERT = {"x²": "²", "x³": "**3", "xʸ": "**", "x!": "!"}
+INSERT = {"x²": "²", "x³": "³", "xʸ": "**", "x!": "!"}
 # Each face has a resting color, hover color, lower edge and text color.
 PALETTE = {
     "digit": ("#ffffff", "#f8fcff", "#cfd9e8", INK),
@@ -330,7 +330,7 @@ class Calculator(tk.Canvas):
         if self.entry.selection_present():
             start, end = self.entry.index("sel.first"), self.entry.index("sel.last")
         token = INSERT.get(key, key)
-        if keypad and key in ("e", "π", "Ans", "(") and start and text[start-1] in "0123456789)π!²%":
+        if keypad and key in ("e", "π", "Ans", "(") and start and text[start-1] in "0123456789)π!²³%":
             token = "×" + token
         if key in PREFIX or key == "±":
             if start == end:
@@ -401,7 +401,7 @@ def operand_start(text):
             if depth == 0:
                 func = re.search(r"[a-zA-Z]+$", text[:index])
                 return func.start() if func else index
-    match = re.search(r"(?:[0-9.]+(?:[Ee][+-]?[0-9]+)?|[A-Za-z]+|π)[²!%]*$", text)
+    match = re.search(r"(?:[0-9.]+(?:[Ee][+-]?[0-9]+)?|[A-Za-z]+|π)[²³!%]*$", text)
     return match.start() if match else len(text)
 
 

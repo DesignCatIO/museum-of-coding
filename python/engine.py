@@ -7,9 +7,10 @@ Number = int | float
 MAX_LENGTH = 256
 TOKEN = re.compile(r"(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[Ee][+-]?[0-9]+)?"
                    r"|log10|[a-z]+|\*\*|[^\s]")
-BINDING = {"+": 10, "-": 10, "*": 20, "/": 20, "**": 30, "!": 40, "%": 40}
+BINDING = {"+": 10, "-": 10, "*": 20, "/": 20, "**": 30,
+           "!": 40, "%": 40, "²": 40, "³": 40}
 SYMBOLS = str.maketrans({"×": "*", "÷": "/", "−": "-", "^": "**",
-                         "²": "**2", "√": "sqrt", "π": "π"})
+                         "√": "sqrt"})
 FUNCTIONS = {
     "sqrt": math.sqrt, "ln": math.log, "log": math.log10,
     "log10": math.log10, "exp": math.exp, "abs": abs,
@@ -126,7 +127,9 @@ class Parser:
                 break
             if not implicit:
                 self.take()
-            if op == "!":
+            if op in ("²", "³"):
+                value = checked(value ** (2 if op == "²" else 3))
+            elif op == "!":
                 if value < 0 or value > 170 or value != int(value):
                     raise CalculationError("Factorial needs an integer from 0 to 170")
                 value = math.factorial(int(value))
