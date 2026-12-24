@@ -1,6 +1,8 @@
 # Digital Museum of Code · Scientific calculators
 
-**Planning only.** One directory, one calculator codebase in its own programming language, one local build script. Implement the calculators one at a time. The repository itself is the digital museum of software. There is no gallery planned for this phase.
+One directory, one calculator codebase in its own programming language, one local build script. Implement the calculators one at a time. The repository itself is the digital museum of software. There is no gallery planned for this phase.
+
+**First calculator** · [PyCalc](../../python/README.md) is a Linux desktop scientific calculator written in Python with Tkinter. Its directory contains the source, build script, instructions and a screenshot.
 
 ## Character
 
@@ -36,12 +38,12 @@ Give each calculator its own top-level directory. The same codebase can offer bo
 
 ### Build one or build all
 
-The following names are proposed for the future build workflow. No build commands are implemented yet.
+The Python GUI builds locally with `./python/build.sh` and runs with `./python/bin/calc-gui` from the repository root. The root build command remains planned.
 
-| Action | Proposed behavior |
+| Action | Behavior |
 | --- | --- |
 | Run `./build.sh` inside one calculator directory | Its own script builds just that calculator, puts its runnable outputs in its local `bin/` and prints the paths. |
-| Run `./build all` at the repository root | Visit each implemented calculator directory in turn, run its local script there and collect the results in a terminal summary. |
+| Run `./build all` at the repository root (planned) | Visit each implemented calculator directory in turn, run its local script there and collect the results in a terminal summary. |
 | Try a calculator | Run a reported path directly. For example, a future `tcl/` project could produce `tcl/bin/calc-cli` and `tcl/bin/calc-gui`. |
 
 The root command only coordinates builds. It has no language-specific build logic and generates no code. If a toolchain is missing or a build fails, identify the affected directory, continue with the others and report the incomplete build at the end. Only list outputs produced or confirmed by successful builds.
