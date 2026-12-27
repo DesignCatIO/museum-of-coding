@@ -15,6 +15,8 @@ The build uses a POSIX shell, Zig 0.17.1, pkgconf 3.0.11 (providing `pkg-config`
 
 The first build needs HTTPS access to GitHub and Codeberg. Zig fetches DVUI 0.6.0-dev at commit `499b2d233c91831172cb688c20489eebcf7813fd`, with its content hash pinned in `build.zig.zon`. DVUI's manifest also fetches SDL2 sources and the translate-c tool, which pulls in Aro. Only the SDL3 backend is used. The launcher, package downloads and caches stay under this directory. Subsequent builds reuse them. The script uses two build jobs and prints the path of the installed executable.
 
+If Zig reports a Codeberg `ProtocolError` during dependency discovery, rerun the build after connectivity recovers. A machine with an existing successful build can also supply the pinned archives from `.zig-global-cache/p/`. Copy them to the same directory under the new project before rebuilding. Zig verifies package hashes during unpacking.
+
 ## Working with an expression
 
 Start in **DEG**. Type `sqrt(81)+sin(30)*5!` and press Enter. The answer is **69**. Type `/3` and press Enter again to get **23**. The operator starts a new expression with `Ans`, which holds the most recent successful answer at full working precision. Pressing Enter twice leaves a committed result unchanged.
