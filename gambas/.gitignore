@@ -1,0 +1,9 @@
+/bin/
+/.gambas/
+/.action/
+/.desc/
+/.settings
+/.startup
+/.gbc.*
+/*.gambas
+*~

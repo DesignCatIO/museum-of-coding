@@ -1,0 +1,415 @@
+# Gambas Form File 3.0
+
+{ Form Form
+  MoveScaled(0,0,130,71)
+  Text = "Meridian"
+  Resizable = False
+  Background = &HEBEFEF&
+  Foreground = &H153B43&
+  Font = Font["DejaVu Sans,10"]
+  { Mark Label
+    MoveScaled(3,2,6,6)
+    Background = &H006B69&
+    Foreground = &HFFFFFF&
+    Font = Font["DejaVu Sans,Bold,20"]
+    Alignment = Align.Center
+    Text = "∿"
+  }
+  { Heading Label
+    MoveScaled(11,2,22,6)
+    Font = Font["DejaVu Sans,Bold,16"]
+    Text = "Meridian"
+  }
+  { Subheading Label
+    MoveScaled(33,2,46,6)
+    Foreground = &H48666A&
+    Font = Font["DejaVu Sans Mono,10"]
+    Text = "SCIENTIFIC CALCULATOR"
+  }
+  { DisplayPanel Panel
+    MoveScaled(3,10,82,16)
+    Border = Border.Sunken
+    Background = &H10363C&
+    { UnitLabel Label
+      MoveScaled(2,1,8,4)
+      Foreground = &HFFCB77&
+      Font = Font["DejaVu Sans Mono,Bold,10"]
+      Text = "DEG"
+    }
+    { Formula Label
+      MoveScaled(10,1,69,4)
+      Foreground = &HA6E6DA&
+      Font = Font["DejaVu Sans Mono,10"]
+      Alignment = Align.Right
+    }
+    { Readout Label
+      MoveScaled(2,5,77,10)
+      Foreground = &HFFFFFF&
+      Font = Font["DejaVu Sans Mono,27"]
+      Alignment = Align.Right
+      Text = "0"
+    }
+  }
+  { AngleGroup Panel
+    MoveScaled(3,29,39,6)
+    { AngleLabel Label
+      MoveScaled(0,0,12,6)
+      Text = "Angle"
+      Font = Font["DejaVu Sans,Bold,10"]
+    }
+    { Degrees RadioButton Angle
+      MoveScaled(13,0,12,6)
+      Text = "DEG"
+      Tag = "DEG"
+    }
+    { Radians RadioButton Angle
+      MoveScaled(26,0,13,6)
+      Text = "RAD"
+      Tag = "RAD"
+    }
+  }
+  { SinKey Button Keypad
+    MoveScaled(3,36,9,6)
+    Background = &HDBE8E7&
+    Foreground = &H15535A&
+    Font = Font["DejaVu Sans,11"]
+    Text = "sin"
+    Tag = "sin"
+    ToolTip = "Sine"
+  }
+  { CosKey Button Keypad
+    MoveScaled(13,36,9,6)
+    Background = &HDBE8E7&
+    Foreground = &H15535A&
+    Font = Font["DejaVu Sans,11"]
+    Text = "cos"
+    Tag = "cos"
+    ToolTip = "Cosine"
+  }
+  { TanKey Button Keypad
+    MoveScaled(23,36,9,6)
+    Background = &HDBE8E7&
+    Foreground = &H15535A&
+    Font = Font["DejaVu Sans,11"]
+    Text = "tan"
+    Tag = "tan"
+    ToolTip = "Tangent"
+  }
+  { PowerKey Button Keypad
+    MoveScaled(33,36,9,6)
+    Background = &HDBE8E7&
+    Foreground = &H15535A&
+    Font = Font["DejaVu Sans,11"]
+    Text = "xʸ"
+    Tag = "^"
+    ToolTip = "Raise x to a power (^)"
+  }
+  { ArcSinKey Button Keypad
+    MoveScaled(3,43,9,6)
+    Background = &HDBE8E7&
+    Foreground = &H15535A&
+    Font = Font["DejaVu Sans,11"]
+    Text = "sin⁻¹"
+    Tag = "asin"
+    ToolTip = "Inverse sine"
+  }
+  { ArcCosKey Button Keypad
+    MoveScaled(13,43,9,6)
+    Background = &HDBE8E7&
+    Foreground = &H15535A&
+    Font = Font["DejaVu Sans,11"]
+    Text = "cos⁻¹"
+    Tag = "acos"
+    ToolTip = "Inverse cosine"
+  }
+  { ArcTanKey Button Keypad
+    MoveScaled(23,43,9,6)
+    Background = &HDBE8E7&
+    Foreground = &H15535A&
+    Font = Font["DejaVu Sans,11"]
+    Text = "tan⁻¹"
+    Tag = "atan"
+    ToolTip = "Inverse tangent"
+  }
+  { SquareKey Button Keypad
+    MoveScaled(33,43,9,6)
+    Background = &HDBE8E7&
+    Foreground = &H15535A&
+    Font = Font["DejaVu Sans,11"]
+    Text = "x²"
+    Tag = "square"
+    ToolTip = "Square"
+  }
+  { LnKey Button Keypad
+    MoveScaled(3,50,9,6)
+    Background = &HDBE8E7&
+    Foreground = &H15535A&
+    Font = Font["DejaVu Sans,11"]
+    Text = "ln"
+    Tag = "ln"
+    ToolTip = "Natural logarithm"
+  }
+  { LogKey Button Keypad
+    MoveScaled(13,50,9,6)
+    Background = &HDBE8E7&
+    Foreground = &H15535A&
+    Font = Font["DejaVu Sans,11"]
+    Text = "log₁₀"
+    Tag = "log"
+    ToolTip = "Base-10 logarithm"
+  }
+  { ExpKey Button Keypad
+    MoveScaled(23,50,9,6)
+    Background = &HDBE8E7&
+    Foreground = &H15535A&
+    Font = Font["DejaVu Sans,11"]
+    Text = "eˣ"
+    Tag = "exp"
+    ToolTip = "Exponential"
+  }
+  { RootKey Button Keypad
+    MoveScaled(33,50,9,6)
+    Background = &HDBE8E7&
+    Foreground = &H15535A&
+    Font = Font["DejaVu Sans,11"]
+    Text = "√x"
+    Tag = "sqrt"
+    ToolTip = "Square root"
+  }
+  { PiKey Button Keypad
+    MoveScaled(3,57,9,6)
+    Background = &HDBE8E7&
+    Foreground = &H15535A&
+    Font = Font["DejaVu Sans,11"]
+    Text = "π"
+    Tag = "pi"
+    ToolTip = "Pi"
+  }
+  { EulerKey Button Keypad
+    MoveScaled(13,57,9,6)
+    Background = &HDBE8E7&
+    Foreground = &H15535A&
+    Font = Font["DejaVu Sans,11"]
+    Text = "e"
+    Tag = "e"
+    ToolTip = "Euler’s number"
+  }
+  { FactorialKey Button Keypad
+    MoveScaled(23,57,9,6)
+    Background = &HDBE8E7&
+    Foreground = &H15535A&
+    Font = Font["DejaVu Sans,11"]
+    Text = "n!"
+    Tag = "n!"
+    ToolTip = "Factorial (0 to 69)"
+  }
+  { ReciprocalKey Button Keypad
+    MoveScaled(33,57,9,6)
+    Background = &HDBE8E7&
+    Foreground = &H15535A&
+    Font = Font["DejaVu Sans,11"]
+    Text = "1/x"
+    Tag = "1/x"
+    ToolTip = "Reciprocal"
+  }
+  { AllClearKey Button Keypad
+    MoveScaled(46,29,9,6)
+    Background = &HFFE1CA&
+    Foreground = &H8D371D&
+    Font = Font["DejaVu Sans,Bold,11"]
+    Text = "AC"
+    Tag = "AC"
+    ToolTip = "Clear operation (Esc)"
+  }
+  { EntryClearKey Button Keypad
+    MoveScaled(56,29,9,6)
+    Background = &HFFE1CA&
+    Foreground = &H8D371D&
+    Font = Font["DejaVu Sans,Bold,11"]
+    Text = "CE"
+    Tag = "CE"
+    ToolTip = "Clear entry (Delete)"
+  }
+  { BackKey Button Keypad
+    MoveScaled(66,29,9,6)
+    Background = &HFFE1CA&
+    Foreground = &H8D371D&
+    Font = Font["DejaVu Sans,Bold,11"]
+    Text = "⌫"
+    Tag = "back"
+    ToolTip = "Delete last digit (Backspace)"
+  }
+  { DivideKey Button Keypad
+    MoveScaled(76,29,9,6)
+    Background = &HAFDBD6&
+    Foreground = &H12343B&
+    Font = Font["DejaVu Sans,Bold,15"]
+    Text = "÷"
+    Tag = "/"
+  }
+  { SevenKey Button Keypad
+    MoveScaled(46,36,9,6)
+    Background = &HFFFFFF&
+    Foreground = &H12343B&
+    Font = Font["DejaVu Sans,13"]
+    Text = "7"
+    Tag = "7"
+  }
+  { EightKey Button Keypad
+    MoveScaled(56,36,9,6)
+    Background = &HFFFFFF&
+    Foreground = &H12343B&
+    Font = Font["DejaVu Sans,13"]
+    Text = "8"
+    Tag = "8"
+  }
+  { NineKey Button Keypad
+    MoveScaled(66,36,9,6)
+    Background = &HFFFFFF&
+    Foreground = &H12343B&
+    Font = Font["DejaVu Sans,13"]
+    Text = "9"
+    Tag = "9"
+  }
+  { TimesKey Button Keypad
+    MoveScaled(76,36,9,6)
+    Background = &HAFDBD6&
+    Foreground = &H12343B&
+    Font = Font["DejaVu Sans,Bold,15"]
+    Text = "×"
+    Tag = "*"
+  }
+  { FourKey Button Keypad
+    MoveScaled(46,43,9,6)
+    Background = &HFFFFFF&
+    Foreground = &H12343B&
+    Font = Font["DejaVu Sans,13"]
+    Text = "4"
+    Tag = "4"
+  }
+  { FiveKey Button Keypad
+    MoveScaled(56,43,9,6)
+    Background = &HFFFFFF&
+    Foreground = &H12343B&
+    Font = Font["DejaVu Sans,13"]
+    Text = "5"
+    Tag = "5"
+  }
+  { SixKey Button Keypad
+    MoveScaled(66,43,9,6)
+    Background = &HFFFFFF&
+    Foreground = &H12343B&
+    Font = Font["DejaVu Sans,13"]
+    Text = "6"
+    Tag = "6"
+  }
+  { MinusKey Button Keypad
+    MoveScaled(76,43,9,6)
+    Background = &HAFDBD6&
+    Foreground = &H12343B&
+    Font = Font["DejaVu Sans,Bold,15"]
+    Text = "−"
+    Tag = "-"
+  }
+  { OneKey Button Keypad
+    MoveScaled(46,50,9,6)
+    Background = &HFFFFFF&
+    Foreground = &H12343B&
+    Font = Font["DejaVu Sans,13"]
+    Text = "1"
+    Tag = "1"
+  }
+  { TwoKey Button Keypad
+    MoveScaled(56,50,9,6)
+    Background = &HFFFFFF&
+    Foreground = &H12343B&
+    Font = Font["DejaVu Sans,13"]
+    Text = "2"
+    Tag = "2"
+  }
+  { ThreeKey Button Keypad
+    MoveScaled(66,50,9,6)
+    Background = &HFFFFFF&
+    Foreground = &H12343B&
+    Font = Font["DejaVu Sans,13"]
+    Text = "3"
+    Tag = "3"
+  }
+  { PlusKey Button Keypad
+    MoveScaled(76,50,9,6)
+    Background = &HAFDBD6&
+    Foreground = &H12343B&
+    Font = Font["DejaVu Sans,Bold,15"]
+    Text = "+"
+    Tag = "+"
+  }
+  { SignKey Button Keypad
+    MoveScaled(46,57,9,6)
+    Background = &HFFFFFF&
+    Foreground = &H12343B&
+    Font = Font["DejaVu Sans,13"]
+    Text = "±"
+    Tag = "sign"
+    ToolTip = "Change sign (F9)"
+  }
+  { ZeroKey Button Keypad
+    MoveScaled(56,57,9,6)
+    Background = &HFFFFFF&
+    Foreground = &H12343B&
+    Font = Font["DejaVu Sans,13"]
+    Text = "0"
+    Tag = "0"
+  }
+  { PointKey Button Keypad
+    MoveScaled(66,57,9,6)
+    Background = &HFFFFFF&
+    Foreground = &H12343B&
+    Font = Font["DejaVu Sans,13"]
+    Text = "."
+    Tag = "."
+  }
+  { EqualsKey Button Keypad
+    MoveScaled(76,57,9,6)
+    Background = &H53C9BE&
+    Foreground = &H092C32&
+    Font = Font["DejaVu Sans,Bold,15"]
+    Text = "="
+    Tag = "="
+    ToolTip = "Calculate (Enter)"
+    Default = True
+  }
+  { TapeHeading Label
+    MoveScaled(88,10,22,5)
+    Text = "Receipt tape"
+    Font = Font["DejaVu Sans,Bold,11"]
+  }
+  { Tape ListBox
+    MoveScaled(88,17,39,41)
+    Font = Font["DejaVu Sans Mono,10"]
+    Background = &HFFFEF8&
+    Foreground = &H153B43&
+    Wrap = True
+    Grid = True
+    Highlight = True
+    ToolTip = "Double-click a row to recall the answer"
+  }
+  { ClearTape Button
+    MoveScaled(111,10,16,5)
+    Text = "Clear tape"
+    Enabled = False
+  }
+  { RecallHint Label
+    MoveScaled(88,58,39,6)
+    Font = Font["DejaVu Sans,9"]
+    Foreground = &H48666A&
+    Text = "Double-click to recall an answer"
+  }
+  { Status Label
+    MoveScaled(3,65,82,5)
+    Text = "Ready"
+  }
+  { Dismiss Button
+    MoveScaled(111,2,16,6)
+    Text = "Close"
+  }
+}

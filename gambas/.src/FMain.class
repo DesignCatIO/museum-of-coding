@@ -1,0 +1,98 @@
+' Gambas class file
+
+Private Answers As New Float[]
+
+Public Sub Form_Open()
+  Degrees.Value = True
+  RefreshDisplay()
+  EqualsKey.SetFocus()
+End
+
+Private Sub RefreshDisplay()
+  UnitLabel.Text = If(Engine.Radians, "RAD", "DEG")
+  Formula.Text = Engine.Prompt()
+  Readout.Text = Engine.Readout()
+  Me.Text = "Meridian  ·  " & UnitLabel.Text & "  ·  " & Readout.Text
+  If Engine.Issue Then
+    Status.Foreground = &HA33116&
+    Status.Text = Engine.Issue & "   ·   CE to correct"
+    Me.Text &= "  ·  " & Engine.Issue
+  Else
+    Status.Foreground = &H275960&
+    If Engine.Pending Then
+      Status.Text = "Operation pending    " & Engine.Prompt()
+    Else If Engine.Receipt Then
+      Status.Text = "Result added to tape"
+    Else
+      Status.Text = "Ready"
+    Endif
+  Endif
+End
+
+Private Sub ProcessKey(s As String)
+  Engine.Press(s)
+  If Engine.Receipt Then
+    Answers.Add(Engine.Value, 0)
+    Tape.Add(Engine.Receipt & "  =  " & Engine.Readout(), 0)
+    If Answers.Count > 100 Then
+      Answers.Remove(100)
+      Tape.Remove(100)
+    Endif
+    Tape.Index = 0
+    Tape.Scroll(0, 0)
+    ClearTape.Enabled = True
+  Endif
+  RefreshDisplay()
+End
+
+Public Sub Keypad_Click()
+  ProcessKey(Last.Tag)
+End
+
+Public Sub Angle_Click()
+  If Not Last.Value Then Return
+  Engine.Radians = Last.Tag = "RAD"
+  RefreshDisplay()
+End
+
+Public Sub Tape_Activate()
+  If Tape.Index < 0 Then Return
+  Engine.Recall(Answers[Tape.Index])
+  RefreshDisplay()
+  Status.Text = "Answer recalled"
+  EqualsKey.SetFocus()
+End
+
+Public Sub ClearTape_Click()
+  Tape.Clear()
+  Answers.Clear()
+  ClearTape.Enabled = False
+  If Not Engine.Issue Then Status.Text = "Tape cleared"
+  EqualsKey.SetFocus()
+End
+
+Public Sub Dismiss_Click()
+  Me.Close()
+End
+
+Public Sub Form_KeyPress()
+  Dim s As String
+
+  If Key.Control Or Key.Alt Or Key.Meta Then Return
+  Select Case Key.Code
+    Case Key.Esc
+      s = "AC"
+    Case Key.Delete
+      s = "CE"
+    Case Key.Backspace
+      s = "back"
+    Case Key.F9
+      s = "sign"
+    Case Else
+      s = Key.Text
+      If Len(s) <> 1 Or If Not InStr("0123456789.,+-*/^=", s) Then Return
+      If s = "," Then s = "."
+  End Select
+  Stop Event
+  ProcessKey(s)
+End
