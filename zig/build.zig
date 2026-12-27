@@ -24,7 +24,7 @@ pub fn build(b: *std.Build) void {
     exe.root_module.addImport("dvui", ui.module("dvui_sdl3"));
     b.installArtifact(exe);
     const tests = b.addTest(.{ .root_module = b.createModule(.{
-        .root_source_file = b.path("src/calc.zig"),
+        .root_source_file = b.path("src/session.zig"),
         .target = target,
         .optimize = .Debug,
     }) });
