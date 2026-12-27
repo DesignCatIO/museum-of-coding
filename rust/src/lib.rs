@@ -1,5 +1,7 @@
 //! The evaluator uses character offsets throughout, matching egui's cursor indices.
 
+pub mod session;
+
 use std::f64::consts::{E, FRAC_PI_2, PI};
 use std::ops::Range;
 
