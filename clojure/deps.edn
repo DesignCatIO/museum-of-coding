@@ -1,0 +1,6 @@
+{:paths ["src"]
+ :aliases {:test {:extra-paths ["test"] :main-opts ["-m" "tape.test-runner"]}}
+ :mvn/local-repo ".m2"
+ :mvn/repos {"central" {:url "https://repo.maven.apache.org/maven2/"}}
+ :deps {org.clojure/clojure {:mvn/version "1.12.8"}
+        seesaw/seesaw {:mvn/version "1.5.0"}}}
