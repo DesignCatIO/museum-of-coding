@@ -50,4 +50,62 @@ foreach (string bad in new[] { "", "2 +", "(2 + 3", "1)", "()", "2..3", "1.0.1",
 Reject("tan(pi/2)", Angle.Radians);
 Reject("tan(-3*pi/2)", Angle.Radians);
 
+var desk = new DeskModel();
+Check(!desk.Store.CanExecute() && !desk.Recall.CanExecute(), "empty commands disabled");
+desk.Insert("8");
+desk.Store.Execute();
+desk.Registers[1].Select.Execute();
+desk.Insert("2");
+desk.Store.Execute();
+desk.Registers[0].Select.Execute();
+desk.Recall.Execute();
+desk.Insert("÷");
+desk.Registers[1].Select.Execute();
+desk.Recall.Execute();
+Check(desk.Expression == "(8)÷(2)" && desk.Display == "4", "preview recalled values");
+desk.Calculate.Execute();
+Check(desk.Answer == 4 && desk.Committed, "divide registers");
+desk.Forget.Execute();
+Check(!desk.Recall.CanExecute() && desk.Registers[0].Value == 8, "clear only Beta");
+desk.Edit("-2");
+desk.Store.Execute();
+desk.Recall.Execute();
+desk.Insert("^2");
+desk.Calculate.Execute();
+Check(desk.Answer == 4, "negative recall is atomic");
+foreach (string text in new[] { "1/0", "sqrt(-1)", "exp(1000)", "(1" })
+{
+    desk.Edit(text);
+    desk.Calculate.Execute();
+    Check(!desk.Committed && desk.Error != null && desk.Answer == 4 && desk.Expression == text &&
+        desk.Display == "—" && !desk.Store.CanExecute(), "failed calculation preserves answer");
+    desk.Edit("Ans");
+    desk.Calculate.Execute();
+    Check(desk.Error == null && desk.Display == "4", "recovered");
+}
+desk.Insert("1/3");
+desk.Calculate.Execute();
+Check(desk.Display == "0.333333333333", "display rounds");
+desk.Insert("*3");
+desk.Calculate.Execute();
+Check(desk.Answer == 1, "continue from full precision");
+desk.Insert("0");
+Check(desk.Expression == "0", "fresh digit");
+desk.Edit("sin(30)");
+desk.Calculate.Execute();
+Check(desk.Display == "0.5", "degree result");
+desk.SetMode(Angle.Radians);
+Check(!desk.Committed && desk.Display != "0.5", "mode change refreshes preview");
+desk.Edit("1+81");
+desk.Select(4, 2);
+desk.Insert("sqrt(");
+Check(desk.Display == "10", "wrap selection");
+desk.Backspace();
+desk.Calculate.Execute();
+Check(desk.Error != null, "missing parenthesis");
+desk.Insert(")");
+Check(desk.Error == null && desk.Display == "10", "corrected in place");
+desk.Clear.Execute();
+Check(desk.Expression == "" && Math.Abs(desk.Answer - .5) < 1e-12 && desk.Registers[1].Value == -2,
+    "clear preserves memory");
 Console.WriteLine($"Passed {count} checks.");

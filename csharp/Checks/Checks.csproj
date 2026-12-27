@@ -7,5 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Desktop/Calculation.cs" />
+    <Compile Include="../Desktop/DeskModel.cs" />
   </ItemGroup>
 </Project>
