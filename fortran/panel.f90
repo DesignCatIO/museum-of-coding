@@ -209,7 +209,7 @@ contains
 
         if (.not. state%committed) return
         if (gtk_editable_get_selection_bounds(entry, first, last) /= 0) return
-        if (gtk_editable_get_position(entry) < len(entry_text(entry))) return
+        if (gtk_editable_get_position(entry) < char_count(entry_text(entry))) return
         call gtk_editable_set_text(entry, continuation(token)//nul)
         call gtk_editable_set_position(entry, -1)
     end subroutine

@@ -44,6 +44,12 @@ program test_session
     panel%degrees = .true.
     call panel%submit("tan(90)")
     if (panel%committed .or. panel%error == "" .or. panel%count /= 1) error stop "DEG retry"
+    call panel%submit('−π×2÷2')
+    if (panel%ans /= -pi .or. panel%ledger(1)%text /= '-pi*2/2') error stop 'pasted mathematical symbols'
+    if (char_count('−π×2÷2') /= 6) error stop 'UTF-8 caret position'
+    call panel%edit()
+    call panel%submit(repeat('1',limit+1))
+    if (panel%error == '' .or. panel%ans /= -pi) error stop 'input cut off'
     print '(a)', 'Session tests passed'
 contains
     subroutine recovery(text)
