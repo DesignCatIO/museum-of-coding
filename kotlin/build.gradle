@@ -1,0 +1,26 @@
+plugins {
+    id 'org.jetbrains.kotlin.jvm' version '2.5.0'
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.5.0'
+    id 'org.jetbrains.compose' version '1.13.0'
+}
+
+repositories {
+    mavenCentral()
+    google()
+}
+
+dependencies {
+    implementation compose.desktop.currentOs
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// AndroidX and JetBrains publish different jars under the same file names.
+tasks.register('installArc', Sync) {
+    into layout.projectDirectory.dir('bin/lib')
+    from tasks.jar
+    configurations.runtimeClasspath.incoming.artifacts.artifacts.each { artifact ->
+        from(artifact.file) {
+            rename { name -> artifact.id.componentIdentifier.group + '-' + name }
+        }
+    }
+}
