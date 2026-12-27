@@ -1,0 +1,14 @@
+{
+  "name": "fold-scratchpad",
+  "version": "1.0.0",
+  "description": "Scientific scratchpad with a paper tape",
+  "private": true,
+  "main": "main.cjs",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "electron": "45.8.2"
+  }
+}
