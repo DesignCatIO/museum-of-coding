@@ -1,0 +1,3 @@
+/bin/
+*.beam
+erl_crash.dump
