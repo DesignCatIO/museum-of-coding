@@ -24,8 +24,8 @@ title() {
 }
 keys() { xdotool key --window "$window" --delay 100 "$@"; }
 drag() {
-    xdotool mousemove --window "$window" "$1" "$2" sleep .1 mousedown 1 sleep .15 \
-        mousemove --window "$window" "$3" "$4" sleep .12 mouseup 1 sleep .15
+    xdotool mousemove --window "$window" "$1" "$2" sleep .20 mousedown 1 sleep .35 \
+        mousemove --window "$window" "$3" "$4" sleep .25 mouseup 1 sleep .25
 }
 title 'DEG | 0 |'
 keys 6 0
@@ -46,13 +46,13 @@ title 'DEG | 3 |'
 keys 2 plus 3 asterisk 4 Return
 title 'DEG | 20 |'
 xdotool windowsize --sync "$window" 1360 1488
-sleep .25
+sleep .75
 drag 1200 690 1200 690
 title 'DEG | 0 |'
 drag 368 690 368 690
 title 'DEG | 1 |'
 xdotool windowsize --sync "$window" 544 596
-sleep .25
+sleep .75
 drag 480 276 480 276
 title 'DEG | 0 |'
 xdotool keydown --window "$window" q
