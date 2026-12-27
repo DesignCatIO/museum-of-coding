@@ -6,21 +6,31 @@ function Calculator.new()
     return setmetatable({value = 0, mode = "DEG"}, Calculator)
 end
 
+-- In these operations a nonzero result rounded all the way to zero is detectable.
+local function checkedZero(value, zeroPossible)
+    if value == 0 and not zeroPossible then return nil, "Underflow" end
+    return value
+end
+
+local function multiply(x, y)
+    return checkedZero(x * y, x == 0 or y == 0)
+end
+
 local function divide(x, y)
     if y == 0 then return nil, "Division by zero" end
-    return x / y
+    return checkedZero(x / y, x == 0)
 end
 
 local function power(x, y)
     if x == 0 and y <= 0 then return nil, "Undefined power" end
     if x < 0 and y ~= math.floor(y) then return nil, "Real powers only" end
-    return x ^ y
+    return checkedZero(x ^ y, x == 0)
 end
 
 local binary = {
     ["+"] = function(x, y) return x + y end,
     ["-"] = function(x, y) return x - y end,
-    ["*"] = function(x, y) return x * y end,
+    ["*"] = multiply,
     ["/"] = divide,
     ["^"] = power,
 }
@@ -47,11 +57,11 @@ local function trig(name, x, mode)
         local index = nearest + (name == "cos" and 1 or 0)
         return ({0, 1, 0, -1})[index % 4 + 1]
     end
-    return math[name](mode == "DEG" and math.rad(x) or x)
+    return checkedZero(math[name](mode == "DEG" and math.rad(x) or x), x == 0)
 end
 
 local function unary(name, x, mode)
-    if name == "square" then return x * x end
+    if name == "square" then return multiply(x, x) end
     if name == "sqrt" then
         if x < 0 then return nil, "Need x >= 0" end
         return math.sqrt(x)
@@ -63,7 +73,7 @@ local function unary(name, x, mode)
         if name == "ln" then return math.log(x) end
         return math.log10(x)
     end
-    if name == "exp" then return math.exp(x) end
+    if name == "exp" then return checkedZero(math.exp(x), false) end
     if name == "sin" or name == "cos" or name == "tan" then
         return trig(name, x, mode)
     end
