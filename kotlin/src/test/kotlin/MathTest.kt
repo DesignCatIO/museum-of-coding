@@ -32,6 +32,9 @@ class MathTest {
         check("tan(45)", 1.0)
         check("cos(asin(1))", 0.0, Angle.RAD)
         assertThrows(CalculationError::class.java) { calculate("tan(-3*pi/2)", Angle.RAD) }
+        assertThrows(CalculationError::class.java) { calculate("tan(10001*pi/2)", Angle.RAD) }
+        assertThrows(CalculationError::class.java) { calculate("tan(1e15)", Angle.RAD) }
+        check("tan(10000*pi/2)", 0.0, Angle.RAD)
     }
 
     @Test fun invalidInput() {

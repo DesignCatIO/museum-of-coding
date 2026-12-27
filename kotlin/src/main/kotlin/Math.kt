@@ -133,7 +133,8 @@ private class Parser(val source: String, val angle: Angle, val ans: Double?) {
             "cos" -> cos(angle.radians(x))
             "tan" -> {
                 val r = angle.radians(x)
-                if (abs(cos(r)) < 1e-14) fail("Tangent is undefined")
+                if (abs(r) > 1e12) fail("Angle too large for tangent")
+                if (abs(cos(r)) <= max(1e-14, 2 * r.ulp)) fail("Tangent is undefined")
                 tan(r)
             }
             "asin" -> angle.output(asin(x))
