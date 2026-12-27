@@ -24,6 +24,7 @@ pi:       dq 3.141592653589793
 half_pi:  dq 1.5707963267948966
 euler:    dq 2.718281828459045
 quarter:  dq 90.0
+half_turn:dq 180.0
 turn:     dq 360.0
 to_rad:   dq 0.017453292519943295
 to_deg:   dq 57.29577951308232
@@ -141,6 +142,9 @@ dispatch:
     xor esi, esi
     call strtod
     cmp dword [negative], 0
+    je .push_edit
+    xorpd xmm1, xmm1             ; SWAP may place this value directly in Y
+    ucomisd xmm0, xmm1
     je .push_edit
     xorpd xmm0, [sign_bit]
 .push_edit:
@@ -304,12 +308,25 @@ dispatch:
     jne .rad_trig
     movsd xmm1, [turn]
     call remainder
-    cmp bl, 't'
-    jne .convert
+    ; Cardinal degrees are exactly representable. Handle their zeros here
+    ; so the small error in the approximation of pi is not magnified.
     movapd xmm1, xmm0
     andpd xmm1, [abs_mask]
     ucomisd xmm1, [quarter]
+    jne .half_turn
+    cmp bl, 't'
     je .pole
+    cmp bl, 'o'
+    je .exact_zero
+    jmp .convert
+.half_turn:
+    ucomisd xmm1, [half_turn]
+    jne .convert
+    cmp bl, 'o'
+    je .convert
+.exact_zero:
+    xorpd xmm0, xmm0
+    jmp .result
 .convert:
     mulsd xmm0, [to_rad]
     jmp .forward

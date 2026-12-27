@@ -32,6 +32,10 @@ cases:
     check '0O', 1,0,0, 90.0
     check '1T', 1,0,0, 45.0
     check '45t', 1,0,0, 1.0
+    check '90o', 1,0,0, 0.0
+    check '180s', 1,0,0, 0.0
+    check '540~t', 1,0,0, 0.0
+    check `1\r0~w`, 2,0,0, 1.0,0.0
     check '1000g', 1,0,0, 3.0
     check 'el', 1,0,0, 1.0
     check '1E', 1,0,0, 2.718281828459045
@@ -115,6 +119,11 @@ self_test:
     dec eax
     movsd xmm0, [values+rax*8]
     movsd xmm1, [rbx+16+rcx*8]
+    cmp qword [rbx+16+rcx*8], 0
+    jne .approx
+    cmp qword [values+rax*8], 0 ; Exact positive zero, including the sign bit.
+    jne .failed
+.approx:
     subsd xmm0, xmm1
     andpd xmm0, [abs_mask]
     andpd xmm1, [abs_mask]
