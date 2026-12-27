@@ -5,7 +5,8 @@ unset DISPLAY WAYLAND_DISPLAY WAYLAND_SOCKET
 private=$(mktemp -d /tmp/tangent.XXXXXXXX)
 trap 'rm -rf "$private"' EXIT
 export XDG_RUNTIME_DIR="$private" HOME="$private" XDG_SESSION_TYPE=x11
-xvfb-run -a -n 360 -s "-screen 0 1024x768x24 -nolisten tcp" sh -eu -c '
+xvfb-run --auto-display -s "-screen 0 1024x768x24 -nolisten tcp" sh -eu -c '
+    case "$DISPLAY" in :[0-9]*) ;; *) exit 1 ;; esac
     ./bin/calc-gui &
     app=$!
     trap "kill $app 2>/dev/null || :" EXIT
