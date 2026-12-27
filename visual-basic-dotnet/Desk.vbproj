@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>calc-gui</AssemblyName>
+    <UseAppHost>true</UseAppHost>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tests/**/*.vb" />
+    <None Update="desk.css" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

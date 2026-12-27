@@ -6,6 +6,7 @@ unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME
 sandbox=$(mktemp -d /tmp/visual-basic-dotnet.XXXXXXXX)
 export HOME="$sandbox" XDG_RUNTIME_DIR="$sandbox" XAUTHORITY="$sandbox/auth"
 export GDK_BACKEND=x11 NO_AT_BRIDGE=1 GSETTINGS_BACKEND=memory
+export FORMCALC_PRIVATE_DISPLAY=1
 cleanup() {
     if [[ -n ${server:-} ]]; then
         kill "$server" 2>/dev/null || true

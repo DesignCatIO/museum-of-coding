@@ -1,0 +1,50 @@
+#desk {
+    background: #e8e9f1;
+    color: #22263b;
+    font-family: sans-serif;
+    font-size: 14px;
+}
+#screen {
+    background: #112e38;
+    border: 2px solid;
+    border-color: #77828b #ffffff #ffffff #77828b;
+    box-shadow: inset 0 2px 5px alpha(black, 0.24);
+    padding: 10px 13px 7px;
+    font-family: monospace;
+}
+#number { color: #f3fff5; font-size: 32px; font-weight: bold; }
+#pending { color: #a7e4d3; font-size: 13px; }
+#problem { color: #ffc199; font-family: sans-serif; font-size: 13px; font-weight: bold; }
+#desk frame > border { border: 1px solid #abb0c4; border-radius: 3px; }
+#desk frame > label { color: #394264; font-weight: bold; padding: 0 5px; }
+#desk radiobutton { color: #22263b; font-weight: bold; }
+#stored { color: #364365; font: bold 15px monospace; }
+#desk button {
+    background: linear-gradient(#f3f6fc, #d8deed);
+    color: #263766;
+    border: 1px solid #a6afc6;
+    border-radius: 4px;
+    box-shadow: inset 0 1px white, 0 1px #b8bfd0;
+    min-height: 36px;
+    min-width: 53px;
+    padding: 2px 5px;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: none;
+}
+#desk #digit { background: linear-gradient(white, #fafafd); color: #18213b; font-size: 19px; }
+#desk #operator { background: #c7d4f3; color: #183e82; font-size: 21px; }
+#desk #clear { background: #fce6da; color: #913a23; border-color: #dfb49d; }
+#desk #memory { min-height: 25px; font-size: 14px; }
+#desk #equals {
+    background: linear-gradient(#3e56b4, #243e94);
+    color: white;
+    font-size: 22px;
+    border: 2px solid #142d77;
+    box-shadow: inset 0 0 0 1px #9ba7e8, 0 1px #8b93ac;
+}
+#desk button:hover { box-shadow: inset 0 0 0 2px #8598d7; }
+#desk button:active { box-shadow: inset 0 2px 4px #697394; }
+#desk button:focus { outline-color: currentColor; outline-offset: -5px; }
+#status { color: #384365; font: 12px monospace; }
+#shortcuts { color: #505776; font-size: 12px; }
