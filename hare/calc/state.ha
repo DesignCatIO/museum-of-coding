@@ -87,7 +87,10 @@ fn step(s: *state, k: key) (void | !fault) = {
 	case key::CE =>
 		set(s, 0f64);
 		s.last = key::NONE;
-	case key::MODE => s.rad = !s.rad;
+	case key::MODE =>
+		s.rad = !s.rad;
+		// A previous trig result used the old unit.
+		if (s.last >= key::SIN && s.last <= key::ATAN) s.last = key::NONE;
 	case key::STORE => s.memory = s.value;
 	case key::RECALL, key::SWAP =>
 		const x = s.value;

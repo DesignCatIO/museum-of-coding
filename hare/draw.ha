@@ -44,11 +44,15 @@ fn label(f: font, s: str, b: box, px: int, side: anchor, ink: uint) void = {
 };
 
 fn strip(s: *calc::state, buf: []u8) str = {
-	if (s.err != calc::fault::NONE) return calc::message(s.err);
 	if (s.pending != key::NONE) {
 		const op = if (s.pending == key::POW) "^" else legends[s.pending];
+		if (s.err != calc::fault::NONE) {
+			return fmt::bsprintf(buf, "{:.8g}  {}   |   {}",
+				s.left, op, calc::message(s.err))!;
+		};
 		return fmt::bsprintf(buf, "{:.12g}  {}", s.left, op)!;
 	};
+	if (s.err != calc::fault::NONE) return calc::message(s.err);
 	switch (s.last) {
 	case key::NONE, key::SIGN, key::E, key::PI => return "";
 	case key::ADD, key::SUB, key::MUL, key::DIV, key::POW =>
@@ -61,6 +65,24 @@ fn strip(s: *calc::state, buf: []u8) str = {
 	case key::EXP => return fmt::bsprintf(buf, "exp({:.12g})", s.a)!;
 	case => return fmt::bsprintf(buf, "{}({:.12g})", legends[s.last], s.a)!;
 	};
+};
+
+@test fn operation_strip() void = {
+	let s = calc::init();
+	let buf: [96]u8 = [0...];
+	calc::press(&s, key::EIGHT);
+	calc::press(&s, key::DIV);
+	assert(strip(&s, buf) == "8  ÷");
+	calc::press(&s, key::ZERO);
+	calc::press(&s, key::EQ);
+	assert(strip(&s, buf) == "8  ÷   |   Cannot divide by zero");
+	calc::press(&s, key::TWO);
+	calc::press(&s, key::EQ);
+	assert(strip(&s, buf) == "8  ÷  2  =");
+	calc::press(&s, key::SIN);
+	assert(strip(&s, buf) == "sin(4)");
+	calc::press(&s, key::MODE);
+	assert(strip(&s, buf) == "");
 };
 
 // Pixel mark drawn on the same grid as the header baseline.
