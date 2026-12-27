@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Fold · Scientific scratchpad</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="renderer.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><span class="fold" aria-hidden="true"></span>Fold</h1>
+      <div class="mode" role="group" aria-label="Angle units">
+        <button data-mode="DEG" title="Degrees" aria-pressed="true">DEG</button>
+        <button data-mode="RAD" title="Radians" aria-pressed="false">RAD</button>
+      </div>
+    </header>
+    <section class="screen" aria-label="Scratchpad">
+      <input id="expression" aria-label="Expression" placeholder="Type an expression" autocomplete="off" autofocus>
+      <output for="expression" id="result">0</output>
+    </section>
+    <div class="keys">
+      <section id="science" aria-label="Scientific functions">
+        <button data-insert="(">(</button>
+        <button data-insert=")">)</button>
+        <button data-insert="^" title="Power (^)">xʸ</button>
+        <button data-insert="sin(" title="Sine">sin</button>
+        <button data-insert="cos(" title="Cosine">cos</button>
+        <button data-insert="tan(" title="Tangent">tan</button>
+        <button data-insert="asin(" title="Inverse sine">asin</button>
+        <button data-insert="acos(" title="Inverse cosine">acos</button>
+        <button data-insert="atan(" title="Inverse tangent">atan</button>
+        <button data-insert="ln(" title="Natural logarithm">ln</button>
+        <button data-insert="log10(" title="Base-10 logarithm">log₁₀</button>
+        <button data-insert="exp(" title="Exponential">exp</button>
+        <button data-insert="sqr(" title="Square">x²</button>
+        <button data-insert="sqrt(" title="Square root">√x</button>
+        <button data-insert="inv(" title="Reciprocal">1/x</button>
+        <button data-insert="π" title="Pi">π</button>
+        <button data-insert="e" title="Euler’s number">e</button>
+        <button data-insert="!" title="Factorial">n!</button>
+      </section>
+      <section id="pad" aria-label="Keypad">
+        <button class="utility" id="clear" title="Clear expression (Esc)">C</button>
+        <button class="utility" data-insert="Ans" title="Last answer">Ans</button>
+        <button class="utility" id="erase" aria-label="Backspace" title="Backspace">⌫</button>
+        <button class="operator" data-insert="÷">÷</button>
+        <button data-insert="7">7</button>
+        <button data-insert="8">8</button>
+        <button data-insert="9">9</button>
+        <button class="operator" data-insert="×">×</button>
+        <button data-insert="4">4</button>
+        <button data-insert="5">5</button>
+        <button data-insert="6">6</button>
+        <button class="operator" data-insert="−">−</button>
+        <button data-insert="1">1</button>
+        <button data-insert="2">2</button>
+        <button data-insert="3">3</button>
+        <button class="operator" data-insert="+">+</button>
+        <button data-insert="0">0</button>
+        <button data-insert=".">.</button>
+        <button id="equals" title="Calculate (Enter)">=</button>
+      </section>
+    </div>
+  </main>
+  <aside aria-label="Calculation tape">
+    <header><h2>Tape</h2><span id="count">00</span></header>
+    <div id="tape"></div>
+    <footer>
+      <span id="hint">↑ ↓ &nbsp; Browse tape</span>
+      <button id="draft" hidden>Return to draft ↓</button>
+    </footer>
+  </aside>
+</body>
+</html>
