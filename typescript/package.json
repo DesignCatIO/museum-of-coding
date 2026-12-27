@@ -1,0 +1,15 @@
+{
+  "name": "precision-console",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "electron": "45.8.2",
+    "esbuild": "0.28.2",
+    "typescript": "6.0.3"
+  },
+  "allowScripts": {
+    "esbuild": true
+  }
+}
