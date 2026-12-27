@@ -201,6 +201,18 @@ func _unary(key: String) -> float:
 			if absf(value) > 1e9:
 				error = "Angle too large"
 				return value
+			# Preserve exact zeros on the axes. Large multiples of PI can
+			# accumulate a few units of floating-point error before division.
+			var quarters := value / (90.0 if degrees else PI / 2.0)
+			var nearest := roundi(quarters)
+			if absf(quarters - nearest) <= absf(quarters) * 5e-16:
+				if key == "sin":
+					return [0.0, 1.0, 0.0, -1.0][posmod(nearest, 4)]
+				if key == "cos":
+					return [1.0, 0.0, -1.0, 0.0][posmod(nearest, 4)]
+				if nearest % 2:
+					error = "Undefined tan"
+				return 0.0
 			var angle := deg_to_rad(fmod(value, 360.0)) if degrees else value
 			if key == "sin":
 				return sin(angle)
