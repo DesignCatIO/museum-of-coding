@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.12"/>
+  <object class="GtkWindow" id="window">
+    <property name="title">Arc</property>
+    <property name="resizable">false</property>
+    <property name="titlebar">
+      <object class="GtkHeaderBar">
+        <child type="start">
+          <object class="GtkButton" id="angle">
+            <property name="tooltip-text">Switch between degrees and radians</property>
+            <property name="focus-on-click">false</property>
+            <style><class name="angle"/></style>
+          </object>
+        </child>
+        <child type="end">
+          <object class="GtkButton" id="toggle">
+            <property name="focus-on-click">false</property>
+          </object>
+        </child>
+      </object>
+    </property>
+    <child>
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <property name="width-request">398</property>
+        <property name="spacing">10</property>
+        <style><class name="panel"/></style>
+        <child>
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <style><class name="readout"/></style>
+            <child>
+              <object class="GtkLabel" id="answer">
+                <property name="xalign">1</property>
+                <style><class name="answer"/></style>
+              </object>
+            </child>
+            <child>
+              <object class="GtkEntry" id="entry">
+                <property name="placeholder-text">0</property>
+                <property name="xalign">1</property>
+                <property name="width-chars">8</property>
+                <property name="input-purpose">free-form</property>
+                <property name="tooltip-text">Expression · Enter to evaluate · Esc to clear</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkLabel" id="status">
+                <property name="xalign">1</property>
+                <property name="ellipsize">start</property>
+                <style><class name="status"/></style>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkGrid" id="pad">
+            <property name="column-homogeneous">true</property>
+            <property name="row-homogeneous">true</property>
+            <property name="column-spacing">6</property>
+            <property name="row-spacing">6</property>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox" id="history">
+            <property name="orientation">vertical</property>
+            <property name="spacing">2</property>
+            <property name="visible">false</property>
+            <child>
+              <object class="GtkLabel" id="empty">
+                <property name="label">No answers yet</property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>

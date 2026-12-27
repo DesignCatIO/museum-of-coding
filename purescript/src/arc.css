@@ -1,0 +1,55 @@
+.panel {
+  padding: 12px;
+  background: #15262c;
+  color: #edf7f4;
+}
+.angle {
+  color: #112d31;
+  background: #86e5c1;
+  font-weight: bold;
+  min-width: 42px;
+}
+.readout {
+  background: #0b1a20;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.answer, .status {
+  font-size: 13px;
+  color: #a6c6ce;
+}
+.answer { font-family: monospace; color: #86e5c1; }
+.status.fault { color: #ffae88; font-weight: bold; }
+.readout entry {
+  background: transparent;
+  color: #f8fffc;
+  caret-color: #86e5c1;
+  font: 28px monospace;
+  border: none;
+  padding: 2px 5px;
+  margin: 5px 0;
+}
+.readout entry placeholder { color: #b0c7cc; }
+.panel button {
+  border: none;
+  background: #273e47;
+  color: #e0edf1;
+  font-size: 16px;
+  min-height: 39px;
+  min-width: 0;
+  padding: 1px 4px;
+  border-radius: 9px;
+  box-shadow: none;
+}
+.panel button.inverse { color: #a6daf6; }
+.panel button.digit { background: #38535e; color: white; font-size: 21px; }
+.panel button.operation { background: #205851; color: #a8ffe1; font-size: 20px; }
+.panel button.edit { background: #5c3934; color: #ffcfb7; }
+.panel button.submit { background: #86e5c1; color: #102c31; font-size: 26px; }
+.panel button.record { min-height: 26px; font: 13px monospace; }
+.panel button:hover, .angle:hover { filter: brightness(1.18); }
+.panel button:active, .angle:active { filter: brightness(0.82); }
+button:focus-visible, .readout entry:focus-within {
+  outline: 2px solid #ffc780;
+  outline-offset: -2px;
+}
