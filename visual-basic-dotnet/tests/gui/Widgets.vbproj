@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Calculator.vb;../../GtkNative.vb;../../Form.vb" />
+    <None Include="../../desk.css" Link="desk.css" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
