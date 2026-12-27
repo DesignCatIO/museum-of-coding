@@ -174,14 +174,14 @@ func _unary(key: String) -> float:
 		"√x":
 			if value >= 0:
 				return sqrt(value)
-			error = "Need x ≥ 0"
+			error = "Need x >= 0"
 		"1/x":
 			if value != 0:
 				return 1.0 / value
 			error = "Division by zero"
 		"x!":
 			if value < 0 or value != floor(value):
-				error = "Need integer ≥ 0"
+				error = "Need integer >= 0"
 			elif value > 166:
 				error = "Overflow"
 			else:
@@ -212,7 +212,7 @@ func _unary(key: String) -> float:
 			return tan(angle)
 		"asin", "acos", "atan":
 			if key != "atan" and absf(value) > 1.0:
-				error = "Need |x| ≤ 1"
+				error = "Need |x| <= 1"
 				return value
 			var angle := atan(value)
 			if key == "asin":

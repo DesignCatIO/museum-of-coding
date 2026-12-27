@@ -2,7 +2,14 @@ config_version=5
 
 [application]
 config/name="Pulse 42"
+run/main_scene="res://console.tscn"
+boot_splash/show_image=false
+run/max_fps=60
 config/features=PackedStringArray("4.8", "GL Compatibility")
+
+[display]
+window/size/viewport_width=520
+window/size/viewport_height=676
 
 [rendering]
 renderer/rendering_method="gl_compatibility"
