@@ -85,7 +85,7 @@ class Pocket extends Sprite {
         mode = field(this, 14, LCD);
         notice = field(this, 15, 0xA72B28);
         pending = field(this, 16, DIGIT, true);
-        readout = field(this, 54, DIGIT, true);
+        readout = field(this, 49, DIGIT, true);
         addChild(light);
         glint(light.graphics, 0xB35114, 120, 86, 10);
         place(field(light, 14, 0x8B3811), "INV", 148, 86, 34);

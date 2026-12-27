@@ -12,6 +12,7 @@ class Main extends Sprite {
     var pointer = -1;
     var held = -1;
     var pressed:Map<Int, Bool> = [];
+    final verify = Sys.getEnv("PIP_VERIFY_WINDOW") == "1";
 
     public function new() {
         super();
@@ -45,6 +46,7 @@ class Main extends Sprite {
     function render() {
         var depressed = pointer >= 0 && pointer == hover ? pointer : held >= 0 ? focus : -1;
         pocket.render(model, focus, depressed, hover);
+        if (verify) WindowChecks.observe(pocket, focus, depressed);
     }
 
     function cancelPointer() {
