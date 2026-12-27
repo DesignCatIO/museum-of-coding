@@ -21,6 +21,12 @@ function test_figure ()
     submit (f, "sin(1200000)");
     assert (all (get (h.ax, "xlim") .* [1 -1] < [1200000 -1200000]));
     check_labels (f);
+    submit (f, "sin(-1.23456789e-107)");
+    check_labels (f);
+    press (f, "DEG");
+    submit (f, "cos(-360000000)");
+    check_sample (f, h, -360000000, 1);
+    check_labels (f);
   unwind_protect_cleanup
     close (f);
   end_unwind_protect

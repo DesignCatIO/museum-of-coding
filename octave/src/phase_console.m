@@ -16,7 +16,7 @@ function f = phase_console ()
        "defaultuicontrolinterruptible", "off");
 
   ## One axes, with persistent line objects for the curve, projection and point.
-  h.ax = axes ("parent", f, "units", "pixels", "position", [50 448 552 123], ...
+  h.ax = axes ("parent", f, "units", "pixels", "position", [54 448 532 123], ...
                "fontname", "DejaVu Sans", "fontunits", "pixels", "fontsize", 13, ...
                "box", "on", "tickdir", "out", "ticklength", [.006 .01], ...
                "xcolor", ink, "ycolor", ink, "gridcolor", blue, "gridalpha", .20, ...
@@ -26,8 +26,8 @@ function f = phase_console ()
   h.guide = line (h.ax, "color", orange, "linestyle", "--", "linewidth", 1.2);
   h.dot = line (h.ax, "marker", "o", "markersize", 9, ...
                 "markerfacecolor", orange, "markeredgecolor", paper, "linewidth", 1.4);
-  label (f, [20 585 78 40], "plot", ink, base, 18);
-  h.sample = label (f, [95 585 365 40], "", blue, base, 17);
+  label (f, [20 585 56 40], "plot", ink, base, 18);
+  h.sample = label (f, [77 585 390 40], "", blue, base, 16);
   h.deg = button (f, [477 586 69 37], "DEG", "DEG", paper, 15);
   h.rad = button (f, [552 586 68 37], "RAD", "RAD", paper, 15);
 
