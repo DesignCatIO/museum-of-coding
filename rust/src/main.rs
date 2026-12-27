@@ -450,6 +450,31 @@ mod tests {
         click(&ctx, &mut app, 368., 468.);
         assert_eq!(app.session.ans(), Some(24.));
     }
+
+    #[test]
+    fn pointer_correction_and_overlong_paste_preserve_the_saved_answer() {
+        let ctx = Context::default();
+        let mut app = Calc::default();
+        frame(&ctx, &mut app, vec![Event::Text("6*7".into())]);
+        click(&ctx, &mut app, 368., 468.); // =
+        click(&ctx, &mut app, 112., 381.); // square root
+        assert_eq!(app.session.expression, "sqrt(");
+        frame(&ctx, &mut app, vec![Event::Text("9x".into())]);
+        click(&ctx, &mut app, 368., 468.);
+        assert_eq!(app.session.ans(), Some(42.));
+        click(&ctx, &mut app, 387., 258.); // DEL
+        click(&ctx, &mut app, 321., 258.); // )
+        assert_eq!(app.session.preview(), Ok(3.));
+        click(&ctx, &mut app, 368., 468.);
+        click(&ctx, &mut app, 451., 258.); // C
+        let oversized = format!("1{}+2", " ".repeat(LIMIT));
+        frame(&ctx, &mut app, vec![Event::Paste(oversized)]);
+        click(&ctx, &mut app, 368., 468.);
+        assert!(app.session.preview().is_err());
+        assert_eq!(app.session.ans(), Some(3.));
+        assert_eq!(app.session.history.len(), 2);
+    }
+
     #[test]
     fn history_collapses_and_restores_an_expression_in_its_original_mode() {
         let ctx = Context::default();
