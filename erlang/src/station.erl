@@ -32,7 +32,7 @@ connect(Frame) ->
     wxFrame:connect(Frame, char_hook, [{callback, fun(#wx{event = Event}, Object) ->
         case key(Event) of
             pass -> wxEvent:skip(Object);
-            close -> Owner ! close;
+            close -> wxFrame:close(Frame);
             Command -> Owner ! {key, Command}
         end
     end}]).
@@ -83,7 +83,6 @@ loop(Render) ->
 receive_event(Commands, State, Render) ->
     receive
         #wx{event = #wxClose{type = close_window}} -> ok;
-        close -> ok;
         #wx{id = Id, event = #wxCommand{type = command_button_clicked}}
             when is_map_key(Id, Commands) ->
             dispatch(maps:get(Id, Commands), Commands, State, Render);
