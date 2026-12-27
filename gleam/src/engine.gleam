@@ -3,7 +3,7 @@ import gleam/int
 import gleam/list
 import gleam/result
 import gleam/string
-import plushie/platform
+import plushie/ffi
 
 pub type Angle {
   Degrees
@@ -45,7 +45,7 @@ pub fn evaluate(
         |> string.to_graphemes
       // BEAM raises badarith on numeric overflow. Keep that exception
       // inside the calculation, away from the UI process.
-      case platform.try_call(fn() { parse(chars, 0, 0, Context(angle, ans)) }) {
+      case ffi.try_call(fn() { parse(chars, 0, 0, Context(angle, ans)) }) {
         Error(_) -> Error(overflow)
         Ok(Error(reason)) -> Error(reason)
         Ok(Ok(#(value, []))) -> Ok(value)
