@@ -130,19 +130,23 @@ static double function(Parser *p, const char *name, double x)
     if (!strcmp(name, "acos")) return checked(p, acos(x) / scale);
     if (!strcmp(name, "atan")) return checked(p, atan(x) / scale);
 
-    /* Reduce degrees before conversion. Use exact values on the axes. */
+    /* Radian expressions such as 11*pi/2 accumulate rounding error in
+     * proportion to the original angle, even after range reduction. */
     double quarter = p->calc->radians ? pi / 2 : 90;
+    if (fabs(x) > 1e9 * quarter)
+        return fail(p, "Angle too large");
+    double tolerance = 2 * DBL_EPSILON * fabs(x);
     double angle = remainder(x, 4 * quarter);
     double a = fabs(angle);
-    bool vertical = fabs(a - quarter) <= 4 * DBL_EPSILON * quarter;
-    bool horizontal = a == 0 || a == 2 * quarter;
+    bool vertical = fabs(a - quarter) <= tolerance;
+    bool horizontal = a <= tolerance || fabs(a - 2 * quarter) <= tolerance;
     double rad = p->calc->radians ? x : angle * scale;
-    if (!strcmp(name, "sin")) return horizontal ? 0 : sin(rad);
-    if (!strcmp(name, "cos")) return vertical ? 0 : cos(rad);
+    if (!strcmp(name, "sin")) return horizontal ? 0 : checked(p, sin(rad));
+    if (!strcmp(name, "cos")) return vertical ? 0 : checked(p, cos(rad));
     if (!strcmp(name, "tan")) {
         if (vertical)
             return fail(p, "Tangent is undefined here");
-        return horizontal ? 0 : tan(rad);
+        return horizontal ? 0 : checked(p, tan(rad));
     }
     return fail(p, "Unknown function");
 }

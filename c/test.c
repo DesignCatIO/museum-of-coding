@@ -83,6 +83,12 @@ int main(void)
     expect(&calc, "ATAN(1)", acos(-1) / 4);
     reject(&calc, "tan(3*pi/2)");
     reject(&calc, "tan(-π/2)");
+    reject(&calc, "tan(11*pi/2)");
+    reject(&calc, "tan(-1001*pi/2)");
+    reject(&calc, "cos(1e10)");
+    expect(&calc, "sin(11*pi)", 0);
+    assert(calc.answer == 0);
+    expect(&calc, "tan(pi/2-1e-7)", tan(acos(-1) / 2 - 1e-7));
     expect(&calc, "2*(3+4)", 14);
     expect(&calc, "2*(3+5)", 16);
 
