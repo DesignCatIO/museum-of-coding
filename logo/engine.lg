@@ -1,0 +1,218 @@
+; The entry word is the edit buffer. Computed values stay numeric.
+to reset.calc
+  make "circle.pi 4 * radarctan 1
+  make "pending "
+  make "left.value 0
+  make "angle 0
+  make "fault "
+  make "history "
+  clear.entry
+end
+
+to clear.entry
+  make "entry "0
+  make "value 0
+  make "phase "ready
+  make "history "
+end
+
+to magnitude :n
+  if :n < 0 [output minus :n]
+  output :n
+end
+
+to display.number :n
+  if :n = 0 [output "0]
+  ; This wx version appends a newline in FORM's printf mode.
+  localmake "s form :n -1 "%.12g
+  if (ascii last :s) = 10 [output butlast :s]
+  output :s
+end
+
+to readout
+  if :phase = "typing [output :entry]
+  output display.number :value
+end
+
+to fail.calc :message
+  make "fault :message
+  throw "invalid
+end
+
+to checked :n
+  if :n = 0 [output 0]
+  if (magnitude :n) > 1e99 [fail.calc "|Overflow|]
+  if (magnitude :n) < 1e-99 [fail.calc "|Underflow|]
+  output :n
+end
+
+to accept.value :n
+  make "value checked :n
+  make "phase "answer
+end
+
+to input.digit :k
+  if :phase <> "typing [clear.entry]
+  if and (:k = ".) (memberp ". :entry) [stop]
+  if (count :entry) >= 16 [fail.calc "|Entry full|]
+  if and (:k <> ".) (memberp :entry [0 -0]) [
+    if not memberp ". :entry [
+      ifelse (first :entry) = "- [make "entry "-] [make "entry "]
+    ]
+  ]
+  make "entry word :entry :k
+  make "value 0 + :entry
+  make "phase "typing
+end
+
+to flip.sign
+  if :phase = "ready [make "phase "typing]
+  if :phase = "typing [
+    ifelse (first :entry) = "- [make "entry bf :entry] [make "entry word "- :entry]
+  ]
+  make "value minus :value
+end
+
+to back.digit
+  if :phase <> "typing [clear.entry stop]
+  make "entry bl :entry
+  if or (emptyp :entry) (:entry = "-) [clear.entry stop]
+  make "value 0 + :entry
+end
+
+to as.degrees :n
+  if :units = "RAD [output :n * 180 / :circle.pi]
+  output :n
+end
+
+to in.units :n
+  if :units = "RAD [output :n * :circle.pi / 180]
+  output :n
+end
+
+to turn.angle :n
+  localmake "a as.degrees :n
+  if (magnitude :a) > 36000 [fail.calc "|Angle exceeds 100 turns|]
+  localmake "quarter 90 * round (:a / 90)
+  if (magnitude (:a - :quarter)) < 1e-11 [output :quarter]
+  output :a
+end
+
+to sine.deg :a
+  if (remainder :a 180) = 0 [output 0]
+  output sin :a
+end
+
+to direct.trig :k :n
+  localmake "a turn.angle :n
+  localmake "s sine.deg :a
+  localmake "c sine.deg (90 - :a)
+  if :k = "tan [if :c = 0 [fail.calc "|Tangent undefined|]]
+  make "angle :a
+  if :k = "sin [output :s]
+  if :k = "cos [output :c]
+  output :s / :c
+end
+
+to inverse.trig :k :n
+  ifelse :k = "atan [
+    make "angle arctan :n
+  ] [
+    if (magnitude :n) > 1 [fail.calc "|Use -1 through 1|]
+    localmake "side sqrt (1 - :n * :n)
+    ifelse :k = "asin [make "angle (arctan :side :n)] [make "angle (arctan :n :side)]
+  ]
+  output in.units :angle
+end
+
+to factorial :n
+  if or (:n < 0) (:n > 69) [fail.calc "|Factorial needs 0 to 69|]
+  if :n <> int :n [fail.calc "|Whole numbers only|]
+  localmake "acc 1
+  repeat :n [make "acc :acc * repcount]
+  output :acc
+end
+
+to unary.value :k :n
+  if :k = "pi [output :circle.pi]
+  if :k = "e [output exp 1]
+  if :k = "square [output :n * :n]
+  if :k = "root [
+    if :n < 0 [fail.calc "|Negative root|]
+    output sqrt :n
+  ]
+  if :k = "inv [output binary.value "div 1 :n]
+  if :k = "fact [output factorial :n]
+  if :k = "exp [
+    if :n > 230 [fail.calc "|Overflow|]
+    if :n < -230 [fail.calc "|Underflow|]
+    output exp :n
+  ]
+  if memberp :k [log ln] [
+    if :n <= 0 [fail.calc "|Log needs positive input|]
+    if :k = "log [output log10 :n]
+    output ln :n
+  ]
+  if memberp :k [sin cos tan] [output direct.trig :k :n]
+  if memberp :k [asin acos atan] [output inverse.trig :k :n]
+  fail.calc "|Unknown function|
+end
+
+to binary.value :k :a :b
+  if :k = "add [output :a + :b]
+  if :k = "sub [output :a - :b]
+  if :k = "mul [output :a * :b]
+  if :k = "div [
+    if :b = 0 [fail.calc "|Division by zero|]
+    output :a / :b
+  ]
+  if :k = "pow [
+    if and (:a = 0) (:b <= 0) [fail.calc "|Undefined power|]
+    if and (:a < 0) (:b <> int :b) [fail.calc "|Use an integer exponent|]
+    if :a = 0 [output 0]
+    localmake "scale :b * ln magnitude :a
+    if :scale > 230 [fail.calc "|Overflow|]
+    if :scale < -230 [fail.calc "|Underflow|]
+    output power :a :b
+  ]
+  fail.calc "|Unknown operation|
+end
+
+to calculate :k
+  if and (:pending <> ") (:phase <> "waiting) [
+    accept.value binary.value :pending :left.value :value
+  ]
+  ifelse :k = "equals [
+    if :phase = "waiting [make "value :left.value]
+    make "pending "
+    make "phase "answer
+  ] [
+    make "left.value :value
+    make "pending :k
+    make "phase "waiting
+  ]
+  make "history "
+end
+
+to act :k
+  if :k = "ac [reset.calc stop]
+  if :k = "ce [clear.entry stop]
+  if :k = "back [back.digit stop]
+  if :k = "sign [flip.sign stop]
+  if memberp :k [DEG RAD] [make "units uppercase :k stop]
+  if memberp :k [0 1 2 3 4 5 6 7 8 9 .] [input.digit :k stop]
+  if memberp :k [add sub mul div pow equals] [calculate :k stop]
+  if :k = "turn [make "angle turn.angle :value stop]
+  localmake "before readout
+  accept.value unary.value :k :value
+  ifelse memberp :k [pi e] [make "history uppercase :k] [
+    make "history (word uppercase :k "| (| :before "|)|)
+  ]
+end
+
+to press :k
+  make "fault "
+  localmake "prior.angle :angle
+  catch "invalid [act :k]
+  if :fault <> " [make "angle :prior.angle]
+end

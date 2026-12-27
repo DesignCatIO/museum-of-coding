@@ -1,0 +1,97 @@
+to check :condition :name
+  if not :condition [
+    print (list "FAILED :name :value :entry :pending :phase :fault)
+    make "failures :failures + 1
+  ]
+  make "checks :checks + 1
+end
+
+to taps :sequence
+  foreach :sequence [press ?]
+end
+
+to expect :sequence :wanted
+  taps :sequence
+  check (and (:fault = ") ((magnitude (:value - :wanted)) < 1e-10)) :sequence
+end
+
+to rejected :sequence
+  taps bl :sequence
+  localmake "original :value
+  press last :sequence
+  check (and (:fault <> ") (:value = :original)) :sequence
+end
+
+to suite
+  make "checks 0
+  make "failures 0
+  make "units "DEG
+  reset.calc
+  expect [2 add 3 mul 4 equals] 20
+  expect [equals] 20
+  expect [div 2 equals] 10
+  expect [2 pow 3 equals] 8
+  expect [2 add mul 4 equals] 8
+  expect [0 . 5 . sign] -0.5
+  expect [back 4] -0.4
+  expect [ac 7 sub 9 ce 2 equals] 5
+  expect [ac 0 . 0 5] 0.05
+  expect [ac 9 add 4 root equals] 11
+  expect [ac 3 0 sin] 0.5
+  check (:angle = 30) "projection
+  expect [ac 9 0 turn sin] 1
+  expect [ac 0 . 5 asin] 30
+  expect [ac 1 acos] 0
+  expect [ac 1 atan] 45
+  expect [ac 4 5 tan] 1
+  expect [ac RAD pi cos] -1
+  expect [ac pi div 2 equals sin] 1
+  check (:angle = 90) "quarter
+  expect [ac 1 asin] (:circle.pi / 2)
+  expect [ac 0 acos] (:circle.pi / 2)
+  expect [ac 1 atan] (:circle.pi / 4)
+  expect [ac 1 0 0 0 log] 3
+  expect [ac e ln] 1
+  expect [ac 0 fact] 1
+  expect [ac 5 fact] 120
+  expect [ac 1 div 3 equals mul 3 equals] 1
+  expect [ac 1 2 3 4 5 6 7 8 9 0 1 2 3] 1234567890123
+  taps [equals]
+  check (memberp "e readout) "scientific
+  taps [ac 6 9 fact]
+  check (and (:value > 1e98) (:value < 2e98)) "large.factorial
+  rejected [ac 1 0 pow 9 9 equals square]
+  expect [ac DEG 1 8 0 sin] 0
+  check ((count readout) = 1) "zero
+  expect [ac 2 sign pow 3 equals] -8
+  rejected [ac 9 div 0 equals]
+  check (:left.value = 9) "left
+  expect [ce 3 equals] 3
+  rejected [ac 2 sign root]
+  expect [sign root square] 2
+  rejected [ac 1 sign fact]
+  rejected [ac 0 . 5 fact]
+  rejected [ac 7 0 fact]
+  rejected [ac 1 0 pow 1 0 0 equals]
+  expect [ce 2 equals] 100
+  rejected [ac 1 0 0 0 exp]
+  rejected [ac 0 inv]
+  rejected [ac 0 ln]
+  rejected [ac 2 asin]
+  rejected [ac RAD pi div 2 equals tan]
+  rejected [ac DEG 2 7 0 tan]
+  rejected [ac 2 sign pow 0 . 5 equals]
+  rejected [ac 0 pow 0 equals]
+  expect [ac] 0
+  check (:angle = 0) "dial.reset
+  print (list :checks "checks :failures "failures)
+  if :failures = 0 [print "PASS]
+end
+
+openwrite "report
+setwrite "report
+catch "error [suite]
+print error
+setwrite []
+close "report
+bye
