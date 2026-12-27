@@ -1,0 +1,7 @@
+requires 'perl', '5.036';
+requires 'Tk', '== 804.036';
+requires 'POSIX';
+
+on test => sub {
+    requires 'Test::More';
+};
