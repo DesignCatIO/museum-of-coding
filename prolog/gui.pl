@@ -101,7 +101,7 @@ calculate(D) :->
     ; Reply = ok(Tree, Value),
       display_number(Value, Text), send(D?answer, selection, Text),
       State = state(Mode,_,_), upcase_atom(Mode, Unit),
-      format(atom(Row), '~w   ~w = ~w', [Unit, Tree, Text]),
+      format(atom(Row), '~w   ~k = ~w', [Unit, Tree, Text]),
       get(D, history, H),
       send(H?dict, append, new(Item,dict_item(@default,Row,Source))),
       send(H, normalise, Item),

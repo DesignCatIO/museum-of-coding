@@ -19,6 +19,8 @@ test(dialog, [setup(new(D, term_explorer)), cleanup(send(D, destroy))]) :-
     get(D?status_line?selection, value, 'Division by zero'),
     send(D, press, delete), send(D, press, '2'), send(D, press, evaluate),
     get(D?answer?selection, value, '7'),
+    get(D?history?dict?members, tail, Division),
+    get(Division, label, 'DEG   div(ans,2) = 7'),
     send(I, typed, 'ESC'), get(D?entry?displayed_value, value, ''),
     send(D, press, mode), send(D, press, 'cos(π)'), send(D, press, evaluate),
     get(D?answer?selection, value, '-1'),
