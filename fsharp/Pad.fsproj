@@ -2,7 +2,6 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <OutputType>WinExe</OutputType>
-    <FSharpCoreImplicitPackageVersion>10.0.115</FSharpCoreImplicitPackageVersion>
     <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
     <SelfContained>false</SelfContained>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
@@ -12,6 +11,7 @@
     <Compile Include="Model.fs"/>
     <Compile Include="View.fs"/>
     <Compile Include="Program.fs"/>
+    <PackageReference Update="FSharp.Core" Version="10.0.115"/>
     <PackageReference Include="Avalonia.Desktop" Version="12.2.2"/>
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2"/>
     <PackageReference Include="Avalonia.FuncUI" Version="2.0.0"/>
