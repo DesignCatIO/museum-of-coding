@@ -1,0 +1,10 @@
+Package: sampledesk
+Type: Project
+Title: Sample Desk Scientific Calculator
+Version: 1.0.0
+Description: An editable scalar calculator and observation workbench for R and Tk.
+Encoding: UTF-8
+License: MIT
+Depends: R (>= 4.6.2)
+Imports: tcltk (>= 4.6.2)
+SystemRequirements: Tcl 8.6, Tk 8.6, X11, DejaVu fonts
