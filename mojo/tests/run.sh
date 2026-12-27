@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
+export MODULAR_CACHE_DIR="$PWD/.cache/modular" MODULAR_TELEMETRY_ENABLED=0
 ./build.sh
 for component in engine bench panel; do
     .venv/bin/mojo -j 2 -I . "tests/${component}_test.mojo"

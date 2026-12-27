@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
+export MODULAR_CACHE_DIR="$PWD/.cache/modular" MODULAR_TELEMETRY_ENABLED=0
 export UV_CACHE_DIR="${UV_CACHE_DIR:-$PWD/.cache/uv}"
 export UV_PROJECT_ENVIRONMENT="$PWD/.venv"
 pkg-config --print-errors --atleast-version=6.2 raylib
