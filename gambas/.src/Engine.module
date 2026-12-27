@@ -1,0 +1,213 @@
+' Gambas module file
+
+' Only EntryText is editable. Do not parse formatted results back into Value.
+Public Value As Float
+Public Pending As String
+Public Radians As Boolean
+Public Issue As String
+Public Receipt As String
+Private Anchor As Float
+Private Waiting As Boolean
+Private EntryText As String
+
+Public Function Readout() As String
+  If EntryText Then Return EntryText
+  Return NumberText(Value)
+End
+
+Private Function NumberText(x As Float) As String
+  If x = 0 Then Return "0"
+  Return CStr(x)
+End
+
+Private Function Symbol(op As String) As String
+  Select Case op
+    Case "*"
+      Return "×"
+    Case "/"
+      Return "÷"
+    Case "-"
+      Return "−"
+    Case Else
+      Return op
+  End Select
+End
+
+Public Function Prompt() As String
+  If Pending Then Return NumberText(Anchor) & "  " & Symbol(Pending)
+  Return Receipt
+End
+
+Public Sub Recall(answer As Float)
+  Issue = ""
+  Receipt = ""
+  EntryText = ""
+  Waiting = False
+  Value = answer
+End
+
+Private Sub TypeDigit(s As String)
+  If Waiting Or If Not EntryText Then EntryText = "0"
+  Waiting = False
+  If s = "." Then
+    If InStr(EntryText, ".") Then Return
+  Else If EntryText = "0" Then
+    EntryText = ""
+  Else If EntryText = "-0" Then
+    EntryText = "-"
+  Else If Len(Replace(Replace(EntryText, ".", ""), "-", "")) >= 15 Then
+    Issue = "Entry limit reached (15 digits)"
+    Return
+  Endif
+  EntryText &= s
+  Value = CFloat(EntryText)
+End
+
+Private Function Trig(op As String, x As Float) As Float
+  Dim angle, quarter As Float
+  Dim k As Integer
+
+  angle = If(Radians, x, Rad(x))
+  If Abs(angle) > 1E6 Then Error.Raise("Angle exceeds 1 million radians")
+  ' Resolve quadrants explicitly to avoid tiny residuals and finite tan(π/2).
+  quarter = angle / (Pi / 2)
+  k = Round(quarter)
+  If Abs(quarter - k) <= Abs(quarter) * 4E-16 Then
+    Select Case (k Mod 4 + 4) Mod 4
+      Case 0
+        Return If(op = "cos", 1, 0)
+      Case 2
+        Return If(op = "cos", -1, 0)
+      Case Else
+        If op = "tan" Then Error.Raise("Tangent undefined at this angle")
+        If op = "cos" Then Return 0
+        Return If((k Mod 4 + 4) Mod 4 = 1, 1, -1)
+    End Select
+  Endif
+  Select Case op
+    Case "sin"
+      Return Sin(angle)
+    Case "cos"
+      Return Cos(angle)
+    Case "tan"
+      Return Tan(angle)
+  End Select
+End
+
+Private Function Compute(op As String, x As Float, Optional y As Float) As Float
+  Dim n As Integer
+  Dim result As Float
+
+  Select Case op
+    Case "+"
+      result = x + y
+    Case "-"
+      result = x - y
+    Case "*"
+      result = x * y
+    Case "/"
+      If y = 0 Then Error.Raise("Cannot divide by zero")
+      result = x / y
+    Case "^"
+      If x = 0 And y <= 0 Then Error.Raise("Zero needs a positive exponent")
+      If x < 0 And y <> Int(y) Then Error.Raise("Negative base needs an integer power")
+      result = x ^ y
+      If result = 0 And x <> 0 Then Error.Raise("Result too small")
+    Case "square"
+      result = x * x
+    Case "sqrt"
+      If x < 0 Then Error.Raise("Square root needs a nonnegative input")
+      result = Sqr(x)
+    Case "1/x"
+      If x = 0 Then Error.Raise("Cannot divide by zero")
+      result = 1 / x
+    Case "n!"
+      If x < 0 Or x <> Int(x) Then Error.Raise("Factorial needs a nonnegative integer")
+      If x > 69 Then Error.Raise("Factorial limit is 69")
+      result = 1
+      For n = 2 To x
+        result *= n
+      Next
+    Case "log", "ln"
+      If x <= 0 Then Error.Raise("Logarithm needs a positive input")
+      result = If(op = "log", Log10(x), Log(x))
+    Case "exp"
+      If Abs(x) > 231 Then Error.Raise("Exponential out of range")
+      result = Exp(x)
+    Case "sin", "cos", "tan"
+      result = Trig(op, x)
+    Case "asin", "acos", "atan"
+      If op <> "atan" And Abs(x) > 1 Then Error.Raise("Input must be between −1 and 1")
+      Select Case op
+        Case "asin"
+          result = ASin(x)
+        Case "acos"
+          result = ACos(x)
+        Case "atan"
+          result = ATan(x)
+      End Select
+      If Not Radians Then result = Deg(result)
+    Case Else
+      Error.Raise("Unknown function")
+  End Select
+  If IsNan(result) Or IsInf(result) Or Abs(result) > 1E100 Then Error.Raise("Result too large")
+  If result <> 0 And Abs(result) < 1E-100 Then Error.Raise("Result too small")
+  Return result
+End
+
+' Compute before changing the accumulator, so a failure leaves both operands intact.
+Private Sub Binary(op As String)
+  Dim answer As Float
+
+  If Pending And Not Waiting Then
+    answer = Compute(Pending, Anchor, Value)
+    Receipt = NumberText(Anchor) & " " & Symbol(Pending) & " " & NumberText(Value)
+    Value = answer
+  Else If op = "=" Then
+    Return
+  Endif
+  Anchor = Value
+  EntryText = ""
+  Waiting = op <> "="
+  Pending = If(Waiting, op, "")
+End
+
+Public Sub Press(s As String)
+  Dim answer As Float
+
+  Receipt = ""
+  Issue = ""
+  Select Case s
+    Case "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "."
+      TypeDigit(s)
+    Case "AC", "CE"
+      If s = "AC" Then Pending = ""
+      Recall(0)
+    Case "back"
+      If Not EntryText Then Return
+      EntryText = Left(EntryText, -1)
+      If Not EntryText Or EntryText = "-" Then EntryText = "0"
+      Value = CFloat(EntryText)
+      If Value = 0 And Left(EntryText, 1) = "-" Then EntryText = Mid(EntryText, 2)
+    Case "sign"
+      If Value = 0 Then Return
+      If EntryText Then
+        EntryText = If(Value < 0, Mid(EntryText, 2), "-" & EntryText)
+      Endif
+      Value = -Value
+      Waiting = False
+    Case "pi", "e"
+      Recall(If(s = "pi", Pi, Exp(1)))
+    Case "+", "-", "*", "/", "^", "="
+      Binary(s)
+    Case Else
+      answer = Compute(s, Value)
+      Receipt = s & "(" & NumberText(Value) & ")"
+      If s Like "*sin" Or s Like "*cos" Or s Like "*tan" Then Receipt &= If(Radians, " RAD", " DEG")
+      EntryText = ""
+      Waiting = False
+      Value = answer
+  End Select
+Catch
+  Issue = Error.Text
+End

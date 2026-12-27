@@ -1,0 +1,96 @@
+' Gambas module file
+
+Private total As Integer
+
+Private Sub Check(ok As Boolean, sequence As String)
+  Inc total
+  If Not ok Then
+    Error "Failed: " & sequence & " (got " & Engine.Readout() & " " & Engine.Issue & ")"
+    Quit 1
+  Endif
+End
+
+Private Sub EnterKeys(sequence As String)
+  Dim s As String
+  For Each s In Split(sequence, " ")
+    Engine.Press(s)
+  Next
+End
+
+Private Sub Expect(sequence As String, wanted As Float)
+  EnterKeys("AC " & sequence)
+  Check(Not Engine.Issue And Abs(Engine.Value - wanted) <= 1E-12 * Max(1, Abs(wanted)), sequence)
+End
+
+Private Sub Reject(sequence As String, retained As Float)
+  EnterKeys("AC " & sequence)
+  Check(Engine.Issue <> "" And Engine.Value = retained And Engine.Receipt = "", sequence)
+End
+
+Public Sub Main()
+  Expect("2 + 3 * 4 =", 20)
+  Expect("2 ^ 3 =", 8)
+  Expect("2 + * 5 =", 10)
+  Expect("2 + 3 = = * 2 = =", 10)
+  Expect("2 + 3 = 9", 9)
+  Expect("1 . . 2 . 3", 1.23)
+  Expect(". 5 sign", -0.5)
+  Expect("1 2 sign back 4", -14)
+  Expect(". 0 5 sign back", 0)
+  Check(Engine.Readout() = "0.0", "trim negative zero")
+  Expect("8 + 9 CE 2 =", 10)
+  Check(Engine.Receipt = "8 + 2", "receipt")
+  Engine.Recall(10)
+  Engine.Press("square")
+  Check(Engine.Value = 100, "recall and square")
+  Expect("8 + 9 AC 2 =", 2)
+  Expect("4 + 9 sqrt =", 7)
+  Expect("1 / 3 = * 3 =", 1)
+  Check(Engine.Value = 1, "full precision")
+  Expect("3 0 sin", 0.5)
+  Expect(". 5 asin", 30)
+  Expect("0 acos", 90)
+  Expect("1 atan", 45)
+  Expect("1 8 0 sin", 0)
+  Check(Engine.Readout() = "0", "no signed zero")
+  Expect("2 7 0 sign sin", 1)
+  Expect("4 5 tan", 1)
+  Reject("9 0 tan", 90)
+  Reject("2 7 0 sign tan", -270)
+  Engine.Radians = True
+  Expect("pi cos", -1)
+  Expect("1 asin", Pi / 2)
+  Expect("1 sign acos", Pi)
+  Expect("1 atan", Pi / 4)
+  Reject("pi / 2 = tan", Pi / 2)
+  Engine.Radians = False
+  Expect("1 0 0 0 log", 3)
+  Expect("e ln", 1)
+  Expect("1 exp", Exp(1))
+  Expect("0 n!", 1)
+  Expect("5 n!", 120)
+  Expect("2 1/x", 0.5)
+  Reject("8 / 0 =", 0)
+  Check(Engine.Pending = "/", "retain operation")
+  EnterKeys("CE 2 =")
+  Check(Engine.Value = 4 And Not Engine.Issue, "correct divisor")
+  Reject("9 sign sqrt", -9)
+  EnterKeys("sign sqrt")
+  Check(Engine.Value = 3 And Not Engine.Issue, "correct sign")
+  Reject("2 asin", 2)
+  Reject("0 ln", 0)
+  Reject("0 1/x", 0)
+  Reject("1 sign n!", -1)
+  Reject("1 . 5 n!", 1.5)
+  Reject("7 0 n!", 70)
+  Reject("2 sign ^ . 5 =", 0.5)
+  Reject("0 ^ 0 =", 0)
+  Reject("1 0 ^ 4 0 0 =", 400)
+  EnterKeys("CE 2 =")
+  Check(Engine.Value = 100 And Not Engine.Issue, "correct exponent")
+  Reject("1 0 ^ 1 0 1 sign =", -101)
+  Reject("9 9 9 exp", 999)
+  EnterKeys("CE 0 exp")
+  Check(Engine.Value = 1 And Not Engine.Issue, "recover exponential")
+  Print total & " Gambas checks passed"
+End
