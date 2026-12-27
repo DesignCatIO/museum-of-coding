@@ -48,6 +48,9 @@ foreach (string bad in new[] { "", "2 +", "(2 + 3", "1)", "()", "2..3", "1.0.1",
     new string('(', 65) + "2" + new string(')', 65) })
     Reject(bad);
 Reject("tan(pi/2)", Angle.Radians);
+Reject("tan(11*pi/2)", Angle.Radians);
+Reject("tan(9000000000000000)");
+Value("tan(89)", 57.28996163075943);
 Reject("tan(-3*pi/2)", Angle.Radians);
 
 var desk = new DeskModel();

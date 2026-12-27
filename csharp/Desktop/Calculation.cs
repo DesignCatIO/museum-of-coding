@@ -150,7 +150,10 @@ internal sealed class Calculation
     private double Tangent(double x)
     {
         double halfTurn = mode == Angle.Degrees ? 180 : Math.PI;
-        if (Math.Abs(Math.IEEERemainder(x, halfTurn)) == halfTurn / 2)
+        // Forming an odd multiple of π/2 may round just off the pole.
+        double distance = halfTurn / 2 - Math.Abs(Math.IEEERemainder(x, halfTurn));
+        double tolerance = mode == Angle.Degrees ? 0 : 2 * (Math.BitIncrement(x) - x);
+        if (distance <= tolerance)
             throw new CalculationError("Tangent is undefined at this angle.");
         return mode == Angle.Degrees ? double.TanPi(x / 180) : Math.Tan(x);
     }
@@ -163,6 +166,8 @@ internal sealed class Calculation
         "sq" => x * x,
         "inv" => Divide(1, x),
         "fact" => Factorial(x),
+        "sin" or "cos" or "tan" when Math.Abs(x) > 1e12 =>
+            throw new CalculationError("Angle magnitude exceeds 1e12."),
         "sin" => mode == Angle.Degrees ? double.SinPi(x / 180) : Math.Sin(x),
         "cos" => mode == Angle.Degrees ? double.CosPi(x / 180) : Math.Cos(x),
         "tan" => Tangent(x),
