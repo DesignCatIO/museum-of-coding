@@ -1,0 +1,201 @@
+; Design coordinates are turtle steps at the default 1:1 scale. Each
+; control records its center, half width, action, label and palette slot.
+to palette.setup
+  setpalette 16 [5 12 15]
+  setpalette 17 [9 19 22]
+  setpalette 18 [14 25 29]
+  setpalette 19 [19 32 35]
+  setpalette 20 [88 96 93]
+  setpalette 21 [54 74 74]
+  setpalette 22 [42 93 75]
+  setpalette 23 [100 75 44]
+  setpalette 24 [100 58 52]
+  setpalette 25 [30 24 25]
+  setpalette 26 [13 31 31]
+  setpalette 27 [33 48 49]
+end
+
+to add.row :y :specs
+  localmake "x -79
+  foreach :specs [
+    make "keys lput sentence (list :x :y 28) ? :keys
+    make "x :x + 63
+  ]
+end
+
+to arrange
+  make "keys []
+  add.row 74 [[sin sin 18] [cos cos 18] [tan tan 18] [pow x^y 18] [ac AC 25] [ce CE 25] [back DEL 25] [div / 26]]
+  add.row 20 [[asin asin 18] [acos acos 18] [atan atan 18] [square x^2 18] [7 7 19] [8 8 19] [9 9 19] [mul * 26]]
+  add.row -34 [[ln ln 18] [log log 18] [exp e^x 18] [root sqrt 18] [4 4 19] [5 5 19] [6 6 19] [sub - 26]]
+  add.row -88 [[pi pi 18] [e e 18] [fact n! 18] [inv 1/x 18] [1 1 19] [2 2 19] [3 3 19] [add + 26]]
+  add.row -142 [[DEG DEG 17] [RAD RAD 17]]
+  make "keys sentence :keys [[78 -142 60 turn TURN 17] [173 -142 28 sign +/- 19] [236 -142 28 0 0 19] [299 -142 28 dot . 19] [362 -142 28 equals = 23]]
+end
+
+to hit.key :point
+  localmake "px first :point
+  localmake "py last :point
+  foreach :keys [
+    if and ((magnitude (:px - first ?)) <= (item 3 ?)) ((magnitude (:py - item 2 ?)) <= 23) [
+      output item 4 ?
+    ]
+  ]
+  output "
+end
+
+to box :x :y :w :h :ink
+  penup
+  setpensize 1
+  setpencolor :ink
+  setxy (:x - :w) (:y - :h)
+  filled :ink [
+    setxy (:x - :w) (:y + :h)
+    setxy (:x + :w) (:y + :h)
+    setxy (:x + :w) (:y - :h)
+    setxy (:x - :w) (:y - :h)
+  ]
+end
+
+to stroke :x1 :y1 :x2 :y2 :width :ink
+  penup
+  setpensize :width
+  setpencolor :ink
+  setxy :x1 :y1
+  pendown
+  setxy :x2 :y2
+  penup
+end
+
+to caption :x :y :size :ink :s
+  if emptyp :s [stop]
+  penup
+  setpencolor :ink
+  setlabelheight :size
+  localmake "metrics labelsize
+  localmake "half.width ((first :metrics) * (count :s)) / 2
+  setxy (round (:x - :half.width)) (round (:y - (last :metrics) / 2))
+  label :s
+end
+
+to draw.key :spec
+  localmake "x first :spec
+  localmake "y item 2 :spec
+  localmake "w item 3 :spec
+  localmake "k item 4 :spec
+  localmake "face item 5 :spec
+  localmake "base last :spec
+  localmake "ink 20
+  localmake "size 17
+  if :base = 19 [make "size 22]
+  if :k = "sign [make "size 17]
+  if :base = 25 [make "ink 24]
+  if :base = 26 [make "ink 22 make "size 25]
+  if :base = 23 [make "ink 16 make "size 25]
+  if :base = 17 [make "ink 21]
+  if :k = "turn [make "ink 22]
+  if :k = :units [make "base 22 make "ink 16]
+  if :k = :focused [
+    if :base = 23 [make "base 16 make "ink 23]
+    box :x :y :w 23 23
+    make "w :w - 2
+  ]
+  localmake "h 23
+  if :k = :focused [make "h 21]
+  box :x :y :w :h :base
+  caption :x :y :size :ink :face
+end
+
+to op.symbol
+  foreach :keys [if (item 4 ?) = :pending [output item 5 ?]]
+  output "
+end
+
+to draw.screen
+  box 142 151 248 42 20
+  localmake "line :history
+  if :pending <> " [
+    make "line (word display.number :left.value "| | op.symbol)
+  ]
+  if :fault <> " [
+    box 142 177 248 16 25
+    caption 142 177 17 24 (word "|ERROR  | :fault)
+  ]
+  if :fault = " [caption 142 176 17 26 :line]
+  caption 142 136 35 16 readout
+end
+
+to dial.ticks :cx :cy
+  setxy :cx :cy
+  setheading 0
+  setpensize 1
+  setpencolor 27
+  pendown
+  arc 360 94
+  penup
+  repeat 72 [
+    setxy :cx :cy
+    setheading (5 * repcount)
+    forward 98
+    ifelse (remainder repcount 3) = 0 [
+      setpencolor 21 pendown forward 7
+    ] [
+      setpencolor 27 pendown forward 3
+    ]
+    penup
+  ]
+  stroke (:cx - 94) :cy (:cx + 94) :cy 1 27
+  stroke :cx (:cy - 94) :cx (:cy + 94) 1 27
+  caption (:cx + 122) :cy 14 21 "0
+  caption (:cx - 121) :cy 14 21 "180
+  caption :cx (:cy + 119) 14 21 "90
+  caption :cx (:cy - 119) 14 21 "270
+end
+
+to trace.angle
+  localmake "cx -259
+  localmake "cy 18
+  localmake "dx sine.deg (90 - :angle)
+  localmake "dy sine.deg :angle
+  localmake "tx :cx + 94 * :dx
+  localmake "ty :cy + 94 * :dy
+  box :cx 18 133 131 17
+  dial.ticks :cx :cy
+  stroke :cx :cy :tx :cy 4 23
+  stroke :tx :cy :tx :ty 4 22
+  stroke :cx :cy :tx :ty 2 20
+  box :cx :cy 3 3 20
+  box :cx -140 133 25 17
+  caption (:cx - 64) -129 14 23 "|X / COS|
+  caption (:cx + 64) -129 14 22 "|Y / SIN|
+  caption (:cx - 64) -150 17 20 component :dx
+  caption (:cx + 64) -150 17 20 component :dy
+  box :cx 172 133 22 16
+  caption :cx 183 18 22 "|TURTLE   /   01|
+  caption :cx 161 14 20 (word display.number in.units :angle "| | :units)
+end
+
+to component :n
+  if (magnitude :n) < 0.00005 [output "0.0000]
+  output form :n 0 4
+end
+
+to render :previous :redial
+  hideturtle
+  foreach :keys [
+    localmake "k item 4 ?
+    if (or (:previous = ") (:k = :previous) (:k = :focused) (memberp :k [DEG RAD])) [
+      draw.key ?
+    ]
+  ]
+  draw.screen
+  if :redial [trace.angle]
+  ; Heading zero points north. The mathematical dial starts east.
+  penup
+  setxy -259 18
+  setheading (90 - :angle)
+  forward 74
+  setpensize 2
+  setpencolor 23
+  showturtle
+end

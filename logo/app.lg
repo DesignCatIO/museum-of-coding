@@ -1,0 +1,58 @@
+to keyboard.key :ch
+  localmake "code ascii :ch
+  if memberp :code [10 13] [output "equals]
+  if :code = 8 [output "back]
+  if :code = 127 [output "ce]
+  if :code = 27 [output "ac]
+  if memberp :ch "0123456789 [output :ch]
+  foreach [[. dot] [+ add] [- sub] [* mul] [/ div] [^ pow] [= equals] [c ac] [n sign] [d DEG] [r RAD] [t turn] [s sin] [p pi] [q quit]] [
+    if :ch = (first ?) [output last ?]
+  ]
+  output "
+end
+
+to queue.click [:buttonact []]
+  if button = 1 [make "clicks lput clickpos :clicks]
+end
+
+to invoke.key :key
+  if :key = " [stop]
+  if :key = "quit [bye]
+  localmake "previous :focused
+  localmake "old.angle :angle
+  localmake "old.units :units
+  make "focused :key
+  ifelse :key = "dot [press ".] [press :key]
+  render :previous (or (:angle <> :old.angle) (:units <> :old.units) (:key = "ac))
+  if procedurep "verify.frame [verify.frame]
+end
+
+to launch
+  fullscreen
+  window
+  hideturtle
+  penup
+  palette.setup
+  setbackground 16
+  clearscreen
+  norefresh
+  arrange
+  make "units "DEG
+  make "focused "ac
+  make "clicks []
+  reset.calc
+  render " "true
+  make "buttonact [queue.click]
+  if procedurep "verify.frame [verify.frame]
+  forever [
+    if not emptyp :clicks [
+      localmake "point first :clicks
+      make "clicks bf :clicks
+      invoke.key hit.key :point
+    ]
+    if keyp [invoke.key keyboard.key readchar]
+    wait 1
+  ]
+end
+
+launch

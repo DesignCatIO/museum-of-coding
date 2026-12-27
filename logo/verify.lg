@@ -1,0 +1,9 @@
+; Loaded only by the private display test. Record the committed state
+; and actual turtle heading at each completed frame.
+to verify.frame
+  openappend "frames
+  setwrite "frames
+  print (list :focused readout :units display.number :angle display.number heading :fault)
+  setwrite []
+  close "frames
+end
