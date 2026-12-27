@@ -100,4 +100,14 @@ defmodule Ledger.MathTest do
     assert Math.format(-2.0e24) == "-2e24"
     assert Math.format(1 / 3) == "0.333333333333"
   end
+
+  test "quarter turns remain exact after large multiples of pi" do
+    assert {:error, _} = Math.evaluate("tan(999*pi/2)", :rad)
+    assert {:error, _} = Math.evaluate("tan(-1000001*pi/2)", :rad)
+    assert {:error, _} = Math.evaluate("1/cos(90)")
+    assert {:error, _} = Math.evaluate("sin(1e13)", :rad)
+    assert Math.evaluate("sin(pi)", :rad) == {:ok, 0.0}
+    assert Math.evaluate("tan(-180)") == {:ok, 0.0}
+    assert {:ok, 1.0e-20} = Math.evaluate("sin(1e-20)", :rad)
+  end
 end

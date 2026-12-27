@@ -140,19 +140,31 @@ defmodule Ledger.Math do
   defp function("log10", x, _), do: :math.log10(x)
   defp function("exp", x, _), do: :math.exp(x)
 
+  defp function(name, x, :rad) when name in ["sin", "cos", "tan"] and abs(x) > 1.0e12,
+    do: reject("Angle exceeds one trillion radians")
+
   defp function(name, x, mode) when name in ["sin", "cos", "tan"] do
     angle = if mode == :deg, do: :math.fmod(x, 360.0) * :math.pi() / 180.0, else: x
+    quarter_turns = angle / (:math.pi() / 2)
+    nearest = round(quarter_turns)
 
-    case name do
-      "sin" ->
-        :math.sin(angle)
+    # Error from multiplying pi by a large integer grows with its magnitude.
+    # Keep quadrant zeros exact so their reciprocals also fail correctly.
+    if abs(quarter_turns - nearest) <= abs(nearest) * 4.0e-16 do
+      quadrant = Integer.mod(nearest, 4)
 
-      "cos" ->
-        :math.cos(angle)
-
-      "tan" ->
-        if abs(:math.cos(angle)) < 1.0e-14, do: reject("Tangent is undefined at this angle")
-        :math.tan(angle)
+      case name do
+        "sin" -> elem({0.0, 1.0, 0.0, -1.0}, quadrant)
+        "cos" -> elem({1.0, 0.0, -1.0, 0.0}, quadrant)
+        "tan" when quadrant in [1, 3] -> reject("Tangent is undefined at this angle")
+        "tan" -> 0.0
+      end
+    else
+      case name do
+        "sin" -> :math.sin(angle)
+        "cos" -> :math.cos(angle)
+        "tan" -> :math.tan(angle)
+      end
     end
   end
 
