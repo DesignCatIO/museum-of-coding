@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+command -v erl >/dev/null || { echo "Arcdesk requires Erlang (erl)" >&2; exit 1; }
+for program in plushie-renderer entrypoint.sh; do
+    [[ -x $program ]] || { echo "Missing executable $PWD/$program. Run gleam/build.sh again." >&2; exit 1; }
+done
+export ERL_FLAGS="+S 2:2"
+exec ./entrypoint.sh run
