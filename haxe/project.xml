@@ -1,0 +1,8 @@
+<project>
+    <meta title="Pip 35" package="org.museumofcoding.pip35" version="1.0.0" company="Museum of Coding" />
+    <app main="Main" file="Pip35" path="build" />
+    <source path="src" />
+    <window width="480" height="680" resizable="true" title="Pip 35" background="#CDE7EB" hardware="false" fps="30" />
+    <set name="lime-no-webview" />
+    <haxelib name="openfl" />
+</project>
