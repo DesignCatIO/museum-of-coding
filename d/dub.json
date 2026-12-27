@@ -1,0 +1,7 @@
+{
+  "name": "function-palette",
+  "targetName": "calc-gui",
+  "targetPath": "bin",
+  "targetType": "executable",
+  "dependencies": { "gtk-d:gtkd": "3.11.0" }
+}
