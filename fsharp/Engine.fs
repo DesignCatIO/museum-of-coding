@@ -80,9 +80,9 @@ let evaluate angle answer (source: string) =
         if whole + fraction = 0 then reject "Expected digits"
         if peek() = 'e' || peek() = 'E' then
             advance()
-            if peek() = '+' || peek() = '-' then advance()
+            if peek() = '+' || peek() = '-' || peek() = '−' then advance()
             if digits() = 0 then reject "Missing exponent"
-        match Double.TryParse(source[start..pos-1], NumberStyles.Float, CultureInfo.InvariantCulture) with
+        match Double.TryParse(source[start..pos-1].Replace('−', '-'), NumberStyles.Float, CultureInfo.InvariantCulture) with
         | true, n -> result "Number" n
         | _ -> reject "Invalid number"
     let binary op left right =
