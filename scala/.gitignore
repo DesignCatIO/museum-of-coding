@@ -1,0 +1,6 @@
+/bin/
+/.build/
+/.bsp/
+/.metals/
+target/
+/project/project/
