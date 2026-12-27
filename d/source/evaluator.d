@@ -63,7 +63,10 @@ private double apply(string name, double x, Angle angle)
             const double halfTurn = angle == Angle.deg ? 180 : PI;
             if (abs(x) > halfTurn * 1e6)
                 throw new CalculationError("Angle exceeds one million half-turns");
-            double reduced = (x % (halfTurn * 2)) * scale;
+            const rotation = x % (halfTurn * 2);
+            const reduced = rotation * scale;
+            if (rotation % halfTurn == 0 && name != "cos") return 0;
+            if (abs(rotation % halfTurn) == halfTurn / 2 && name == "cos") return 0;
             if (name == "sin") return sin(reduced);
             if (name == "cos") return cos(reduced);
             if (abs(cos(reduced)) <= max(1e-12, 8 * double.epsilon * abs(x * scale)))
@@ -133,7 +136,20 @@ private struct Parser
             import std.conv : to, ConvException;
             auto literal = token.text;
             token = scanner.next;
-            try { return checked(literal.to!double); }
+            try
+            {
+                double value = checked(literal.to!double);
+                if (value == 0)
+                {
+                    foreach (ch; literal)
+                    {
+                        if (ch == 'e' || ch == 'E') break;
+                        if (ch >= '1' && ch <= '9')
+                            throw new CalculationError("Number too small");
+                    }
+                }
+                return value;
+            }
             catch (ConvException) { throw new CalculationError("Invalid number"); }
         }
         if (consume("pi")) return PI;
@@ -172,6 +188,10 @@ unittest
     check("acos(0)", 90);
     check("atan(1)", PI / 4, Angle.rad);
     check("tan(45)", 1);
+    assert(evaluate("sin(180)") == 0);
+    assert(evaluate("tan(-pi)", Angle.rad) == 0);
+    assert(evaluate("cos(3*pi/2)", Angle.rad) == 0);
+    assert(evaluate("0e-99") == 0);
     check("log10(1000)", 3);
     check("ln(e)", 1);
     check("sq(sqrt(9))+inv(2)+exp(0)", 10.5);
@@ -188,7 +208,8 @@ unittest
                    "1/0", "inv(0)", "(-2)!", "0.2!", "171!", "sqrt(-1)",
                    "tan(-270)", "tan(90)", "asin(2)", "acos(-2)", "ln(0)",
                    "log(-1)", "0^-1", "(-1)^.5", "exp(800)", "1e300*1e300",
-                   "1e400", "2e-3.1", "nope(1)", "2(3)", "-".replicate(65) ~ "1"])
+                   "1e400", "1e-500", "1/cos(-270)", "2e-3.1", "nope(1)", "2(3)",
+                   "-".replicate(65) ~ "1"])
         assertThrown!CalculationError(evaluate(bad), bad);
     assertThrown!CalculationError(evaluate("tan(3*pi/2)", Angle.rad));
 }
