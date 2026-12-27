@@ -36,6 +36,14 @@ program test_session
         call panel%submit('Ans+1')
     end do
     if (panel%ledger(rows)%degrees .or. panel%ledger(rows)%value /= 3) error stop 'bounded log'
+    panel = instrument()
+    call panel%submit("tan(90)")
+    panel%degrees = .false.
+    call panel%submit("tan(90)")
+    if (.not. panel%committed) error stop "RAD retry"
+    panel%degrees = .true.
+    call panel%submit("tan(90)")
+    if (panel%committed .or. panel%error == "" .or. panel%count /= 1) error stop "DEG retry"
     print '(a)', 'Session tests passed'
 contains
     subroutine recovery(text)

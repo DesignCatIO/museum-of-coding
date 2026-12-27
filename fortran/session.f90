@@ -30,7 +30,9 @@ contains
         character(*), intent(in) :: text
         real(dp) :: result
 
-        if (self%committed) return
+        ! Enter can repeat the same input under a newly selected angle unit.
+        if (self%committed .and. (self%ledger(1)%degrees .eqv. self%degrees)) return
+        self%committed = .false.
         call calculate(text, self%degrees, self%ans, result, self%error)
         if (self%error /= '') return
         self%ans = result
