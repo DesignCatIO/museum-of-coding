@@ -87,6 +87,10 @@ func _input(event: InputEvent) -> void:
 			held.erase(code)
 			get_viewport().set_input_as_handled()
 		return
+	if event.ctrl_pressed and code == KEY_Q:
+		get_viewport().set_input_as_handled()
+		get_tree().quit()
+		return
 	if event.ctrl_pressed or event.meta_pressed or event.alt_pressed:
 		return
 	var legend: String = SHIFTED.get(String.chr(event.unicode), "") if event.unicode else ""
