@@ -72,9 +72,13 @@
       (and (double? x) (zero? d)) 0.0
       :else x)))
 
+(defn- nonzero-result [x]
+  (when (zero? x) (fail "Numeric underflow"))
+  x)
+
 (defn- divide [x y]
   (when (zero? y) (fail "Division by zero"))
-  (/ x y))
+  (if (zero? x) 0 (nonzero-result (/ x y))))
 
 (defn- factorial [x]
   (when (or (neg? x) (ratio? x) (not= (double x) (Math/rint (double x))))
@@ -82,15 +86,23 @@
   (when (> x 170) (fail "Factorial limit is 170"))
   (reduce *' 1 (range 2 (inc (long x)))))
 
+(defn- radians [x]
+  ;; Floating rem can lose the entire remainder for large degree inputs.
+  (Math/toRadians (if (double? x)
+                    (Math/IEEEremainder x 360.0)
+                    (double (rem x 360)))))
+
+(defn- multiply [x y]
+  (if (or (zero? x) (zero? y)) 0 (nonzero-result (*' x y))))
+
 (defn- unary [op x mode]
   (let [d (double x)
         deg? (= :deg mode)
-        angle (if deg? (Math/toRadians (double (rem x 360))) d)
         inverse #(if deg? (Math/toDegrees %) %)]
     (case op
       "+" x
       "-" (-' x)
-      "square" (*' x x)
+      "square" (multiply x x)
       "sqrt" (Math/sqrt d)
       "inv" (divide 1 x)
       ("fact" "!") (factorial x)
@@ -99,12 +111,15 @@
         (not (pos? x)) (fail "Logarithms need a positive number")
         (= op "ln") (Math/log d)
         :else (Math/log10 d))
-      "exp" (Math/exp d)
-      "sin" (Math/sin angle)
-      "cos" (Math/cos angle)
-      "tan" (if (<= (abs (Math/cos angle)) (max 1e-14 (* 2 (Math/ulp angle))))
-              (fail "Tangent undefined at a quarter-turn")
-              (Math/tan angle))
+      "exp" (nonzero-result (Math/exp d))
+      ("sin" "cos" "tan")
+      (let [angle (if deg? (radians x) d)]
+        (case op
+          "sin" (Math/sin angle)
+          "cos" (Math/cos angle)
+          "tan" (if (<= (abs (Math/cos angle)) (max 1e-14 (* 2 (Math/ulp angle))))
+                  (fail "Tangent undefined at a quarter-turn")
+                  (Math/tan angle))))
       "asin" (inverse (Math/asin d))
       "acos" (inverse (Math/acos d))
       "atan" (inverse (Math/atan d)))))
@@ -113,11 +128,20 @@
   (case op
     "+" (+' x y)
     "-" (-' x y)
-    "*" (*' x y)
+    "*" (multiply x y)
     "/" (divide x y)
-    "^" (if (and (zero? x) (neg? y))
-          (fail "Division by zero")
-          (Math/pow (double x) (double y)))))
+    "^" (cond
+          (and (zero? x) (neg? y)) (fail "Division by zero")
+          (zero? x) (if (zero? y) 1 0)
+          :else (nonzero-result (Math/pow (double x) (double y))))))
+
+(defn- literal [token]
+  (if (re-matches #"\d+" token)
+    (bigint token)
+    (let [x (Double/parseDouble token)]
+      (if (re-find #"[1-9]" (first (str/split token #"e")))
+        (nonzero-result x)
+        x))))
 
 (defn calculate [tree mode ans]
   (checked
@@ -131,7 +155,7 @@
        "pi" Math/PI
        "e" Math/E
        "ans" ans
-       (if (re-matches #"\d+" tree) (bigint tree) (Double/parseDouble tree))))))
+       (literal tree)))))
 
 (defn display [x]
   (if (and (rational? x) (<= (count (str x)) 16))
