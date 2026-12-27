@@ -95,3 +95,21 @@ errors :: proc(t: ^testing.T) {
 	expect(t, 2, .D4, .Sign, .Root, .Sign, .Root)
 	expect(t, 6, .D9, .D9, .D9, .Exp, .D3, .Fact)
 }
+
+@(test)
+limits :: proc(t: ^testing.T) {
+	reject(t, .Range, .Square, .D1, .D6, .D0, .Fact, .Recip)
+	reject(t, .Range, .Equal, .D1, .D6, .D0, .Fact, .Recip, .Div, .D1, .D6, .D0, .Fact)
+	c: Calc
+	apply(&c, .Sign)
+	for i in 0 ..< 14 { apply(&c, .D8) }
+	press(&c, .Point, .D7)
+	testing.expect_value(t, c.fault, Fault.Full)
+	testing.expect_value(t, display(&c), "-88888888888888.")
+	press(&c, .Back, .Back, .D7, .Sign)
+	testing.expect_value(t, display(&c), "88888888888887")
+	press(&c, .AC, .D0, .Sign, .Equal)
+	testing.expect_value(t, display(&c), "0")
+	press(&c, .D1, .D0, .Pow, .D1, .D2, .Equal)
+	testing.expect_value(t, display(&c), "1e+12")
+}

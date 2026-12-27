@@ -82,10 +82,15 @@ binary :: proc(key: Key, x, y: f64) -> (f64, Fault) {
 	#partial switch key {
 	case .Add: return x+y, .OK
 	case .Sub: return x-y, .OK
-	case .Mul: return x*y, .OK
+	case .Mul:
+		v := x*y
+		if x != 0 && y != 0 && v == 0 { return x, .Range }
+		return v, .OK
 	case .Div:
 		if y == 0 { return x, .Divide }
-		return x/y, .OK
+		v := x/y
+		if x != 0 && v == 0 { return x, .Range }
+		return v, .OK
 	case .Pow:
 		if x == 0 && y <= 0 || x < 0 && y != math.trunc(y) { return x, .Domain }
 		if x != 0 && abs(y * math.ln(abs(x))) > 691 { return x, .Range }
@@ -96,7 +101,7 @@ binary :: proc(key: Key, x, y: f64) -> (f64, Fault) {
 
 unary :: proc(key: Key, x: f64, mode: Mode) -> (f64, Fault) {
 	#partial switch key {
-	case .Square: return x*x, .OK
+	case .Square: return binary(.Mul, x, x)
 	case .Root:
 		if x < 0 { return x, .Domain }
 		return math.sqrt(x), .OK
@@ -147,7 +152,9 @@ unary :: proc(key: Key, x: f64, mode: Mode) -> (f64, Fault) {
 
 check :: proc(x: f64, fault: Fault) -> Fault {
 	if fault != .OK { return fault }
-	if math.is_nan(x) || math.is_inf(x) || abs(x) > 1e300 { return .Range }
+	if math.is_nan(x) || math.is_inf(x) || abs(x) > 1e300 || (x != 0 && abs(x) < 1e-300) {
+		return .Range
+	}
 	return .OK
 }
 
