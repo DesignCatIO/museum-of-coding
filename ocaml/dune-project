@@ -1,2 +1,8 @@
 (lang dune 3.8)
 (name arbor)
+
+(package
+ (name arbor)
+ (depends
+  (ocaml (>= 5.0))
+  (lablgtk3 (>= 3.1.5))))
