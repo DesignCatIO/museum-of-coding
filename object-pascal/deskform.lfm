@@ -1,0 +1,132 @@
+object Instrument: TInstrument
+  Left = 200
+  Top = 200
+  Width = 600
+  Height = 506
+  ClientWidth = 600
+  ClientHeight = 506
+  Caption = 'Meridian'
+  Constraints.MinWidth = 560
+  Constraints.MinHeight = 458
+  Font.Name = 'DejaVu Sans'
+  Font.Height = -14
+  KeyPreview = True
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnKeyDown = FormKeyDown
+  OnKeyPress = FormKeyPress
+  OnResize = Arrange
+  object Maker: TLabel
+    Left = 17
+    Top = 12
+    Caption = 'M E R I D I A N'
+    Font.Name = 'DejaVu Sans'
+    Font.Height = -16
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object Model: TLabel
+    Left = 275
+    Width = 307
+    Top = 13
+    Height = 21
+    Anchors = [akTop, akRight]
+    Alignment = taRightJustify
+    AutoSize = False
+    Caption = 'SC  166   /   Scientific calculator'
+  end
+  object ScreenPanel: TPanel
+    Left = 16
+    Top = 42
+    Width = 568
+    Height = 100
+    Anchors = [akLeft, akTop, akRight]
+    BevelOuter = bvLowered
+    BevelWidth = 3
+    Color = $0038311B
+    ParentBackground = False
+    ParentColor = False
+    TabOrder = 0
+    object Receipt: TLabel
+      Left = 14
+      Top = 10
+      Width = 540
+      Height = 22
+      Alignment = taRightJustify
+      Anchors = [akLeft, akTop, akRight]
+      AutoSize = False
+      Font.Color = $00CCDFC2
+      Font.Name = 'DejaVu Sans Mono'
+      Font.Height = -15
+      ParentFont = False
+    end
+    object ValueBox: TEdit
+      Left = 12
+      Top = 34
+      Width = 544
+      Height = 56
+      Anchors = [akLeft, akTop, akRight]
+      Alignment = taRightJustify
+      AutoSize = False
+      BorderStyle = bsNone
+      Color = $0038311B
+      Font.Color = $00E4FFF3
+      Font.Name = 'DejaVu Sans Mono'
+      Font.Height = -37
+      ParentFont = False
+      ReadOnly = True
+      TabOrder = 0
+      Text = '0'
+      OnEnter = FocusChange
+      OnExit = FocusChange
+    end
+  end
+  object UnitsBox: TGroupBox
+    Left = 16
+    Top = 152
+    Width = 234
+    Height = 62
+    Caption = ' Angle '
+    TabOrder = 1
+    object Degree: TRadioButton
+      Left = 22
+      Top = 6
+      Caption = 'DEG'
+      Checked = True
+      TabStop = True
+      TabOrder = 0
+      OnClick = ModeClick
+    end
+    object Radian: TRadioButton
+      Left = 125
+      Top = 6
+      Caption = 'RAD'
+      TabOrder = 1
+      OnClick = ModeClick
+    end
+  end
+  object Status: TStatusBar
+    Left = 0
+    Top = 482
+    Width = 600
+    Height = 24
+    SimplePanel = False
+    Panels = <
+      item
+        Width = 245
+        Text = 'Memory empty'
+      end
+      item
+        Width = 355
+        Text = 'Ready'
+      end>
+  end
+  object Flash: TTimer
+    Enabled = False
+    Interval = 115
+    OnTimer = ReleaseKey
+    Left = 4
+    Top = 4
+  end
+end
