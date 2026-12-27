@@ -29,4 +29,6 @@ pub fn build(b: *std.Build) void {
         .optimize = .Debug,
     }) });
     b.step("test", "Run calculator tests with leak checks").dependOn(&b.addRunArtifact(tests).step);
+    const ui_tests = b.addTest(.{ .root_module = exe.root_module });
+    b.step("test-ui", "Run DVUI interaction tests inside a private display").dependOn(&b.addRunArtifact(ui_tests).step);
 }
