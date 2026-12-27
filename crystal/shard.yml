@@ -1,0 +1,12 @@
+name: facets
+version: 1.0.0
+
+crystal: ">= 1.21.0"
+
+dependencies:
+  gtk4:
+    github: hugopl/gtk4.cr
+
+targets:
+  calc-gui:
+    main: src/main.cr
