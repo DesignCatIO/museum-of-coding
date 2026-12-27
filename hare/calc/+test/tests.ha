@@ -129,3 +129,13 @@ fn near(got: f64, want: f64) void = {
 	enter(&s, key::ADD, key::RECALL, key::EQ);
 	assert(s.value == 3f64);
 };
+
+@test fn numeric_bounds() void = {
+	assert(binary(key::MUL, 1.0e-200, 1.0e-200) is !fault);
+	assert(binary(key::DIV, 1.0e-200, 1.0e110) is !fault);
+	assert(unary(key::SQUARE, 1.0e200, false) is !fault);
+	assert(unary(key::EXP, -1000f64, false) is !fault);
+	assert(binary(key::POW, -2f64, 3f64)! == -8f64);
+	assert(binary(key::MUL, 0f64, 1.0e-200)! == 0f64);
+	assert(binary(key::POW, 0f64, 0.5)! == 0f64);
+};

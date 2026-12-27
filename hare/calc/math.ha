@@ -22,9 +22,10 @@ export fn message(err: fault) str = {
 	};
 };
 
-fn checked(x: f64) (f64 | !fault) = {
+fn checked(x: f64, nonzero: bool = false) (f64 | !fault) = {
 	if (math::isnan(x)) return fault::DOMAIN;
-	if (math::isinf(x)) return fault::RANGE;
+	if (math::isinf(x) || math::issubnormalf64(x) ||
+			(nonzero && x == 0f64)) return fault::RANGE;
 	return if (x == 0f64) 0f64 else x;
 };
 
@@ -32,17 +33,15 @@ fn binary(op: key, a: f64, b: f64) (f64 | !fault) = {
 	switch (op) {
 	case key::ADD => return checked(a + b);
 	case key::SUB => return checked(a - b);
-	case key::MUL => return checked(a * b);
+	case key::MUL => return checked(a * b, a != 0f64 && b != 0f64);
 	case key::DIV =>
 		if (b == 0f64) return fault::DIV_ZERO;
-		return checked(a / b);
+		return checked(a / b, a != 0f64);
 	case key::POW =>
 		if (a == 0f64 && b <= 0f64) return fault::DOMAIN;
 		if (a < 0f64 && math::truncf64(b) != b) return fault::DOMAIN;
 		if (math::absf64(b) > 1024f64) return fault::RANGE;
-		const result = math::powf64(a, b);
-		if (result == 0f64 && a != 0f64) return fault::RANGE;
-		return checked(result);
+		return checked(math::powf64(a, b), a != 0f64);
 	case => abort();
 	};
 };
@@ -57,14 +56,14 @@ fn trig(op: key, x: f64, rad: bool) (f64 | !fault) = {
 	const even = magnitude == 0f64 || magnitude == 2f64 * quarter;
 	const r = if (rad) angle else angle * (math::PI / 180f64);
 	switch (op) {
-	case key::SIN => return if (even) 0f64 else math::sinf64(r);
-	case key::COS => return if (odd) 0f64 else math::cosf64(r);
+	case key::SIN => return if (even) 0f64 else checked(math::sinf64(r), true);
+	case key::COS => return if (odd) 0f64 else checked(math::cosf64(r), true);
 	case key::TAN =>
 		if (odd || (rad && math::absf64(math::cosf64(x)) <=
 				4f64 * math::F64_EPS * math::absf64(x))) {
 			return fault::POLE;
 		};
-		return if (even) 0f64 else math::tanf64(r);
+		return if (even) 0f64 else checked(math::tanf64(r), true);
 	case => abort();
 	};
 };
@@ -75,7 +74,7 @@ fn unary(op: key, x: f64, rad: bool) (f64 | !fault) = {
 	case key::SIGN => return checked(-x);
 	case key::PI => return math::PI;
 	case key::E => return math::E;
-	case key::SQUARE => return checked(x * x);
+	case key::SQUARE => return binary(key::MUL, x, x);
 	case key::ROOT =>
 		if (x < 0f64) return fault::DOMAIN;
 		return checked(math::sqrtf64(x));
@@ -91,10 +90,7 @@ fn unary(op: key, x: f64, rad: bool) (f64 | !fault) = {
 		if (x <= 0f64) return fault::DOMAIN;
 		return checked(if (op == key::LN) math::logf64(x)
 			else math::log10f64(x));
-	case key::EXP =>
-		const result = math::expf64(x);
-		if (result == 0f64) return fault::RANGE;
-		return checked(result);
+	case key::EXP => return checked(math::expf64(x), true);
 	case key::SIN, key::COS, key::TAN => return trig(op, x, rad);
 	case key::ASIN, key::ACOS =>
 		if (math::absf64(x) > 1f64) return fault::DOMAIN;
