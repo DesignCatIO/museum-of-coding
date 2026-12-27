@@ -56,7 +56,7 @@ class Calculator {
     }
 
     public function press(key:String) {
-        var recovering = error != "";
+        var recovering = error != "" && error != "Entry full";
         error = "";
         try {
             switch key {
@@ -86,7 +86,8 @@ class Calculator {
                     else if (entry.indexOf(".") < 0) edit(entry + ".");
                 case _ if (key.length == 1 && key >= "0" && key <= "9"):
                     var base = recovering || entry == "0" ? "" : entry;
-                    if (base.length >= 14) throw "Entry full";
+                    var digits = base.length - (base.charAt(0) == "-" ? 1 : 0) - (base.indexOf(".") >= 0 ? 1 : 0);
+                    if (digits >= 14) throw "Entry full";
                     edit(base + key);
                 default:
                     store(unary(key));
