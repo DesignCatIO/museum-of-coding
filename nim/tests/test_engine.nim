@@ -40,6 +40,8 @@ suite "algebra":
                 "exp(1000)", "10^400", "1e999", "1e308*2*0", "tan(-270)", "tan(360090)"]:
       expect CalcError: discard evaluate(bad)
     expect CalcError: discard evaluate("tan(pi/2)", RAD)
+    expect CalcError: discard evaluate("tan(10003*pi/2)", RAD)
+    near evaluate("tan(pi/4)", RAD), 1.0
   test "display rounding":
     check display(evaluate("-0")) == "0"
     check display(14.0) == "14"

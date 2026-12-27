@@ -45,7 +45,9 @@ proc apply(name: string, x: float, unit: Angle): float =
     of "sin": result = sin(radians)
     of "cos": result = cos(radians)
     else:
-      if abs(cos(radians)) < 1e-14:
+      # Rounding the input to a distant odd multiple of π/2 introduces
+      # an absolute error proportional to the magnitude of the angle.
+      if abs(cos(radians)) <= max(1e-14, 5e-16 * abs(radians)):
         fail("Tangent undefined at this angle")
       result = tan(radians)
   of "asin", "acos", "atan":
