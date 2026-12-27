@@ -6,6 +6,10 @@ for tool in flutter cmake ninja clang++ pkg-config; do
   command -v "$tool" >/dev/null || { echo "Missing tool: $tool" >&2; exit 1; }
 done
 pkg-config --print-errors --exists gtk+-3.0
+if [[ "$(flutter --version --machine)" != *'"flutterVersion"'* ]]; then
+  echo 'Flutter did not start. Put a writable Flutter SDK on PATH.' >&2
+  exit 1
+fi
 
 get_flags=(--enforce-lockfile)
 if [[ "${FOLD_OFFLINE:-0}" == 1 ]]; then
