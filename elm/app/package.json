@@ -1,0 +1,12 @@
+{
+  "name": "museum.elm.step",
+  "main": "index.html",
+  "nodejs": false,
+  "window": {
+    "title": "Step · Elm",
+    "width": 580,
+    "height": 740,
+    "min_width": 480,
+    "min_height": 610
+  }
+}

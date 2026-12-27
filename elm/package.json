@@ -1,0 +1,9 @@
+{
+  "name": "elm-step-lab",
+  "private": true,
+  "devDependencies": {
+    "elm": "0.19.1-6",
+    "elm-test": "0.19.1-revision17",
+    "nw": "0.123.0"
+  }
+}

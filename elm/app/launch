@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -eu
+cd -- "$(dirname -- "$0")"
+exec ../node_modules/nw/nwjs-v0.123.0-linux-x64/nw "$PWD"
