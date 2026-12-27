@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dlg:window PUBLIC "-//OpenOffice.org//DTD OfficeDocument 1.0//EN" "dialog.dtd">
+<dlg:window xmlns:dlg="http://openoffice.org/2000/dialog" xmlns:script="http://openoffice.org/2000/script"
+ dlg:id="Panel" dlg:left="90" dlg:top="65" dlg:width="319" dlg:height="251"
+ dlg:closeable="true" dlg:moveable="true" dlg:title="Fieldbook  •  Scientific calculator">
+ <dlg:bulletinboard>
+  <dlg:text dlg:id="Title" dlg:left="10" dlg:top="7" dlg:width="128" dlg:height="13" dlg:value="F I E L D B O O K"/>
+  <dlg:text dlg:id="Trace" dlg:left="140" dlg:top="7" dlg:width="169" dlg:height="13" dlg:align="right"/>
+  <dlg:textfield dlg:id="LCD" dlg:tab-index="0" dlg:left="10" dlg:top="23" dlg:width="299" dlg:height="37" dlg:align="right" dlg:readonly="true" dlg:value="0"/>
+  <dlg:text dlg:id="Mode" dlg:left="10" dlg:top="67" dlg:width="49" dlg:height="14"/>
+  <dlg:text dlg:id="Notice" dlg:left="58" dlg:top="67" dlg:width="251" dlg:height="14" dlg:align="right"/>
+  <dlg:button dlg:id="Key1" dlg:tab-index="1" dlg:left="10" dlg:top="88" dlg:width="39" dlg:height="23" dlg:tag="sin" dlg:value="sin"/>
+  <dlg:button dlg:id="Key2" dlg:tab-index="2" dlg:left="52" dlg:top="88" dlg:width="39" dlg:height="23" dlg:tag="cos" dlg:value="cos"/>
+  <dlg:button dlg:id="Key3" dlg:tab-index="3" dlg:left="94" dlg:top="88" dlg:width="39" dlg:height="23" dlg:tag="tan" dlg:value="tan"/>
+  <dlg:button dlg:id="Key4" dlg:tab-index="4" dlg:left="144" dlg:top="88" dlg:width="39" dlg:height="23" dlg:tag="DEG" dlg:value="DEG"/>
+  <dlg:button dlg:id="Key5" dlg:tab-index="5" dlg:left="186" dlg:top="88" dlg:width="39" dlg:height="23" dlg:tag="RAD" dlg:value="RAD"/>
+  <dlg:button dlg:id="Key6" dlg:tab-index="6" dlg:left="228" dlg:top="88" dlg:width="39" dlg:height="23" dlg:tag="CE" dlg:value="CE"/>
+  <dlg:button dlg:id="Key7" dlg:tab-index="7" dlg:left="270" dlg:top="88" dlg:width="39" dlg:height="23" dlg:tag="AC" dlg:value="AC"/>
+  <dlg:button dlg:id="Key8" dlg:tab-index="8" dlg:left="10" dlg:top="114" dlg:width="39" dlg:height="23" dlg:tag="asin" dlg:value="asin"/>
+  <dlg:button dlg:id="Key9" dlg:tab-index="9" dlg:left="52" dlg:top="114" dlg:width="39" dlg:height="23" dlg:tag="acos" dlg:value="acos"/>
+  <dlg:button dlg:id="Key10" dlg:tab-index="10" dlg:left="94" dlg:top="114" dlg:width="39" dlg:height="23" dlg:tag="atan" dlg:value="atan"/>
+  <dlg:button dlg:id="Key11" dlg:tab-index="11" dlg:left="144" dlg:top="114" dlg:width="39" dlg:height="23" dlg:tag="7" dlg:value="7"/>
+  <dlg:button dlg:id="Key12" dlg:tab-index="12" dlg:left="186" dlg:top="114" dlg:width="39" dlg:height="23" dlg:tag="8" dlg:value="8"/>
+  <dlg:button dlg:id="Key13" dlg:tab-index="13" dlg:left="228" dlg:top="114" dlg:width="39" dlg:height="23" dlg:tag="9" dlg:value="9"/>
+  <dlg:button dlg:id="Key14" dlg:tab-index="14" dlg:left="270" dlg:top="114" dlg:width="39" dlg:height="23" dlg:tag="/" dlg:value="÷"/>
+  <dlg:button dlg:id="Key15" dlg:tab-index="15" dlg:left="10" dlg:top="140" dlg:width="39" dlg:height="23" dlg:tag="square" dlg:value="x²"/>
+  <dlg:button dlg:id="Key16" dlg:tab-index="16" dlg:left="52" dlg:top="140" dlg:width="39" dlg:height="23" dlg:tag="root" dlg:value="√x"/>
+  <dlg:button dlg:id="Key17" dlg:tab-index="17" dlg:left="94" dlg:top="140" dlg:width="39" dlg:height="23" dlg:tag="^" dlg:value="xʸ"/>
+  <dlg:button dlg:id="Key18" dlg:tab-index="18" dlg:left="144" dlg:top="140" dlg:width="39" dlg:height="23" dlg:tag="4" dlg:value="4"/>
+  <dlg:button dlg:id="Key19" dlg:tab-index="19" dlg:left="186" dlg:top="140" dlg:width="39" dlg:height="23" dlg:tag="5" dlg:value="5"/>
+  <dlg:button dlg:id="Key20" dlg:tab-index="20" dlg:left="228" dlg:top="140" dlg:width="39" dlg:height="23" dlg:tag="6" dlg:value="6"/>
+  <dlg:button dlg:id="Key21" dlg:tab-index="21" dlg:left="270" dlg:top="140" dlg:width="39" dlg:height="23" dlg:tag="*" dlg:value="×"/>
+  <dlg:button dlg:id="Key22" dlg:tab-index="22" dlg:left="10" dlg:top="166" dlg:width="39" dlg:height="23" dlg:tag="log" dlg:value="log₁₀"/>
+  <dlg:button dlg:id="Key23" dlg:tab-index="23" dlg:left="52" dlg:top="166" dlg:width="39" dlg:height="23" dlg:tag="ln" dlg:value="ln"/>
+  <dlg:button dlg:id="Key24" dlg:tab-index="24" dlg:left="94" dlg:top="166" dlg:width="39" dlg:height="23" dlg:tag="exp" dlg:value="eˣ"/>
+  <dlg:button dlg:id="Key25" dlg:tab-index="25" dlg:left="144" dlg:top="166" dlg:width="39" dlg:height="23" dlg:tag="1" dlg:value="1"/>
+  <dlg:button dlg:id="Key26" dlg:tab-index="26" dlg:left="186" dlg:top="166" dlg:width="39" dlg:height="23" dlg:tag="2" dlg:value="2"/>
+  <dlg:button dlg:id="Key27" dlg:tab-index="27" dlg:left="228" dlg:top="166" dlg:width="39" dlg:height="23" dlg:tag="3" dlg:value="3"/>
+  <dlg:button dlg:id="Key28" dlg:tab-index="28" dlg:left="270" dlg:top="166" dlg:width="39" dlg:height="23" dlg:tag="-" dlg:value="−"/>
+  <dlg:button dlg:id="Key29" dlg:tab-index="29" dlg:left="10" dlg:top="192" dlg:width="39" dlg:height="23" dlg:tag="pi" dlg:value="π"/>
+  <dlg:button dlg:id="Key30" dlg:tab-index="30" dlg:left="52" dlg:top="192" dlg:width="39" dlg:height="23" dlg:tag="e" dlg:value="e"/>
+  <dlg:button dlg:id="Key31" dlg:tab-index="31" dlg:left="94" dlg:top="192" dlg:width="39" dlg:height="23" dlg:tag="fact" dlg:value="n!"/>
+  <dlg:button dlg:id="Key32" dlg:tab-index="32" dlg:left="144" dlg:top="192" dlg:width="39" dlg:height="23" dlg:tag="0" dlg:value="0"/>
+  <dlg:button dlg:id="Key33" dlg:tab-index="33" dlg:left="186" dlg:top="192" dlg:width="39" dlg:height="23" dlg:tag="." dlg:value="."/>
+  <dlg:button dlg:id="Key34" dlg:tab-index="34" dlg:left="228" dlg:top="192" dlg:width="39" dlg:height="23" dlg:tag="=" dlg:value="=" dlg:default="true"/>
+  <dlg:button dlg:id="Key35" dlg:tab-index="35" dlg:left="270" dlg:top="192" dlg:width="39" dlg:height="23" dlg:tag="+" dlg:value="+"/>
+  <dlg:button dlg:id="Key36" dlg:tab-index="36" dlg:left="10" dlg:top="218" dlg:width="39" dlg:height="23" dlg:tag="recip" dlg:value="1/x"/>
+  <dlg:button dlg:id="Key37" dlg:tab-index="37" dlg:left="52" dlg:top="218" dlg:width="39" dlg:height="23" dlg:tag="sign" dlg:value="±"/>
+  <dlg:button dlg:id="Key38" dlg:tab-index="38" dlg:left="94" dlg:top="218" dlg:width="39" dlg:height="23" dlg:tag="back" dlg:value="⌫"/>
+  <dlg:button dlg:id="Key39" dlg:tab-index="39" dlg:left="144" dlg:top="218" dlg:width="123" dlg:height="23" dlg:tag="append" dlg:value="Append to tape"/>
+  <dlg:button dlg:id="Key40" dlg:tab-index="40" dlg:left="270" dlg:top="218" dlg:width="39" dlg:height="23" dlg:tag="close" dlg:button-type="cancel" dlg:value="Close"/>
+ </dlg:bulletinboard>
+</dlg:window>
