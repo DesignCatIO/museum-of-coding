@@ -1,0 +1,160 @@
+:root {
+  font: 15px system-ui, sans-serif;
+  color: #192b46;
+  --blue: #125bb9;
+  --mono: ui-monospace, monospace;
+  --gap: clamp(12px, 2.9vh, 24px);
+}
+* { box-sizing: border-box; }
+body {
+  background: #edf1f6;
+  margin: 0;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(242px, 28vw, 320px);
+}
+main {
+  padding: var(--gap);
+  display: grid;
+  grid-template-rows: clamp(170px, 33vh, 240px) 1fr;
+  gap: var(--gap);
+  min-width: 0;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  color: inherit;
+  border-radius: 8px;
+  font-weight: 550;
+  user-select: none;
+  background: #fff;
+}
+button:hover { filter: brightness(.95); }
+button:active { filter: brightness(.88); transform: translateY(1px); }
+button:focus-visible, output:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+button:disabled { color: #97a3b1; cursor: default; }
+.display {
+  background: #12243e;
+  color: #f7fbff;
+  border-radius: 13px;
+  padding: 14px 20px 10px;
+  display: grid;
+  grid-template-rows: 24px 1fr 1.35fr 24px;
+  min-width: 0;
+}
+.line { display: flex; justify-content: space-between; align-items: center; min-width: 0; }
+label, h2, #status, #mode {
+  font-size: 12px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  font-weight: 650;
+}
+label, #status { color: #b4c8e3; }
+label b {
+  background: #347bcb;
+  color: #fff;
+  font: bold 14px system-ui;
+  letter-spacing: 0;
+  padding: 5px 2px 0 5px;
+  margin-right: 7px;
+}
+#mode { color: #78cbff; }
+#expression {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  color: #e0eeff;
+  caret-color: #78cbff;
+  border: none;
+  border-bottom: 2px solid #39506b;
+  outline: none;
+  font: 21px var(--mono);
+  text-align: right;
+}
+#expression:focus { border-color: #73c4ff; }
+#expression[aria-invalid=true] { border-color: #ff9e89; }
+#expression::placeholder { color: #9cafc9; font-size: 17px; }
+output {
+  display: block;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  font: 18px var(--mono);
+  min-width: 0;
+}
+.result { gap: 8px; }
+#value { font: 500 clamp(34px, 6.8vh, 58px)/1.45 var(--mono); }
+#value.long { font-size: clamp(25px, 3.65vw, 40px); }
+.feedback { font-size: 13px; color: #b4c8e3; }
+.feedback.error { color: #ffb3a4; }
+#locate { color: #12243e; font-size: 12px; padding: 3px 9px; background: #ffb3a4; }
+#locate:focus-visible { outline-color: white; }
+.pad { display: grid; grid-template-columns: 3fr 5fr; gap: 15px; min-height: 0; }
+.pad > div { display: grid; grid-template-rows: repeat(5, 1fr); gap: 8px; }
+#science { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#arithmetic { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pad button {
+  border: 1px solid #ced8e5;
+  box-shadow: 0 2px 0 #c8d2df;
+  font-size: 22px;
+  padding: 0;
+}
+#science button, .pad .fn {
+  background: #e2eaf5;
+  color: #233f67;
+  font-size: clamp(15px, 1.85vw, 18px);
+}
+#science .inverse { color: #1757a7; }
+.pad .op { background: #d4e5fb; color: #134f9f; font-size: 24px; }
+.pad .clear { background: #fee0d9; color: #973320; font-size: 16px; }
+.pad .zero { grid-column: span 2; }
+.pad .equals {
+  grid-row: span 2;
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+  box-shadow: 0 2px 0 #084088;
+  font-size: 30px;
+}
+aside {
+  background: #fff;
+  border-left: 1px solid #d7dfe9;
+  padding: var(--gap) 19px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+h1 { display: flex; align-items: center; gap: 9px; font-size: 19px; margin: 0; letter-spacing: -.03em; }
+svg { color: var(--blue); }
+aside section { padding: var(--gap) 0 0; border-top: 1px solid #d7dfe9; }
+h2 { margin: 0 0 9px; color: #52647c; }
+aside output + h2 { margin-top: var(--gap); }
+.switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: #e9eef6;
+  border-radius: 9px;
+  padding: 4px;
+}
+.switch button { background: transparent; font-size: 14px; height: 32px; color: #435974; }
+.switch button[aria-pressed=true] {
+  background: white;
+  box-shadow: 0 1px 4px #24416a38;
+  color: var(--blue);
+}
+.places { margin: var(--gap) 0; font-size: 13px; }
+.places button { width: 28px; height: 30px; background: #edf1f6; font-size: 17px; }
+#places { width: 34px; text-align: center; font-size: 15px; }
+#alternate {
+  padding: 13px 9px;
+  font-size: 16px;
+  color: #10488d;
+  background: #e7f2ff;
+  border-radius: 7px;
+}

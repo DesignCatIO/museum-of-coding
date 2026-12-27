@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Precision</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="display" aria-label="Calculator display">
+      <div class="line">
+        <label for="expression"><b>TS</b> Expression</label>
+        <span id="mode"></span>
+      </div>
+      <input id="expression" autocomplete="off" spellcheck="false" placeholder="Enter a calculation" aria-describedby="message">
+      <div class="line result">
+        <span id="status"></span>
+        <output id="value" for="expression"></output>
+      </div>
+      <div class="line feedback">
+        <span id="message" role="status"></span>
+        <button id="locate" hidden>Select error</button>
+      </div>
+    </section>
+    <section class="pad" aria-label="Keypad">
+      <div id="science" aria-label="Scientific functions"></div>
+      <div id="arithmetic" aria-label="Numbers and operators"></div>
+    </section>
+  </main>
+  <aside>
+    <h1>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M2 7h5m6 0h9M2 17h10m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>
+      </svg>
+      Inspector
+    </h1>
+    <section>
+      <h2>Angle unit</h2>
+      <div class="switch" role="group" aria-label="Angle unit">
+        <button id="deg">DEG</button>
+        <button id="rad">RAD</button>
+      </div>
+    </section>
+    <section>
+      <h2>Current operand</h2>
+      <output id="operand"></output>
+      <h2>Stored answer</h2>
+      <output id="answer"></output>
+    </section>
+    <section>
+      <h2>Alternate notation</h2>
+      <div class="switch" role="group" aria-label="Notation">
+        <button id="scientific">Scientific</button>
+        <button id="fixed">Fixed</button>
+      </div>
+      <div class="line places">
+        Decimal places
+        <div class="line">
+          <button id="less" aria-label="Fewer decimal places">−</button>
+          <output id="places"></output>
+          <button id="more" aria-label="More decimal places">+</button>
+        </div>
+      </div>
+      <output id="alternate" aria-label="Formatted value"></output>
+    </section>
+  </aside>
+</body>
+</html>
