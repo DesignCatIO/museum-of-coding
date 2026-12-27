@@ -5,7 +5,8 @@ open Style
 let () =
   ignore (GMain.init ());
   install ();
-  let window = GWindow.window ~title:"Arbor" ~width:794 ~height:640 () in
+  let window = GWindow.window ~title:"Arbor" () in
+  window#set_default_size ~width:794 ~height:640;
   ignore (window#connect#destroy ~callback:GMain.quit);
   let pane = GPack.paned `HORIZONTAL ~packing:window#add () in
   let panel = GPack.vbox ~width:472 ~spacing:13 ~border_width:22
@@ -152,7 +153,7 @@ let () =
           | Some source -> set source (length source); true
           | None -> false
         else false));
-  render ();
+  update "";
   window#show ();
   select (Caret 0);
   GMain.main ()

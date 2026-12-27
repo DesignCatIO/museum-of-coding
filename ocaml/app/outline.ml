@@ -67,4 +67,5 @@ let create (pane : GPack.paned) select =
     model#clear ();
     Option.iter insert root;
     tree#set_model (Some (model :> GTree.model));
+    tree#misc#set_sensitive (Option.is_some root);
     tree#expand_all ()
