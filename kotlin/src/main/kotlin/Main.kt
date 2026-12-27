@@ -85,18 +85,19 @@ private fun Calculator(state: Session, update: (Session) -> Unit) {
                     Spacer(Modifier.height(12.dp))
                     OutlinedTextField(
                         value = state.field, onValueChange = { update(state.edit(it)) },
-                        singleLine = true, shape = rounded, isError = state.error != null,
+                        readOnly = open, singleLine = true, shape = rounded, isError = state.error != null,
                         label = { Text("Expression") },
                         textStyle = LocalTextStyle.current.copy(fontFamily = FontFamily.Monospace, fontSize = 19.sp),
                         modifier = Modifier.fillMaxWidth().focusRequester(editor).onPreviewKeyEvent {
                             if (it.key != Key.Enter && it.key != Key.NumPadEnter) return@onPreviewKeyEvent false
-                            if (it.type == KeyEventType.KeyDown) update(state.commit())
+                            if (!open && it.type == KeyEventType.KeyDown) update(state.commit())
                             true
                         }
                     )
                     LaunchedEffect(Unit) { editor.requestFocus() }
                     Readout(state)
                     Keypad { key ->
+                        if (open) return@Keypad
                         update(when (key) {
                             "=" -> state.commit()
                             "AC" -> state.clear()
@@ -256,8 +257,9 @@ private fun Rail(history: List<Record>, recall: (Record) -> Unit, close: (() -> 
                                 fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             Text(record.angle.name, Modifier.padding(start = 8.dp), color = amber, fontSize = 12.sp)
                         }
-                        Text(display(record.result), Modifier.padding(top = 6.dp).align(Alignment.End),
-                            color = Color.White, fontSize = 19.sp, fontWeight = FontWeight.Medium)
+                        val value = display(record.result)
+                        Text(value, Modifier.padding(top = 6.dp).align(Alignment.End),
+                            color = Color.White, fontSize = if (value.length > 16) 16.sp else 19.sp, fontWeight = FontWeight.Medium)
                     }
                 }
             }

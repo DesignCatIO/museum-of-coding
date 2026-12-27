@@ -116,7 +116,13 @@ private fun exercise(window: ComposeWindow) {
     repeat(2) {
         resize(500, 620)
         geometry()
-        click("History")
+        if (it == 0) click("History") else {
+            robot.keyPress(VK_CONTROL)
+            type(VK_H)
+            robot.keyRelease(VK_CONTROL)
+        }
+        visible("Close")
+        type(VK_9, VK_ENTER)
         visible("No results yet")
         Thread.sleep(450)
         if (it == 0) click("Close") else type(VK_ESCAPE)
