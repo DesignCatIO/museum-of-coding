@@ -33,10 +33,12 @@ fi
 export DISPLAY=":$number"
 xauth add "$DISPLAY" . "$cookie"
 xdpyinfo -display "$DISPLAY" >/dev/null
-"$(dirname -- "$0")/bin/calc-gui" &
-app=$!
-id=$(timeout 8 xdotool search --sync --onlyvisible --name '^Register 04' | head -1)
-xdotool windowfocus --sync "$id"
+launch() {
+    "$(dirname -- "$0")/bin/calc-gui" &
+    app=$!
+    id=$(timeout 8 xdotool search --sync --onlyvisible --name '^Register 04' | head -1)
+    xdotool windowfocus --sync "$id"
+}
 send() { xdotool key --window "$id" --delay 18 "$@"; }
 click() { xdotool mousemove --window "$id" "$1" "$2" click 1; }
 expect() {
@@ -48,6 +50,7 @@ expect() {
     echo "Expected $* but saw $actual" >&2
     exit 1
 }
+launch
 expect DEG 0 Ready
 send 8 Return 2 slash
 expect DEG 4 Ready
@@ -78,6 +81,11 @@ expect RAD 12345678901234 Entry
 click 470 645
 expect RAD 12345678901234 Ready
 xdotool keydown --window "$id" ctrl+q
+wait "$app"
+app=
+launch
+expect DEG 0 Ready
+xdotool windowclose "$id"
 wait "$app"
 app=
 echo 'X11 interaction tests passed'

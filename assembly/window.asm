@@ -8,6 +8,7 @@ extern XDefaultColormap, XDefaultDepth, XCreateSimpleWindow, XSelectInput, XStor
 extern XInternAtom, XSetWMProtocols, XSetWMNormalHints, XMapWindow, XNextEvent
 extern XCreateGC, XSetGraphicsExposures, XCreatePixmap, XCopyArea, XFillRectangle
 extern XSetForeground, XLookupString, XFreeGC, XFreePixmap, XDestroyWindow
+extern XSetErrorHandler
 extern XftFontOpenName, XftDrawCreate, XftDrawDestroy, XftFontClose
 extern XftDrawStringUtf8, XftTextExtentsUtf8
 
@@ -132,6 +133,7 @@ draw: resq 1
 fonts: resq 6
 wm_delete: resq 1
 wm_protocols: resq 1
+previous_error: resq 1
 event: resq 24
 hints: resq 10
 sym: resq 1
@@ -193,6 +195,9 @@ main:
     call XCreateSimpleWindow
     add rsp, 32
     mov [win], rax
+    lea rdi, [window_error]
+    call XSetErrorHandler
+    mov [previous_error], rax
 
     ; LP64 XSizeHints with PMinSize and PMaxSize.
     mov qword [hints], 48
@@ -405,5 +410,21 @@ main:
     pop r12
     pop rbx
     ret
+
+; A direct XDestroyWindow from another client queues FocusOut before
+; DestroyNotify. XStoreName or XCopyArea can race this final redraw.
+window_error:
+    mov rax, [rsi+16]           ; XErrorEvent.resourceid
+    cmp rax, [win]
+    jne .forward
+    cmp byte [rsi+32], 3        ; BadWindow
+    je .gone
+    cmp byte [rsi+32], 9        ; BadDrawable
+    jne .forward
+.gone:
+    xor eax, eax
+    ret
+.forward:
+    jmp [previous_error]
 
 %include "draw.inc"
