@@ -1,0 +1,4 @@
+/bin/
+/.depot/
+*.cov
+*.mem
