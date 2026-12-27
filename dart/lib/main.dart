@@ -237,22 +237,28 @@ class _Display extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Semantics(
-              liveRegion: true,
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                reverse: true,
-                child: Text(
-                  calc.error ?? calc.result,
-                  key: const Key('answer'),
-                  style: TextStyle(
-                    color: calc.error != null
-                        ? const Color(0xffffbeb4)
-                        : (calc.committed ? accent : Colors.white),
-                    fontSize: calc.error != null ? 18 : 46,
-                    height: 1.2,
-                    fontWeight: FontWeight.bold,
-                    fontFeatures: const [FontFeature.tabularFigures()],
+            SizedBox(
+              height: MediaQuery.textScalerOf(context).scale(46) * 1.25,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: Semantics(
+                  liveRegion: true,
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    reverse: calc.error == null,
+                    child: Text(
+                      calc.error ?? calc.result,
+                      key: const Key('answer'),
+                      style: TextStyle(
+                        color: calc.error != null
+                            ? const Color(0xffffbeb4)
+                            : (calc.committed ? accent : Colors.white),
+                        fontSize: calc.error != null ? 18 : 46,
+                        height: 1.2,
+                        fontWeight: FontWeight.bold,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
                   ),
                 ),
               ),

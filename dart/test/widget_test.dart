@@ -99,8 +99,11 @@ void main() {
     await tap(tester, '1');
     await tap(tester, '÷');
     await tap(tester, '0');
+    final correction = find.byKey(const ValueKey('key-⌫'));
+    final beforeError = tester.getCenter(correction);
     await enter(tester);
     expect(result(tester), contains('zero'));
+    expect(tester.getCenter(correction), beforeError);
     await tap(tester, '⌫');
     await tap(tester, '4');
     await tap(tester, '=');
