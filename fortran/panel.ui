@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkWindow" id="window">
+    <property name="default-width">940</property>
+    <property name="default-height">568</property>
+    <child type="titlebar">
+      <object class="GtkHeaderBar">
+        <child type="start">
+          <object class="GtkLabel">
+            <property name="label">▰▰▰</property>
+            <style><class name="bars"/></style>
+          </object>
+        </child>
+        <child type="start">
+          <object class="GtkLabel">
+            <property name="label">F / 64</property>
+            <style><class name="model"/></style>
+          </object>
+        </child>
+        <property name="title-widget">
+          <object class="GtkLabel">
+            <property name="label">SCIENTIFIC  CALCULATOR</property>
+            <style><class name="legend"/></style>
+          </object>
+        </property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkBox">
+        <style><class name="case"/></style>
+        <property name="spacing">22</property>
+        <child>
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <property name="hexpand">true</property>
+            <property name="spacing">17</property>
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <style><class name="scope"/></style>
+                <child>
+                  <object class="GtkBox">
+                    <child>
+                      <object class="GtkLabel" id="status">
+                        <property name="xalign">0</property>
+                        <property name="hexpand">true</property>
+                        <style><class name="status"/></style>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel">
+                        <property name="label">REAL64   /   10 DIGITS</property>
+                        <style><class name="legend"/></style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkEntry" id="input">
+                    <property name="placeholder-text">Enter expression</property>
+                    <property name="truncate-multiline">false</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <property name="spacing">16</property>
+                    <child>
+                      <object class="GtkLabel" id="mantissa">
+                        <property name="hexpand">true</property>
+                        <property name="xalign">1</property>
+                        <style><class name="mantissa"/></style>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="orientation">vertical</property>
+                        <property name="valign">center</property>
+                        <style><class name="scale"/></style>
+                        <child>
+                          <object class="GtkLabel">
+                            <property name="label">EXPONENT</property>
+                            <style><class name="legend"/></style>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkLabel" id="exponent">
+                            <style><class name="power"/></style>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="spacing">12</property>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label">ANGLE</property>
+                    <style><class name="legend"/></style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkGrid" id="angle">
+                    <property name="column-homogeneous">true</property>
+                    <style><class name="switch"/></style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label">FORMAT</property>
+                    <property name="hexpand">true</property>
+                    <property name="xalign">1</property>
+                    <style><class name="legend"/></style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkGrid" id="format">
+                    <property name="column-homogeneous">true</property>
+                    <style><class name="switch"/></style>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="vexpand">true</property>
+                <property name="spacing">18</property>
+                <property name="homogeneous">true</property>
+                <child>
+                  <object class="GtkGrid" id="functions">
+                    <property name="column-homogeneous">true</property>
+                    <property name="row-homogeneous">true</property>
+                    <property name="row-spacing">9</property>
+                    <property name="column-spacing">8</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkGrid" id="numbers">
+                    <property name="column-homogeneous">true</property>
+                    <property name="row-homogeneous">true</property>
+                    <property name="row-spacing">9</property>
+                    <property name="column-spacing">8</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkBox">
+            <property name="orientation">vertical</property>
+            <style><class name="ledger"/></style>
+            <child>
+              <object class="GtkBox">
+                <style><class name="head"/></style>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label">OUTPUT</property>
+                    <property name="hexpand">true</property>
+                    <property name="xalign">0</property>
+                    <style><class name="legend"/></style>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="label">UNIT 06</property>
+                    <style><class name="legend"/></style>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkGrid" id="records">
+                <property name="vexpand">true</property>
+                <property name="row-homogeneous">true</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkLabel">
+                <property name="label">FORMAT (SP,ES17.9E3)</property>
+                <style><class name="foot"/></style>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </object>
+</interface>
