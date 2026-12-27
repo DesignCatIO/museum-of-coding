@@ -120,6 +120,12 @@ test recover-3 {radian pole} -body {
     keys pi / 2 = tan
     set calc::s(problem)
 } -result {Tangent undefined here}
+test recover-4 {an odd quarter-turn beyond the first revolution} -body {
+    fresh
+    set calc::mode RAD
+    keys pi * 9 9 9 = / 2 = tan
+    set calc::s(problem)
+} -result {Tangent undefined here}
 
 set failed $::tcltest::numTests(Failed)
 ::tcltest::cleanupTests

@@ -89,7 +89,10 @@ proc calc::unary {op x} {
             }
             if {$op eq "sin"} {return [expr {sin($x)}]}
             if {$op eq "cos"} {return [expr {cos($x)}]}
-            if {abs(cos($x)) < 1e-14} {problem "Tangent undefined here"}
+            # A multiple of pi/2 loses absolute precision as the angle grows.
+            if {abs(cos($x)) < 1e-14 + 5e-16 * abs($x)} {
+                problem "Tangent undefined here"
+            }
             return [expr {tan($x)}]
         }
         asin - acos - atan {
