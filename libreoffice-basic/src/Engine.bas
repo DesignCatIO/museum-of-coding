@@ -4,9 +4,12 @@ Option Explicit
 Public number As Double, entry As String, expression As String
 Public pending As String, angle As String, warning As String
 Private register As Double, history As String, waiting As Boolean
-Private Const circlePi = 3.141592653589793
 Private Const maxValue = 1E+100
 Private Const minValue = 1E-100
+
+Private Function circlePi() As Double
+    circlePi = 4 * Atn(1)
+End Function
 
 Sub ResetEngine()
     angle = "DEG"
@@ -95,7 +98,7 @@ Private Function Combine(ByVal a As Double, ByVal op As String, ByVal b As Doubl
 End Function
 
 Private Function Unary(ByVal op As String, ByVal x As Double) As Double
-    Dim r As Double, factor As Double, k As Integer
+    Dim r As Double, factor As Double, k As Integer, quarterTurns As Double
     factor = 1
     If angle = "DEG" Then factor = circlePi / 180
     Select Case op
@@ -134,9 +137,23 @@ Private Function Unary(ByVal op As String, ByVal x As Double) As Double
             r = Exp(x)
         End If
     Case "sin", "cos", "tan"
+        If angle = "DEG" Then
+            quarterTurns = x / 90
+        Else
+            quarterTurns = x / (circlePi / 2)
+        End If
         x = x * factor
         If Abs(x) > 1000000 Then
             warning = "Reduce angle below 10⁶ radians"
+        ElseIf quarterTurns = Fix(quarterTurns) Then
+            ' Avoid converting exact zeros into small nonzero divisors.
+            Select Case CLng(quarterTurns) Mod 4
+            Case 0, 2, -2
+                If op = "cos" Then r = Sgn(Cos(x))
+            Case Else
+                If op = "sin" Then r = Sgn(Sin(x))
+                If op = "tan" Then warning = "Tangent undefined at this angle"
+            End Select
         ElseIf op = "sin" Then
             r = Sin(x)
         ElseIf op = "cos" Then
@@ -194,13 +211,13 @@ Private Sub EnterDigits(ByVal key As String)
         If nextEntry = "" Then Exit Sub
         nextEntry = Left(nextEntry, Len(nextEntry)-1)
         If nextEntry = "" Or nextEntry = "-" Then nextEntry = "0"
+        If Left(nextEntry, 1) = "-" And Val(nextEntry) = 0 Then nextEntry = Mid(nextEntry, 2)
     ElseIf key = "." Then
         If InStr(nextEntry, ".") > 0 Then Exit Sub
         If nextEntry = "" Then nextEntry = "0"
         nextEntry = nextEntry & "."
     Else
         If nextEntry = "0" Then nextEntry = ""
-        If nextEntry = "-0" Then nextEntry = "-"
         nextEntry = nextEntry & key
     End If
     If Len(Replace(Replace(nextEntry, ".", ""), "-", "")) > 15 Then

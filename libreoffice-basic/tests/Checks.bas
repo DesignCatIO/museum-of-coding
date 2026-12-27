@@ -18,6 +18,10 @@ Sub Run()
     CheckResult "1 + 2 square =", 5
     CheckResult "1 / 3 = * 3 =", 1
     CheckResult "3 0 sin", 0.5
+    CheckResult "1 8 0 sin", 0
+    CheckResult "9 0 sign cos", 0
+    CheckResult "RAD pi tan", 0
+    CheckError "9 0 cos recip", 0
     CheckResult "RAD pi cos", -1
     CheckResult ". 5 asin", 30
     CheckResult "RAD 1 asin", 2 * Atn(1)
@@ -33,6 +37,8 @@ Sub Run()
     CheckResult "2 sign ^ 3 =", -8
     CheckResult "0 sign", 0
     AssertTrue Readout() = "0", "zero sign"
+    CheckResult ". 5 sign back back", 0
+    AssertTrue Readout() = "0", "backspace to zero"
     CheckResult "7 /", 7
     AssertTrue FormulaText() = "7 ÷", "pending divide"
     CheckError "8 / 0 =", 0
