@@ -1,0 +1,13 @@
+.{
+    .fingerprint = 0x8ed1b8ba3bc68735,
+    .name = .prism,
+    .version = "1.0.0",
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        .dvui = .{
+            .url = "git+https://github.com/david-vanderson/dvui?ref=0.17.x#499b2d233c91831172cb688c20489eebcf7813fd",
+            .hash = "dvui-0.6.0-dev-AQFJmdsHBAFKTJMbFwo2pvVi38hyoiE6CECao8pZA_Aw",
+        },
+    },
+    .paths = .{ "build.zig", "build.zig.zon", "src" },
+}
