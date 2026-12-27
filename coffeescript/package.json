@@ -1,0 +1,10 @@
+{
+  "name": "demitasse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compact scientific calculator for Qt",
+  "dependencies": {
+    "@nodegui/nodegui": "0.74.2",
+    "coffeescript": "2.7.1"
+  }
+}
