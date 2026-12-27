@@ -37,18 +37,32 @@
     value))
 
 (defun lambda-rpn--trig (op x)
-  (let* ((degrees (eq lambda-rpn-angle 'deg))
-         (angle (if degrees (* (if (<= (abs x) 360) x (mod x 360.0)) (/ float-pi 180)) x)))
-    (when (and (eq op 'tan)
-               (if degrees (= (mod x 180.0) 90)
-                 (< (abs (cos x)) 1e-14)))
-      (user-error "Tangent undefined at this angle"))
-    (funcall op angle)))
+  (if (eq lambda-rpn-angle 'rad)
+      (progn
+        (when (and (eq op 'tan) (< (abs (cos x)) 1e-14))
+          (user-error "Tangent undefined at this angle"))
+        (funcall op x))
+    ;; Reduce the magnitude first to retain small negative angles.
+    (let* ((magnitude (mod (abs x) 360.0))
+           (degrees (if (< x 0) (- magnitude) magnitude)))
+      (cond ((or (= magnitude 90) (= magnitude 270))
+             (pcase op
+               ('tan (user-error "Tangent undefined at this angle"))
+               ('cos 0.0)
+               ('sin (if (or (= degrees 90) (= degrees -270)) 1.0 -1.0))))
+            ((or (zerop magnitude) (= magnitude 180))
+             (if (eq op 'cos) (if (zerop magnitude) 1.0 -1.0) 0.0))
+            (t (funcall op (* degrees (/ float-pi 180))))))))
+
+(defun lambda-rpn--nonzero (result)
+  "Reject a RESULT rounded to zero when the real result cannot be zero."
+  (when (zerop result) (user-error "Underflow to zero"))
+  result)
 
 (defun lambda-rpn--unary (op x)
   (pcase op
     ('sign (- x))
-    ('square (* x x))
+    ('square (if (zerop x) 0.0 (lambda-rpn--nonzero (* x x))))
     ('sqrt (when (< x 0) (user-error "Square root needs x ≥ 0"))
            (sqrt x))
     ('inv (when (zerop x) (user-error "Cannot divide by zero"))
@@ -57,7 +71,7 @@
     ((or 'ln 'log)
      (unless (> x 0) (user-error "Logarithm needs x > 0"))
      (if (eq op 'ln) (log x) (log x 10)))
-    ('exp (exp x))
+    ('exp (lambda-rpn--nonzero (exp x)))
     ((or 'sin 'cos 'tan) (lambda-rpn--trig op x))
     ((or 'asin 'acos 'atan)
      (when (and (not (eq op 'atan)) (> (abs x) 1))
@@ -69,14 +83,14 @@
   (pcase op
     ('add (+ y x))
     ('sub (- y x))
-    ('mul (* y x))
+    ('mul (if (or (zerop y) (zerop x)) 0.0 (lambda-rpn--nonzero (* y x))))
     ('div (when (zerop x) (user-error "Cannot divide by zero"))
-          (/ y x))
+          (if (zerop y) 0.0 (lambda-rpn--nonzero (/ y x))))
     ('pow (when (and (zerop y) (<= x 0))
             (user-error "Zero needs a positive exponent"))
           (when (and (< y 0) (/= x (truncate x)))
             (user-error "Negative base needs integer power"))
-          (expt y x))))
+          (if (zerop y) 0.0 (lambda-rpn--nonzero (expt y x))))))
 
 (defun lambda-rpn--apply (op)
   "Return the proposed stack for OP, leaving the buffer state alone."

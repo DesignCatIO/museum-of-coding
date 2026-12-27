@@ -95,6 +95,18 @@
     (should (equal (lambda-rpn-format -0.0) "0"))
     (should (string-match-p "e" (lambda-rpn-format 1e100)))))
 
+(ert-deftest lambda-rpn-extremes ()
+  (with-temp-buffer
+    (lambda-rpn-test-keys "9" "0" 'cos)
+    (lambda-rpn-test-reject 'inv)
+    (should (equal (lambda-rpn-test-keys 'clear "2" "7" "0" 'sign 'sin) '(1.0)))
+    (lambda-rpn-test-keys "9" "9" "9" 'sign)
+    (lambda-rpn-test-reject 'exp)
+    (lambda-rpn-test-keys 'clear "1" "0" 'enter "4" "0" "0" 'sign)
+    (lambda-rpn-test-reject 'pow)
+    (lambda-rpn-test-keys 'back 'pow)
+    (should (> (car lambda-rpn-stack) 0))))
+
 (ert-deftest lambda-rpn-independent ()
   (with-temp-buffer
     (lambda-rpn-test-keys "2" 'enter 'angle "5")
