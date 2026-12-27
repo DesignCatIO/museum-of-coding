@@ -9,6 +9,7 @@ import Effect (Effect)
 import Effect.Console (log)
 import Effect.Exception (throw)
 import Engine (Angle(..), Problem(..), describe, display, evaluate)
+import Model (Event(..), Phase(..), initial, step)
 
 assert :: String -> Boolean -> Effect Unit
 assert label ok = unless ok (throw label)
@@ -61,3 +62,27 @@ main = do
   rejects (fold (replicate 33 "-") <> "1") TooDeep
   assert "negative zero" (display (-0.0) == "0")
   log "Engine tests passed"
+  let
+    solve text = step (Edit text) >>> step Submit
+    third = solve "1/3" initial
+    end = { start: 3, end: 3 }
+    failed = solve "6/0" third
+    fixed = step Submit (step (Insert { start: 2, end: 3 } "2") failed)
+  assert "typed error retained" (failed.phase == Failed DivisionByZero && failed.expression == "6/0")
+  assert "replace divisor" (fixed.expression == "3" && fixed.phase == Committed)
+  assert "rounded view" (third.expression == "0.333333333333")
+  let times = step (Insert end "×") third
+  assert "continue at full precision"
+    ((step Submit (step (Insert { start: 4, end: 4 } "3") times)).answer == 1.0)
+  assert "wrap answer" ((step (Insert end "inv(") third).expression == "inv(Ans)")
+  assert "digit after toggles"
+    ((step (Insert end "8") (step ToggleHistory (step ToggleHistory third))).expression == "8")
+  assert "recall" ((step (Recall 1) fixed).answer == third.answer)
+  assert "correction" ((step (Backspace end) failed).expression == "6/")
+  assert "mode" ((step ChangeAngle fixed).angle == Radians)
+  traverse_ (\text -> do
+    let bad = solve text fixed
+    assert text (bad.answer == 3.0 && bad.history == fixed.history)
+    assert "recover with Ans" ((solve "Ans+1" (step Clear bad)).answer == 4.0))
+    [ "sqrt(-1)", "1/0", "exp(999)" ]
+  log "Transition tests passed"
