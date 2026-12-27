@@ -21,10 +21,15 @@ function tokenize(source: string): Token[] {
     throw new Fault("Limit the expression to 512 characters", { start: maxLength, end: source.length });
   }
   const tokens: Token[] = [];
-  const pattern = /\s+|(?:\d+\.?\d*|\.\d+)(?:e[+−-]?\d+)?|[a-z]+\d*|./giu;
+  const pattern = /\s+|(?:\d+\.?\d*|\.\d+)(?:[eE][+−-]?\d+)?|[a-zA-Z]+\d*|./gu;
   for (const match of source.matchAll(pattern)) {
+    if (!match[0].trim()) continue;
+    const span = { start: match.index, end: match.index + match[0].length };
+    if (!/^[a-zA-Z0-9π.()!+*/^×÷−-]/.test(match[0])) {
+      throw new Fault(`Unsupported character “${match[0]}”`, span);
+    }
     const text = match[0].toLowerCase().replace("−", "-").replace("×", "*").replace("÷", "/");
-    if (text.trim()) tokens.push({ text, start: match.index, end: match.index + text.length });
+    tokens.push({ text, ...span });
   }
   tokens.push({ text: "", start: source.length, end: source.length });
   return tokens;

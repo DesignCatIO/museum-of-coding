@@ -38,6 +38,12 @@ test("functions and both angle directions", () => {
   expectValue("fact(3)^2", 36);
 });
 
+test("diagnostics identify the bad character with native editor offsets", () => {
+  assert.deepEqual(evaluate("2 + 🐚", "DEG", 0), {
+    kind: "error", message: "Unsupported character “🐚”", span: { start: 4, end: 6 },
+  });
+});
+
 test("reject malformed input, invalid domains, overflow and excessive work", () => {
   for (const text of ["", "1@", "1 2", "(2+3", "2)", "4..5", "2.1.0", "3+", "1e-", "sin()",
     "sin", "foo(1)", "1;2", "2(3)", "1/0", "inv(0)", "0^-1", "sqrt(-2)", "log(0)", "ln(-1)",
