@@ -52,4 +52,58 @@ foreach ([
     }
 }
 
+require __DIR__ . '/../src/Sheet.php';
+
+$sheet = new Summa\Sheet();
+$sheet->edit('3-3');
+$sheet->submit();
+check($sheet->committed->total() === '0', 'Subtract to zero');
+$sheet->edit('3-3+');
+check($sheet->source === 'Ans+', 'Operator continues from zero');
+$sheet->edit('Ans+2');
+$sheet->submit();
+near(2, $sheet->answer, 'Zero operand');
+$sheet->submit();
+check(count($sheet->receipts) === 2, 'Repeated Enter');
+$sheet->edit('Ans+27');
+check($sheet->source === '7', 'Digit starts a new calculation');
+$sheet->submit();
+
+foreach (['1/0', 'sqrt(-1)', 'exp(999)', 'echo(1);'] as $bad) {
+    $sheet->edit('');
+    $sheet->edit($bad);
+    $sheet->submit();
+    check($sheet->source === $bad && $sheet->error !== null, 'Recoverable error');
+    check($sheet->answer === 7.0 && $sheet->committed === null, 'Error preserves Ans');
+    check(count($sheet->receipts) === 3, 'Error has no receipt');
+}
+$sheet->changeMode(Angle::RAD);
+$sheet->recall(1);
+check($sheet->mode === Angle::DEG && $sheet->source === 'Ans+2', 'Recall angle and source');
+$sheet->submit();
+near(2, $sheet->answer, 'Recall restores original Ans context');
+$sheet->recall(0);
+$sheet->edit('Ans+3');
+$sheet->submit();
+near(3, $sheet->answer, 'Edit recalled expression');
+check($sheet->receipts[1]->source === 'Ans+2', 'Recall is non-destructive');
+$sheet->edit('');
+$sheet->edit('1/3');
+$sheet->submit();
+check($sheet->committed->total() === '0.333333333333', 'Round for display');
+$sheet->edit('1/3×3');
+$sheet->submit();
+check($sheet->answer === 1.0, 'Use unrounded chained value');
+for ($i = 0; $i <= $sheet::CAPACITY; ++$i) {
+    $sheet->edit('');
+    $sheet->edit('0');
+    $sheet->submit();
+}
+check(count($sheet->receipts) === $sheet::CAPACITY, 'Bounded receipts');
+$sheet->edit('');
+$sheet->edit('');
+$sheet->clearReceipts();
+$sheet->clearReceipts();
+check($sheet->source === '' && $sheet->receipts === [] && $sheet->answer === 0.0, 'Repeated clears');
+
 echo "$checks checks passed\n";
