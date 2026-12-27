@@ -77,9 +77,16 @@ End
 
 Public Sub Form_KeyPress()
   Dim s As String
+  Dim focused As Button
 
   If Key.Control Or Key.Alt Or Key.Meta Then Return
   Select Case Key.Code
+    Case Key.Space
+      If Not (Application.ActiveControl Is Button) Then Return
+      focused = Application.ActiveControl
+      Stop Event
+      focused.Value = True
+      Return
     Case Key.Esc
       s = "AC"
     Case Key.Delete
