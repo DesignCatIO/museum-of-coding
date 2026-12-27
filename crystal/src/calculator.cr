@@ -222,7 +222,9 @@ module Facets
       when "sin", "cos", "tan"
         radians = @angle.deg? ? (x.remainder(360.0) * (Math::PI / 180)) : x
         if token.text == "tan"
-          token.reject("Tangent undefined here") if Math.cos(radians).abs <= 1e-14
+          # The rounding error in an odd multiple of pi/2 grows with its magnitude.
+          tolerance = Math.max(1e-14, 2 * Float64::EPSILON * radians.abs)
+          token.reject("Tangent undefined here") if Math.cos(radians).abs <= tolerance
           Math.tan(radians)
         else
           token.text == "sin" ? Math.sin(radians) : Math.cos(radians)

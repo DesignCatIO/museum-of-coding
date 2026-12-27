@@ -21,6 +21,7 @@ describe Calculator do
     Calculator.evaluate("cos(π)", :rad).as(Float64).should be_close(-1, 1e-12)
     Calculator.evaluate("asin(1)", :rad).as(Float64).should be_close(Math::PI / 2, 1e-12)
     Calculator.evaluate("tan(3*pi/2)", :rad).should be_a(Issue)
+    Calculator.evaluate("tan(1000001*pi/2)", :rad).should be_a(Issue)
   end
 
   it "points to the second decimal using character offsets" do
