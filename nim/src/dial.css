@@ -1,0 +1,36 @@
+.formula {
+  font-size: 1.25em;
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+.answer, .medium, .compact {
+  font-weight: 700;
+  font-feature-settings: "tnum";
+}
+.answer { font-size: 3em; }
+.medium { font-size: 2.25em; }
+.compact { font-size: 1.6em; }
+.conversion { opacity: 0.8; font-size: 0.95em; }
+.problem, button.clear { color: @error_color; }
+button.key, button.function {
+  min-width: 40px;
+  padding: 3px 6px;
+  border-radius: 11px;
+}
+button.key {
+  min-height: 38px;
+  font-size: 1.4em;
+  font-weight: 600;
+}
+button.digit { background-color: @theme_base_color; }
+button.utility { font-size: 1.15em; }
+button.operator {
+  background-image: none;
+  background-color: alpha(@theme_selected_bg_color, 0.17);
+}
+button.operator:hover { background-color: alpha(@theme_selected_bg_color, 0.28); }
+button.operator:active { background-color: alpha(@theme_selected_bg_color, 0.42); }
+button.function {
+  font-weight: 600;
+  min-height: 28px;
+}

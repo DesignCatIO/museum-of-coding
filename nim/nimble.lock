@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "packages": {
+    "owlkettle": {
+      "version": "3.1.0",
+      "vcsRevision": "edc5256390eb97d77b829439aece0cbf5d629255",
+      "url": "https://github.com/can-lehmann/owlkettle.git",
+      "downloadMethod": "git",
+      "dependencies": [
+        "nim"
+      ],
+      "checksums": {
+        "sha1": "aa8595874f82f2b5c700cb6ce779586f2eb47489"
+      }
+    }
+  },
+  "tasks": {}
+}

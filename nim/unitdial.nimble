@@ -1,0 +1,8 @@
+version = "1.0.0"
+author = "Museum of Coding"
+description = "Scientific calculator with explicit angle conversion"
+license = "MIT"
+srcDir = "src"
+binDir = "bin"
+namedBin["calculator"] = "calc-gui"
+requires "nim >= 2.0.0", "https://github.com/can-lehmann/owlkettle.git == 3.1.0"
