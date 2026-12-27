@@ -1,0 +1,29 @@
+.facets { padding: 14px; }
+.facets entry { font-family: monospace; font-size: 18px; padding: 6px 10px; }
+.readout {
+  border-radius: 14px;
+  padding: 12px;
+  background: #183433;
+  color: #f0fff9;
+}
+.answer { font-size: 38px; font-weight: 600; font-feature-settings: "tnum"; }
+.feedback { color: #a7dfcc; font-size: 13px; }
+.feedback.problem { color: #ffccb5; }
+.readout button { min-height: 22px; padding: 0 8px; font-size: 12px; }
+.facets grid button {
+  min-width: 52px;
+  min-height: 38px;
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 20px;
+  font-weight: 500;
+}
+.facets grid button.function { font-size: 16px; min-height: 30px; }
+.facets grid button.operation { background: #ceece2; color: #123e33; }
+.facets grid button.operation:hover { background: #b5e1d4; }
+.facets grid button.operation:active { background: #90cebb; }
+.facets grid button.clear { color: #8e3822; background: #ffe4d7; }
+.facets grid button.clear:hover { background: #ffd1bc; }
+.facets grid button.equals { color: white; background: #0d735e; }
+.facets grid button.equals:hover { background: #0f816a; }
+.facets grid button.equals:active { background: #075044; }
