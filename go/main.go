@@ -7,7 +7,9 @@ import (
 
 func main() {
 	a := app.NewWithID("org.museum.transit")
+	a.Settings().SetTheme(palette("", 16))
 	w := a.NewWindow("Transit · Field calculator")
-	w.Resize(fyne.NewSize(484, 700))
+	newPanel(w)
+	w.Resize(fyne.NewSize(490, 720))
 	w.ShowAndRun()
 }
