@@ -41,5 +41,31 @@ object Checks {
     assert(Engine.display(-0.0) == "0")
     assert(Engine.display(1e120) == "1E+120")
     println("Engine checks passed")
+    worksheetChecks()
+  }
+
+  private def worksheetChecks(): Unit = {
+    val first = Sheet().replace(0, 0, "9^0.5").submit
+    val editing = first.revise(0)
+    val partial = editing.replace(0, 1, "1")
+    assert(partial.undo == editing && partial.undo.undo == editing)
+    val second = partial.replace(1, 1, "6").submit
+    assert(second.rows.map(_.value) == Vector(3, 4))
+    assert(second.previous.isEmpty && second.submit == second)
+    val continued = second.replace(1, 1, "/3").submit
+    assert(continued.rows.last.expression == "Ans/3")
+    assert(continued.answer.contains(4.0 / 3))
+    assert(continued.revise(2).submit.answer == continued.answer)
+    assert(continued.clear.undo == continued)
+    val fresh = second.replace(1, 1, "9")
+    assert(fresh.entry.text == "9")
+    for (invalid <- Seq("sqrt(-1)", "1/0", "exp(1000)", "5+")) {
+      val failed = fresh.replace(0, 1, invalid).submit
+      assert(failed.error.nonEmpty && failed.entry.text == invalid)
+      assert(failed.rows == second.rows && failed.answer == second.answer)
+      val recovered = failed.replace(0, invalid.length, "Ans+1").submit
+      assert(recovered.answer.contains(5) && recovered.error.isEmpty)
+    }
+    println("Worksheet checks passed")
   }
 }
