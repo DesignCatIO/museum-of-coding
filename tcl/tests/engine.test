@@ -1,0 +1,126 @@
+package require tcltest 2
+namespace import ::tcltest::test
+source [file join [file dirname [info script]] .. engine.tcl]
+
+proc keys {args} {
+    foreach key $args {calc::press $key}
+    return [calc::display]
+}
+proc fresh {args} {
+    set calc::mode DEG
+    return [keys AC MC {*}$args]
+}
+proc closeTo {expected} {
+    expr {$calc::s(problem) eq "" && abs($calc::s(value) - $expected) <= 1e-12}
+}
+
+test arithmetic-1 {immediate execution} -body {
+    fresh 2 + 3 * 4 =
+} -result 20
+test arithmetic-2 {power} -body {
+    fresh 2 ^ 3 =
+} -result 8
+test arithmetic-3 {operator replacement before entry} -body {
+    fresh 2 + -
+    list [calc::pending] [keys 3 =]
+} -result {{2 −} -1}
+test arithmetic-4 {repeat equals, continue, restart} -body {
+    list [fresh 1 + 3 = =] [keys * 3 =] [keys 7]
+} -result {4 12 7}
+test arithmetic-5 {unary applies to right entry} -body {
+    fresh 2 + 3 square =
+} -result 11
+test edit-1 {preserve editable decimal and change sign} -body {
+    list [fresh 0 . . 5 sign] [keys 2 back] [keys sign]
+} -result {-0.5 -0.5 0.5}
+test edit-2 {clear only right entry} -body {
+    fresh 1 0 / 8 CE
+    list [calc::pending] [keys 2 =]
+} -result {{10 ÷} 5}
+test edit-3 {no negative zero} -body {
+    list [fresh 0 sign] [keys 1 sign back] [keys 1 - 1 = sign]
+} -result {0 0 0}
+test edit-4 {decimal digits, never octal} -body {
+    fresh 0 0 8 . 0 1 back
+} -result 8.0
+test edit-5 {arbitrary text cannot be executed} -body {
+    set ::sentinel safe
+    fresh 3 {[set ::sentinel unsafe]}
+    list $::sentinel $calc::s(problem) [calc::display]
+} -result {safe {Unknown function} 3}
+
+foreach {mode sequence expected} {
+    DEG {3 0 sin} 0.5
+    RAD {pi cos} -1
+    DEG {. 5 asin} 30
+    RAD {. 5 asin} 0.5235987755982988
+    DEG {0 acos} 90
+    RAD {1 atan} 0.7853981633974483
+    DEG {4 5 tan} 1
+    DEG {1 0 0 0 log} 3
+    DEG {e ln} 1
+    DEG {1 exp} 2.718281828459045
+    DEG {0 fact} 1
+    DEG {5 fact} 120
+    DEG {9 sqrt inv} 0.3333333333333333
+} {
+    test "math-$mode-$sequence" {scientific function} -body {
+        fresh
+        set calc::mode $mode
+        keys {*}$sequence
+        closeTo $expected
+    } -result 1
+}
+
+test precision-1 {memory and calculations preserve hidden digits} -body {
+    fresh 1 / 3 = MS AC MR * 3 =
+    closeTo 1
+} -result 1
+test precision-2 {large output uses a compact exponent} -body {
+    fresh 1 7 0 fact
+} -match glob -result {7.2574*e+306}
+test memory-1 {store and clear} -body {
+    list [fresh 1 2 + 3 = MS AC MR] [keys + MR = MC] $calc::memory
+} -result {15 30 {}}
+
+foreach {sequence preserved} {
+    {1 sign sqrt} -1
+    {1 sign fact} -1
+    {3 . 2 fact} 3.2
+    {1 7 1 fact} 171
+    {0 inv} 0
+    {0 log} 0
+    {1 sign ln} -1
+    {2 asin} 2
+    {9 0 tan} 90
+    {2 7 0 sign tan} -270
+    {9 9 9 exp} 999
+    {1 0 ^ 3 0 9 =} 309
+    {1 sign ^ . 5 =} 0.5
+    {0 ^ 0 =} 0
+} {
+    test "reject-$sequence" {preserve input and allow correction} -body {
+        set previous [fresh {*}$sequence]
+        set error $calc::s(problem)
+        expr {$previous eq $preserved && $error ne "" &&
+              [keys 4 sqrt] eq "2" && $calc::s(problem) eq ""}
+    } -result 1
+}
+test recover-1 {division by zero preserves left and operator} -body {
+    fresh 8 / 0 =
+    list $calc::s(problem) [calc::pending] [keys 2 =] $calc::s(problem)
+} -result {{Cannot divide by zero} {8 ÷} 4 {}}
+test recover-2 {overflow on intermediate evaluation} -body {
+    fresh 1 0 ^ 4 0 0 +
+    list $calc::s(problem) [calc::pending] [keys CE 2 =]
+} -result {{Overflow • result too large} {10 ^} 100}
+test recover-3 {radian pole} -body {
+    fresh
+    set calc::mode RAD
+    keys pi / 2 = tan
+    set calc::s(problem)
+} -result {Tangent undefined here}
+
+set failed $::tcltest::numTests(Failed)
+::tcltest::cleanupTests
+exit [expr {$failed != 0}]
