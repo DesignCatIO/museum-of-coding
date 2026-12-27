@@ -31,4 +31,5 @@ kill -0 "$pid"
 export DISPLAY=":$number"
 xauth add "$DISPLAY" . "$cookie"
 xdpyinfo >/dev/null
+export RUBY_RECEIPT_XVFB_PID="$pid"
 dbus-run-session -- "$@"

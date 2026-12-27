@@ -1,0 +1,76 @@
+.desk {
+  background: #f2e9e4;
+  color: #39242e;
+  padding: 12px 16px 16px;
+}
+.count, .stamp, .status, .amount, .formula, entry {
+  font-family: monospace;
+  font-variant-numeric: tabular-nums;
+}
+.count {
+  background: #922243;
+  color: white;
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-weight: bold;
+}
+.brand { font-weight: 750; }
+.paper {
+  background: #fffdf5;
+  border: 1px solid #cdb8af;
+  border-top: 4px solid #68414a;
+  border-radius: 4px 4px 12px 12px;
+}
+.line { padding: 8px 13px; }
+.shade { background: #f8f1e6; }
+.empty, .amount { font-weight: 700; font-size: 17px; }
+.formula, .hint, .stamp { color: #725955; }
+.stamp { font-size: 12px; }
+.status { font-size: 13px; padding-left: 4px; }
+.problem { color: #a31834; font-family: sans-serif; font-weight: bold; }
+entry {
+  color: #33222b;
+  background: white;
+  font-size: 27px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  caret-color: #922243;
+}
+entry selection { background: #f6cee0; color: #5a112c; }
+entry:focus-within, button:focus-visible {
+  outline: 2px solid #a01d4a;
+  outline-offset: 1px;
+}
+.desk button {
+  background: #fffdfb;
+  color: #39242e;
+  font-size: 20px;
+  font-weight: 600;
+  border-radius: 13px;
+  min-height: 35px;
+  padding: 4px 8px;
+  border: 1px solid #d9cac3;
+  box-shadow: 0 1px 1px alpha(#4a242e, 0.12);
+}
+.desk button.science {
+  background: #e8dcda;
+  color: #4f3942;
+  font-size: 15px;
+  min-height: 26px;
+}
+.desk button.mode, .desk button.reuse {
+  font-size: 12px;
+  padding: 3px 9px;
+  min-height: 21px;
+  border-radius: 8px;
+}
+.desk button.reuse { margin: 6px 0; color: #802340; }
+.desk button.edit { background: #ead8d0; font-size: 17px; }
+.desk button.operator { background: #f6d0d6; color: #8b193d; }
+.desk button.total, .desk button.mode:checked {
+  background: #952045;
+  color: white;
+  border-color: #811638;
+}
+.desk button:hover { filter: brightness(0.95); }
+.desk button:active { filter: brightness(0.86); }
