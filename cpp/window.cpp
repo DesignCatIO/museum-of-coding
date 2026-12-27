@@ -151,6 +151,11 @@ protected:
     }
 
     void keyPressEvent(QKeyEvent *event) override {
+        if (event->key() == Qt::Key_Equal &&
+            !(event->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier))) {
+            emit returnPressed();
+            return;
+        }
         if (event->matches(QKeySequence::Paste)) prepare(QApplication::clipboard()->text());
         else if (event->key() == Qt::Key_Left || event->key() == Qt::Key_Right ||
                  event->key() == Qt::Key_Home || event->key() == Qt::Key_End ||
@@ -175,7 +180,6 @@ Window::Window() {
     statusBar()->addPermanentWidget(mode);
     statusBar()->setFont(face(13));
     new QShortcut(QKeySequence(Qt::Key_Escape), this, [this] { activate("clear"); });
-    new QShortcut(QKeySequence(Qt::Key_Equal), this, [this] { activate("="); });
     new QShortcut(QKeySequence("Ctrl+Q"), this, [this] { close(); });
     render();
     input->setFocus();
@@ -330,7 +334,7 @@ void Window::buildTools() {
     tools->addSeparator();
     auto *engineering = tools->addAction("Engineering");
     engineering->setCheckable(true);
-    engineering->setShortcut(QKeySequence("Ctrl+E"));
+    engineering->setShortcut(QKeySequence("Ctrl+Shift+E"));
     connect(engineering, &QAction::toggled, this, [this](bool enabled) {
         session.notation = enabled ? Notation::engineering : Notation::normal;
         journal->viewport()->update();
@@ -365,8 +369,10 @@ void Window::render(const QString &message) {
     mode->setText(QString("%1     •     %2     •     %3 significant digits   ")
                   .arg(angleName(session.angle), session.notation == Notation::normal ? "Normal" : "Engineering")
                   .arg(digits));
-    status->setText(failed ? "  Edit the expression to retry" :
-                    session.isCommitted() ? "  Calculated" : input->text().isEmpty() ? "  Ready" : "  Editing");
+    if (failed) status->setText("  Edit the expression to retry");
+    else if (session.isCommitted()) status->setText("  Calculated");
+    else if (session.answer()) status->setText("  Displaying previous result");
+    else status->setText(input->text().isEmpty() ? "  Ready" : "  Editing");
     copy->setEnabled(!failed && session.answer().has_value());
     clearHistory->setEnabled(journal->count() > 0);
 }

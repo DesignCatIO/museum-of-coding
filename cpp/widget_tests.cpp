@@ -8,7 +8,6 @@
 #include <QListWidget>
 #include <QPushButton>
 #include <QTest>
-#include <QToolButton>
 
 #include <iostream>
 
@@ -63,10 +62,11 @@ int main(int argc, char **argv) {
     check(journal->count() == 1, "Single commit");
     click("Engineering");
     check(result->text() == "123.45e3", "Engineering");
-    click("Engineering");
+    QTest::keyClick(input, Qt::Key_E, Qt::ControlModifier | Qt::ShiftModifier);
+    check(result->text() == "123450", "Normal shortcut");
     type("/10");
     submit("12345");
-    click("Copy result");
+    QTest::keyClick(input, Qt::Key_C, Qt::ControlModifier | Qt::ShiftModifier);
     check(app.clipboard()->text() == "12345", "Copy result");
     type("1/0");
     submit("Division by zero");
@@ -103,10 +103,15 @@ int main(int argc, char **argv) {
     window.resize(window.minimumSizeHint());
     layout();
     std::cout << "Minimum " << window.width() << "x" << window.height() << '\n';
-    for (auto *button : window.findChildren<QToolButton *>()) {
-        const auto at = button->mapTo(&window, button->rect().center());
-        std::cout << button->text().toStdString() << " " << at.x() << " " << at.y() << '\n';
-    }
+    type("3+4");
+    key(Qt::Key_Equal);
+    check(result->text() == "7", "Equals shortcut");
+    app.clipboard()->setText(QString(600, '9'));
+    QTest::keyClick(input, Qt::Key_V, Qt::ControlModifier);
+    submit("Input exceeds 512 characters");
+    key(Qt::Key_Escape);
+    type("Ans");
+    submit("7");
     click("Clear history");
     check(journal->count() == 0, "Clear journal");
     dock->setFloating(true);
