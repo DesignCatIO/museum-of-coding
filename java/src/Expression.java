@@ -189,9 +189,12 @@ final class Expression {
     }
 
     private double trig(String name, double x) {
+        if (Math.abs(x) > 1e12) throw error("Angle exceeds ±1e12");
         double halfTurn = angle == Angle.DEG ? 180 : Math.PI;
         double remainder = Math.abs(Math.IEEEremainder(x, halfTurn));
-        boolean quarter = remainder == halfTurn / 2;
+        // Forming an odd multiple such as 11*pi/2 can round away from the pole.
+        double tolerance = angle == Angle.RAD ? Math.ulp(x) : 0;
+        boolean quarter = Math.abs(remainder - halfTurn / 2) <= tolerance;
         if (quarter && name.equals("tan")) throw error("Tangent undefined");
         double radians = angle.radians(x);
         return switch (name) {

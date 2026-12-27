@@ -50,6 +50,10 @@ class ExpressionTest {
             "0".repeat(Expression.MAX_LENGTH + 1)
         }) reject(bad, DEG);
         reject("tan(3*pi/2)", RAD);
+        reject("tan(11*pi/2)", RAD);
+        reject("tan(-19*pi/2)", RAD);
+        reject("tan(1e15)", RAD);
+        check("tan(pi/2 - 1e-6)", RAD, Math.tan(Math.PI/2 - 1e-6));
         assert Expression.format(Expression.evaluate("-sin(180)", DEG, 0)).equals("0");
         assert Expression.format(1e200).equals("1e200");
         assert Expression.format(-1e-10).equals("-1e-10");
