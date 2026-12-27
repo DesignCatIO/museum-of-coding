@@ -42,3 +42,52 @@ let () =
    | Binary (Pow, {term=Number "2"; _}, {term=Binary (Pow, _, _); start=2; stop=5}) -> ()
    | _ -> failwith "Wrong exponent tree");
   print_endline "Expression checks passed"
+
+open Arbor.Session
+
+let submit t source = commit (edit t source)
+let expect t expected =
+  match t.phase with
+  | Committed x -> approx t.source expected (Ok x)
+  | Editing | Rejected _ -> failwith ("Expected success for " ^ t.source)
+
+let () =
+  let t = edit initial "2*(3+4)" in
+  let addition =
+    match outline t with
+    | Some {term=Binary (Mul, _, ({term=Binary (Add, _, _); _} as sub)); _} -> sub
+    | _ -> failwith "Missing addition subtree"
+  in
+  let range = Span (addition.start, addition.stop) in
+  let replaced, caret = press t range (Insert "5") in
+  assert (replaced.source = "2*5" && caret = 3);
+  expect (commit replaced) 10.;
+  let wrapped, _ = press t range (Wrap "square") in
+  assert (wrapped.source = "2*square((3+4))");
+  expect (commit wrapped) 98.;
+  assert (outline (edit t "2*(") = None);
+  let u = edit t "π÷(1+2)" in
+  let u, pos = press u (Span (2, 7)) (Insert "2") in
+  assert (u.source = "π÷2" && pos = 3);
+  let u, _ = press u (Caret 2) Backspace in
+  assert (u.source = "π2");
+  let t = submit initial "1/3" in
+  let next, _ = press t (Caret 3) (Insert "×") in
+  assert (next.source = "Ans×");
+  let next, _ = press next (Caret 4) (Insert "3") in
+  let result = commit next in
+  assert (result.ans = Some 1. && commit result = result);
+  let fresh, _ = press result (Caret 5) (Insert "9") in
+  assert (fresh.source = "9");
+  let edited, _ = press result (Span (4, 5)) (Insert "6") in
+  assert (edited.source = "Ans×6");
+  List.iter (fun bad ->
+      let failed = submit result bad in
+      assert (match failed.phase with Rejected _ -> true | _ -> false);
+      assert (failed.ans = result.ans);
+      expect (submit failed "Ans+4") 5.)
+    ["sqrt(-2)"; "1/0"; "1e300^2"; "1+"];
+  let rad = switch (submit initial "sin(30)") Rad in
+  assert (rad.phase = Editing && rad.ans = Some (sin (Float.pi /. 6.)));
+  expect (submit rad "cos(pi)") (-1.);
+  print_endline "Session checks passed"
