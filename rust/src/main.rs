@@ -22,6 +22,7 @@ const ALERT: Color32 = Color32::from_rgb(255, 142, 130);
 struct Calc {
     session: Session,
     pending: Option<Event>,
+    history_hidden: bool,
 }
 
 fn editor() -> Id {
@@ -87,8 +88,110 @@ impl Calc {
                             ui.memory_mut(|m| m.request_focus(editor()));
                         }
                     }
+                    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                        let label = if self.history_hidden {
+                            "Show history"
+                        } else {
+                            "Hide history"
+                        };
+                        if ui
+                            .add_sized(
+                                [116., 29.],
+                                Button::new(RichText::new(label).color(INK)).fill(LINE),
+                            )
+                            .clicked()
+                        {
+                            self.history_hidden = !self.history_hidden;
+                            ui.memory_mut(|m| m.request_focus(editor()));
+                        }
+                    });
                 });
             });
+    }
+
+    fn history(&mut self, ctx: &Context) {
+        if self.history_hidden {
+            return;
+        }
+        let mut recall = None;
+        egui::SidePanel::right("history")
+            .exact_width(230.)
+            .resizable(false)
+            .frame(Frame::new().fill(PANEL).inner_margin(14))
+            .show(ctx, |ui| {
+                ui.horizontal(|ui| {
+                    ui.label(RichText::new("History").strong().size(18.).color(INK));
+                    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                        ui.label(
+                            RichText::new(format!("{} / 50", self.session.history.len()))
+                                .monospace()
+                                .color(SUB),
+                        );
+                    });
+                });
+                ui.add_space(6.);
+                ui.separator();
+                if self.session.history.is_empty() {
+                    ui.add_space(15.);
+                    ui.label(RichText::new("Press Enter to save the first result.").color(SUB));
+                }
+                egui::ScrollArea::vertical()
+                    .id_salt("records")
+                    .show(ui, |ui| {
+                        for (i, record) in self.session.history.iter().enumerate() {
+                            let (rect, response) = ui.allocate_exact_size(
+                                vec2(ui.available_width(), 59.),
+                                egui::Sense::click(),
+                            );
+                            let painter = ui.painter();
+                            if response.hovered() || response.has_focus() {
+                                painter.rect_filled(rect, 4., LINE);
+                            }
+                            let mut expr = record.expression.chars().take(19).collect::<String>();
+                            if expr.len() < record.expression.len() {
+                                expr.push('…');
+                            }
+                            painter.text(
+                                rect.left_top() + vec2(6., 8.),
+                                Align2::LEFT_TOP,
+                                expr,
+                                FontId::monospace(14.),
+                                INK,
+                            );
+                            painter.text(
+                                rect.left_bottom() + vec2(6., -7.),
+                                Align2::LEFT_BOTTOM,
+                                angle_name(record.angle),
+                                FontId::monospace(12.),
+                                SUB,
+                            );
+                            painter.text(
+                                rect.right_bottom() - vec2(10., 7.),
+                                Align2::RIGHT_BOTTOM,
+                                display(record.value),
+                                FontId::monospace(13.),
+                                AMBER,
+                            );
+                            if response
+                                .on_hover_text(format!(
+                                    "Recall in {}\n{}",
+                                    angle_name(record.angle),
+                                    record.expression
+                                ))
+                                .clicked()
+                            {
+                                recall = Some(i);
+                            }
+                            ui.separator();
+                        }
+                    });
+            });
+        if let Some(index) = recall {
+            self.session.recall(index);
+            move_caret(ctx, self.session.expression.chars().count());
+            ctx.memory_mut(|m| m.request_focus(editor()));
+            ctx.request_repaint();
+        }
     }
 
     fn keyboard(&mut self, ctx: &Context) -> bool {
@@ -174,6 +277,7 @@ impl Calc {
         }
         if commit {
             let _ = self.session.commit();
+            ctx.request_repaint();
         }
 
         ui.add_space(5.);
@@ -250,6 +354,7 @@ impl Calc {
             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
         }
         self.toolbar(ctx);
+        self.history(ctx);
         egui::CentralPanel::default()
             .frame(Frame::new().fill(CANVAS).inner_margin(16))
             .show(ctx, |ui| {
@@ -340,11 +445,43 @@ mod tests {
             vec![key(Key::ArrowLeft, true), key(Key::ArrowLeft, false)],
         );
         // The numeric keys occupy the right four columns.
-        click(&ctx, &mut app, 469., 381.);
+        click(&ctx, &mut app, 321., 381.);
         assert_eq!(app.session.expression, "1+23");
-        click(&ctx, &mut app, 520., 468.);
+        click(&ctx, &mut app, 368., 468.);
         assert_eq!(app.session.ans(), Some(24.));
     }
+    #[test]
+    fn history_collapses_and_restores_an_expression_in_its_original_mode() {
+        let ctx = Context::default();
+        let mut app = Calc::default();
+        frame(
+            &ctx,
+            &mut app,
+            vec![
+                Event::Text("sin(30)".into()),
+                key(Key::Enter, true),
+                key(Key::Enter, false),
+            ],
+        );
+        frame(&ctx, &mut app, vec![]);
+        click(&ctx, &mut app, 650., 24.);
+        assert!(app.history_hidden);
+        click(&ctx, &mut app, 300., 24.);
+        assert_eq!(app.session.angle, Angle::Radians);
+        frame(
+            &ctx,
+            &mut app,
+            vec![key(Key::Escape, true), key(Key::Escape, false)],
+        );
+        assert!(app.session.expression.is_empty());
+        click(&ctx, &mut app, 650., 24.);
+        assert!(!app.history_hidden);
+        click(&ctx, &mut app, 600., 131.);
+        assert_eq!(app.session.angle, Angle::Degrees);
+        assert_eq!(app.session.expression, "sin(30)");
+        assert_eq!(app.session.history.len(), 1);
+    }
+
     fn key(key: Key, pressed: bool) -> Event {
         Event::Key {
             key,
