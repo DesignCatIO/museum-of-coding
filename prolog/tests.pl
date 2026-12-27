@@ -23,7 +23,8 @@ test(radians) :-
     initial(S), toggle(S,R),
     commit(R, 'cos(π)', T, ok(_,V)), assertion(abs(V+1) < 1.0e-12),
     commit(T, 'asin(1)', U, ok(_,W)), assertion(abs(W-pi/2) < 1.0e-12),
-    commit(U, 'tan(3*pi/2)', _, error(_)).
+    commit(U, 'tan(3*pi/2)', _, error(_)),
+    commit(U, 'tan(5231*pi/2)', _, error(_)).
 
 test(reject_and_recover, [forall(member(Bad, [
     '', 'halt.', '?- halt.', 'call(halt)', '2abc', '1.2.3', '1..2', '(2+4',

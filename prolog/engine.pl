@@ -139,7 +139,7 @@ evaluate(sin(T), M, A, V) :- eval(T,M,A,X), radians(M,X,R), V is sin(R).
 evaluate(cos(T), M, A, V) :- eval(T,M,A,X), radians(M,X,R), V is cos(R).
 evaluate(tan(T), M, A, V) :-
     eval(T,M,A,X), radians(M,X,R),
-    ( abs(cos(R)) < 1.0e-12 -> issue('Tangent undefined at odd quarter turns')
+    ( abs(cos(R)) < 2.0e-12 -> issue('Tangent undefined at odd quarter turns')
     ; V is tan(R)
     ).
 evaluate(asin(T), M, A, V) :- eval(T,M,A,X), unit(X), R is asin(X), angle(M,R,V).
