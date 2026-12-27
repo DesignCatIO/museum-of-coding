@@ -1,0 +1,130 @@
+/* Cool enamel keys, violet functions and a continuous paper receipt. */
+window.summa {
+    background-color: #ecedf4;
+    color: #25283c;
+    font-family: "Adwaita Sans", "Noto Sans", sans-serif;
+}
+.summa headerbar {
+    min-height: 52px;
+    padding: 0 12px;
+    background-image: none;
+    background-color: #373958;
+    color: #fff;
+    border: none;
+    box-shadow: none;
+    text-shadow: none;
+}
+.summa headerbar .title { font-size: 16px; font-weight: 700; }
+.summa headerbar button.titlebutton { color: white; }
+.summa headerbar button.titlebutton:hover { background-color: #595c83; }
+.summa .workbench { padding: 18px; }
+.summa .display {
+    background-color: #fff;
+    border-radius: 10px;
+    border: 1px solid #c3c6d8;
+    padding: 10px 14px;
+}
+.summa entry {
+    color: #363955;
+    caret-color: #514fa7;
+    background: #f7f8fc;
+    border-radius: 5px;
+    border: 1px solid #c7cad8;
+    padding: 3px 9px;
+    font: 19px "Fira Mono", monospace;
+    min-height: 35px;
+    box-shadow: none;
+}
+.summa entry:focus { border-color: #635ac0; box-shadow: 0 0 0 1px #635ac0; }
+.summa entry.error { border-color: #a22947; box-shadow: 0 0 0 1px #a22947; }
+.summa .result { font: bold 35px "Fira Mono", monospace; color: #222544; }
+.summa .message { font-size: 14px; color: #565c79; }
+.summa .message.error { color: #a22947; font-weight: bold; }
+
+.summa button:not(.titlebutton) {
+    background: #fff;
+    color: #25283c;
+    border: 1px solid #c9cbda;
+    border-radius: 7px;
+    box-shadow: 0 1px 0 #babdd0;
+    padding: 4px 9px;
+    text-shadow: none;
+    transition: background-color 100ms;
+}
+.summa button:not(.titlebutton):focus {
+    outline: solid 2px #3e77c2;
+    outline-offset: -4px;
+}
+.summa .keys button {
+    min-height: 38px;
+    min-width: 46px;
+    font-size: 20px;
+    font-weight: 600;
+}
+.summa .keys button.science {
+    color: #48447f;
+    background-color: #e1e1f3;
+    font-size: 17px;
+}
+.summa .keys button.operator {
+    color: #363067;
+    background-color: #d0cff0;
+}
+.summa .keys button.evaluate {
+    color: white;
+    border-color: #534ba6;
+    background-color: #5e54b1;
+}
+.summa .commands button { min-height: 23px; font-size: 14px; font-weight: 600; }
+.summa .commands button.clear { color: #962e4b; }
+.summa headerbar button.command {
+    color: white;
+    background-color: #474b70;
+    border: 1px solid #686b8e;
+    box-shadow: none;
+    min-height: 23px;
+    font-size: 13px;
+    font-weight: bold;
+}
+.summa headerbar button.degrees { border-radius: 6px 0 0 6px; }
+.summa headerbar button.radians { border-radius: 0 6px 6px 0; }
+.summa headerbar button.command.current { color: #373958; background-color: #e8e8ff; }
+.summa headerbar button.command:disabled { color: #c2c4d8; }
+.summa .paper {
+    border-left: 1px solid #c9cbda;
+    background-color: #fffdf8;
+}
+.summa .paperhead { padding: 14px 16px; border-bottom: 1px dashed #c7c3b9; }
+.summa .heading { font-size: 18px; font-weight: bold; }
+.summa .paperhead button.erase {
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    color: #554f93;
+    min-height: 22px;
+    font-weight: bold;
+}
+.summa .paperhead button.erase:disabled { color: #767686; }
+.summa .empty { font-size: 14px; color: #646475; }
+.summa .paper button.receipt {
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed #d1cfc7;
+    border-left: 4px solid transparent;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 12px 16px 12px 12px;
+}
+.summa .paper button.receipt.latest {
+    background-color: #f1f0ff;
+    border-left-color: #665cb8;
+}
+.summa .mode { font-size: 11px; font-weight: bold; color: #69648a; }
+.summa .source { font: 14px "Fira Mono", monospace; color: #4f5066; }
+.summa .total { font: bold 19px "Fira Mono", monospace; color: #25283c; }
+.summa button:not(.titlebutton):hover,
+.summa .paper button.receipt:hover,
+.summa .paperhead button.erase:hover { background-color: #d1d9f5; color: #29264e; }
+.summa headerbar button.command:hover { background-color: #61678c; color: white; }
+.summa button:not(.titlebutton):active,
+.summa .paper button.receipt:active { background-color: #afa9de; color: #26254b; box-shadow: none; }
