@@ -321,6 +321,18 @@ final class Summa
             $this->clear();
         } elseif ($mods <= 1 && $key->cdata === ord('=')) {
             $this->evaluate();
+        } elseif ($mods <= 1 && $this->sheet->committed !== null
+            && $this->g->gtk_widget_has_focus($this->entry)
+            && !$this->g->gtk_editable_get_selection_bounds($this->entry, null, null)
+            && $this->g->gtk_editable_get_position($this->entry) === $this->g->gtk_entry_get_text_length($this->entry)
+        ) {
+            // Appending an operator replaces the entry with Ans and the operator.
+            // Set the caret explicitly, since GTK would advance from the old length.
+            $code = $this->g->gdk_keyval_to_unicode($key->cdata);
+            if ($code > 127 || !str_contains('+-*/^!', chr($code))) {
+                return false;
+            }
+            $this->insert(chr($code));
         } else {
             return false; // GTK handles editing, focus and Entry::activate.
         }
