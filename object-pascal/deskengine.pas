@@ -64,10 +64,15 @@ begin
 end;
 
 function Checked(X: Extended): Double;
+const
+  Largest: Double = 1e300;
+  Smallest: Double = 1e-300;
 begin
-  Require(not (IsNan(X) or IsInfinite(X)) and (Abs(X) <= 1.0e300), 'Overflow');
-  Require((X = 0) or (Abs(X) >= 1.0e-300), 'Underflow');
+  Require(not (IsNan(X) or IsInfinite(X)) and (Abs(X) <= MaxDouble), 'Overflow');
+  // Compare at register precision so a rounded endpoint can be used again.
   Result := X;
+  Require(Abs(Result) <= Largest, 'Overflow');
+  Require((X = 0) or (Abs(Result) >= Smallest), 'Underflow');
 end;
 
 function Readout(Value: Double): string;

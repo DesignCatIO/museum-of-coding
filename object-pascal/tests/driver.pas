@@ -107,6 +107,14 @@ begin
   Keys([cAC,c1,c0,cPower,c3,c0,c1]);
   Reject(cEqual);
   Expect(1000, [cCE,c3,cEqual]);
+  Expect(1e300, [c1,c0,cPower,c3,c0,c0,cEqual]);
+  Keys([cMPlus]);
+  Reject(cMPlus);
+  Keys([cInv]);
+  Check((D.Value > 0) and (Abs(D.Value / 1e-300 - 1) < 1e-13), 'smallest register');
+  Reject(cSquare);
+  Expect(1e300, [cInv]);
+  Reject(cSquare);
   Keys([c2,cSign,cPower,cPoint,c5]);
   Reject(cEqual);
   Expect(-8, [cCE,c3,cEqual]);
