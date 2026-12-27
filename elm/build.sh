@@ -9,7 +9,7 @@ runtime=node_modules/nw/nwjs-v0.123.0-linux-x64/nw
 if [[ ! -x $runtime || ! -x node_modules/.bin/elm || ! -x node_modules/.bin/elm-test ]] ||
     ! cmp -s package-lock.json node_modules/.built-lock ||
     ! cmp -s package.json node_modules/.built-package; then
-    npm ci --no-audit --no-fund >&2
+    npm ci --foreground-scripts --no-audit --no-fund >&2
     [[ -x $runtime ]] || { echo "NW.js download failed" >&2; exit 1; }
     cp package-lock.json node_modules/.built-lock
     cp package.json node_modules/.built-package
