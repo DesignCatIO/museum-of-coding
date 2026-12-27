@@ -1,1 +1,122 @@
-body { margin: 0; }
+:root {
+  --ink: #142f3c;
+  --teal: #006c67;
+  --paper: #edf1ed;
+  --mono: "DejaVu Sans Mono", monospace;
+  color: var(--ink);
+  background: var(--paper);
+  font: 15px system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body, h1 { margin: 0; }
+main {
+  display: grid;
+  grid-template-rows: 40px clamp(132px, 22vh, 188px) 56px 3fr 5fr;
+  gap: clamp(9px, 1.7vh, 17px);
+  height: 100vh;
+  min-height: 560px;
+  padding: clamp(12px, 2.7vh, 25px);
+  max-width: 920px;
+  margin: auto;
+}
+
+header, .modes, nav, .steps, .state {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.symbol {
+  height: 26px;
+  width: 26px;
+  margin-right: 4px;
+  background: conic-gradient(from 45deg, #ee9548 25%, #0e7670 25% 50%, #142f3c 50% 75%, #47b9b0 75%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 58%, 42% 58%, 42% 42%, 0 42%);
+}
+h1 { font-size: 26px; letter-spacing: -1px; }
+.edition { margin-left: 9px; font: bold 12px var(--mono); letter-spacing: 1px; color: #4a656d; }
+.modes { margin-left: auto; gap: 0; }
+button {
+  background: white;
+  border: none;
+  border-radius: 5px;
+  min-width: 0;
+  font: 600 14px system-ui, sans-serif;
+  color: inherit;
+  cursor: pointer;
+  user-select: none;
+}
+.modes button { border-radius: 0; height: 34px; width: 62px; font-size: 12px; letter-spacing: 1px; }
+.modes button:first-child { border-radius: 5px 0 0 5px; }
+.modes button:last-child { border-radius: 0 5px 5px 0; }
+[aria-pressed=true] { background: var(--teal); color: white; }
+
+.display {
+  background: var(--ink);
+  color: white;
+  border-radius: 8px;
+  display: grid;
+  grid-template-rows: 20px 2fr 3fr;
+  padding: clamp(10px, 2vh, 20px) 18px;
+}
+.state {
+  justify-content: space-between;
+  font: bold 12px var(--mono);
+  letter-spacing: 1px;
+  color: #85e4d5;
+  text-transform: uppercase;
+}
+.state span + span { color: #c7d6d8; text-transform: none; letter-spacing: 0; }
+input {
+  color: inherit;
+  width: 100%;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: 0;
+  text-align: right;
+  font: 21px var(--mono);
+  padding: 0;
+}
+#entry { border-bottom: 1px solid #506771; }
+#entry::placeholder { color: #a4b8c0; font-size: 16px; }
+#entry:focus { border-color: #85e4d5; }
+#answer { font-size: clamp(36px, 7vw, 54px); }
+#answer.compact { font-size: clamp(28px, 5.7vw, 46px); }
+#answer:focus { outline: 1px dashed #85e4d5; }
+.problem .state span:first-child, .problem #answer { color: #ffb485; }
+.problem #answer { font: 600 clamp(14px, 3vw, 20px) system-ui, sans-serif; }
+
+nav > button { flex: 0 0 70px; height: 100%; background: none; font-size: 13px; padding: 0; }
+.steps { flex: 1; justify-content: center; min-width: 0; gap: 4px; }
+.steps button {
+  width: 20%;
+  max-width: 100px;
+  height: 49px;
+  background: #dae3e2;
+  font: 11px var(--mono);
+  padding: 4px;
+}
+.steps b, .steps span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.steps b { margin-top: 3px; font-size: 13px; }
+.steps [aria-current=step] { background: var(--teal); color: white; }
+.science, .keypad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.science { grid-template-rows: repeat(3, 1fr); }
+.science button { background: #dae3e2; font: bold 16px var(--mono); }
+.science .inverse { color: var(--teal); }
+.keypad { grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(4, 1fr); }
+.keypad button { font-size: 23px; font-weight: 500; }
+.keypad .erase { background: #f9dfcc; color: #943e12; font-size: 18px; font-weight: 650; }
+.keypad .operator { background: #c5e5de; font-size: 26px; }
+.keypad .evaluate { background: var(--teal); color: white; grid-column: span 2; font-size: 31px; }
+.keypad .ans { color: var(--teal); font-size: 18px; font-weight: bold; }
+button:disabled { color: #70858b; cursor: default; }
+button:hover:enabled { box-shadow: inset 0 0 0 2px #58938f; }
+button:active:enabled { filter: brightness(.87); }
+button:focus-visible { outline: 3px solid #bb540e; outline-offset: 1px; }
+@media (max-width: 510px) {
+  .steps button { font-size: 10px; padding: 3px; }
+  nav > button { flex-basis: 60px; }
+  .science button { font-size: 14px; }
+}
