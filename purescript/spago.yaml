@@ -1,0 +1,40 @@
+package:
+  name: arc-keypad
+  dependencies:
+    - arrays
+    - effect
+    - either
+    - foldable-traversable
+    - gjs
+    - maybe
+    - numbers
+    - prelude
+    - refs
+    - strings
+  test:
+    main: Test.Main
+    dependencies:
+      - console
+      - exceptions
+workspace:
+  packageSet:
+    registry: 88.0.1
+  extraPackages:
+    gjs:
+      git: https://github.com/purescript-gjs/purescript-gjs.git
+      ref: 5e359557350d6d340eda1a46959f1d4a877d1983
+      dependencies:
+        - aff
+        - arraybuffer-types
+        - arrays
+        - effect
+        - either
+        - exceptions
+        - foldable-traversable
+        - integers
+        - lists
+        - maybe
+        - nullable
+        - parallel
+        - prelude
+        - tuples

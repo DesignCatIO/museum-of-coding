@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "purescript": "0.15.17",
+    "spago": "1.0.6"
+  },
+  "name": "arc-keypad",
+  "private": true
+}
