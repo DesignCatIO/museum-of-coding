@@ -30,6 +30,8 @@
                  (string-append (make-string 49 #\() "1" (make-string 49 #\))))])
     (check-exn exn:fail:user? (λ () (calculate s)) s))
   (check-exn exn:fail:user? (λ () (calculate "tan(3*pi/2)" #f)))
+  (check-exn exn:fail:user? (λ () (calculate "tan(-11*pi/2)" #f)))
+  (check-true (positive? (calculate "tan(89.999999)")))
   (check-equal? (decimal-text 1/2) "0.5")
   (check-equal? (decimal-text 1/3) "0.333333333333")
   (check-equal? (decimal-text -0.0) "0")

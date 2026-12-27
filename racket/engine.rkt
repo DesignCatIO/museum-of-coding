@@ -42,7 +42,12 @@
   (define quarter (/ x (if deg? 90 (/ pi 2))))
   (when (> (abs quarter) 1e10) (fail "Angle exceeds the supported range"))
   (define a (if deg? (* (/ x 180) pi) x))
-  (when (and (equal? name "tan") (integer? quarter) (odd? quarter))
+  ;; Dividing a rounded odd multiple of pi/2 back by pi/2 can be a few
+  ;; ulps off the integer. Preserve exact comparisons for degree fractions.
+  (define nearest (round quarter))
+  (when (and (equal? name "tan") (odd? nearest)
+             (<= (abs (- nearest quarter))
+                 (if (exact? quarter) 0 (* 5e-16 (abs nearest)))))
     (fail "Tangent is undefined at this angle"))
   (match name
     ["sin" (sin a)]
