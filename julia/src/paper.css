@@ -1,0 +1,51 @@
+.paper {
+    background: #f5f4f9;
+    color: #252441;
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 14px;
+}
+.masthead { padding: 14px 20px; border-bottom: 1px solid #dedde9; }
+.title { font-size: 23px; font-weight: 800; letter-spacing: -0.6px; }
+.subtitle, .units { font-size: 11px; font-weight: bold; letter-spacing: 1px; color: #656381; }
+.paper button {
+    background-image: none;
+    background-color: white;
+    color: #262444;
+    border: 1px solid #dcdce8;
+    box-shadow: none;
+    text-shadow: none;
+    border-radius: 9px;
+    padding: 4px 9px;
+    transition: background-color 100ms;
+}
+.modes { padding: 3px; background: #e5e3f0; border-radius: 11px; }
+.paper button.mode { font-size: 12px; font-weight: bold; background: transparent; border: none; padding: 4px 13px; }
+.paper button.chosen, .paper button.run { color: #fff; background: #6045ab; border-color: #6045ab; font-weight: bold; }
+.history { background: #fefeff; padding: 10px 14px; }
+.welcome { padding: 18px 0; }
+.lead { font-size: 16px; font-weight: 600; }
+.sample, .prompt, .formula, .result, .fraction, .kind, .editor entry { font-family: "DejaVu Sans Mono", monospace; }
+.paper button.sample { background: #f5f4fb; color: #564598; padding: 7px 12px; }
+.input { padding: 10px 10px 6px; }
+.prompt { font-size: 13px; color: #6546ab; font-weight: bold; }
+.formula { font-size: 16px; }
+.paper button.output { background: #eff8f5; border-color: transparent; padding: 6px 9px; margin-bottom: 4px; }
+.output .prompt, .kind, .approx { color: #176854; }
+.result { color: #103e34; font-size: 18px; font-weight: bold; }
+.kind { font-size: 11px; }
+.fraction { color: #175f50; font-size: 16px; }
+.editor { padding: 14px 18px 7px; border-top: 1px solid #dedde9; }
+.editor entry { min-height: 40px; padding: 0 10px; background: white; color: #222139; border-radius: 9px; border: 1px solid #afadc7; font-size: 17px; caret-color: #6045ab; }
+.editor entry:focus-within { outline: 2px solid #7654cb; outline-offset: -1px; }
+.editor entry placeholder { color: #706e87; }
+.paper button.clear { background: #fff1ee; border-color: #eedbd7; color: #a43b32; }
+.status { padding: 2px 20px 12px; color: #605f79; font-size: 12px; }
+.problem { color: #a43126; font-weight: bold; }
+.keys { padding: 0 18px 18px; }
+.keys button { min-height: 34px; padding: 5px 2px; font-size: 16px; font-weight: 600; }
+.keys button.digit { font-size: 19px; }
+.keys button.science { background: #ebe8f8; color: #4e388f; border-color: #e0dcf3; font-size: 15px; }
+.keys button.operator { color: #264d82; background: #e2eaf9; border-color: #d5dff3; }
+.paper button:hover { background-color: #d4cef2; color: #322657; }
+.paper button:active { background-color: #59439d; color: white; }
+.paper button:focus-visible { outline: 2px solid #7357c8; outline-offset: -2px; }
