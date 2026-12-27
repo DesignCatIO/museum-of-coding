@@ -25,9 +25,10 @@ export NW_PRE_ARGS="--ozone-platform=x11 --disable-gpu --proxy-server=127.0.0.1:
 
 smoke() {
     set -euo pipefail
-    cc -Wall -Wextra -o "$HOME/x11" "$2/x11.c" $(pkg-config --cflags --libs gtk+-3.0 x11)
+    flags=$(pkg-config --cflags --libs gtk+-3.0 x11)
+    read -r -a options <<< "$flags"
+    cc -Wall -Wextra -o "$HOME/x11" "$2/x11.c" "${options[@]}"
     "$1" &
-
     pid=$!
     trap 'kill "$pid" 2>/dev/null || :; wait "$pid" || :' EXIT
     window=$(timeout 15 xdotool search --sync --onlyvisible --name '^Step · Elm$')
@@ -93,6 +94,13 @@ smoke() {
     expectField "1+2"
     keys Right Tab
     expectField 3
+
+    # From result to Undo, five timeline buttons, then sin. Enter once
+    # and type from the focused button to exercise the global subscription.
+    keys Escape Tab Tab Tab Tab Tab Tab Tab Return 3 0 parenright Return
+    expectField "sin(30)"
+    keys Right Tab
+    expectField 0.5
 
     "$HOME/x11" "$window"
     timeout 8 tail --pid="$pid" -f /dev/null
