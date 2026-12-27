@@ -64,6 +64,10 @@ class ModelTest {
         reject("90 tan", 90);
         reject("270 sign tan", -270);
         reject("mode pi / 2 = tan", Math.PI / 2);
+        reject("mode pi * 100000.5 = tan", Math.PI * 100000.5);
+        check(run("270 cos").display() == "0", "exact quarter turn");
+        check(run("mode pi sin").value == 0, "exact half turn");
+        check(run("mode 10 ^ 20 sign = sin").value > 0, "small angles");
         reject("1000 exp", 1000);
         reject("167 fact", 167);
         reject("10 ^ 999 =", 999);

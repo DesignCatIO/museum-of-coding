@@ -151,16 +151,31 @@ class Calculator {
                     angle / unit;
                 } else {
                     if (Math.abs(value) > 1e9) throw "Angle too large";
-                    var radians = (degrees ? value % 360 : value) * unit;
-                    var cosine = Math.cos(radians);
-                    if (key == "tan" && Math.abs(cosine) < 1e-12) throw "Undefined tangent";
-                    switch key {
-                        case "sin": Math.sin(radians);
-                        case "cos": cosine;
-                        default: Math.tan(radians);
-                    }
+                    directTrig(key, (degrees ? value % 360 : value) * unit);
                 }
             default: throw "Unknown function";
+        }
+    }
+
+    function directTrig(key:String, radians:Float):Float {
+        // Allow for roundoff in products such as 100000.5 * pi. Using a
+        // relative bound also preserves nonzero angles very close to zero.
+        var turns = radians / (Math.PI / 2);
+        var nearest = Math.round(turns);
+        if (Math.abs(turns - nearest) <= 4e-16 * Math.abs(turns)) {
+            var quadrant = ((nearest % 4) + 4) % 4;
+            return switch key {
+                case "sin": [0, 1, 0, -1][quadrant];
+                case "cos": [1, 0, -1, 0][quadrant];
+                default:
+                    if (quadrant % 2 == 1) throw "Undefined tangent";
+                    0;
+            }
+        }
+        return switch key {
+            case "sin": Math.sin(radians);
+            case "cos": Math.cos(radians);
+            default: Math.tan(radians);
         }
     }
 }
