@@ -14,6 +14,8 @@ function test_scalar ()
   endfor
   assert (scalar ("cos(π)", "RAD", 0), -1, 1e-12);
   assert (scalar ("sin(pi)", "RAD", 0), 0);
+  assert (scalar ("sin(1e-100)", "RAD", 0), 1e-100, 1e-114);
+  assert (scalar ("sin(1e-12)", "DEG", 0), 1e-12 * pi / 180, 1e-28);
   assert (scalar ("asin(.5)", "RAD", 0), pi / 6, 1e-12);
   assert (scalar ("atan(1)", "RAD", 0), pi / 4, 1e-12);
   [v, t] = scalar ("cos(60)", "DEG", 0);

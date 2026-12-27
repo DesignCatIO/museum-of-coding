@@ -163,7 +163,13 @@ function y = apply_unary (name, x, mode)
         error ("Angle exceeds one million turns");
       endif
       switch (name)
-        case "sin", y = sind (x);
+        case "sin"
+          ## Avoid losing small angles when sind shifts by 180 to wrap.
+          if (abs (x) < 45)
+            y = sin (deg2rad (x));
+          else
+            y = sind (x);
+          endif
         case "cos", y = cosd (x);
         case "tan"
           if (abs (mod (x, 180) - 90) <= 2 * eps (max (90, abs (x))))
