@@ -178,6 +178,11 @@ function dispatch (f, token)
   if (any (strcmp (token, {"submit", "DEG", "RAD"})))
     refresh_plot (h);
   endif
+  ## Before focus loss the Octave property can still be empty while Qt
+  ## contains new text. Force an update even when Escape clears that line.
+  if (strcmp (token, "clear") && isempty (get (h.edit, "string")))
+    set (h.edit, "string", " ");
+  endif
   set (h.edit, "string", h.s.entry);
   show_output (f, h);
   if (h.s.committed)
