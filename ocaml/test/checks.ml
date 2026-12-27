@@ -22,6 +22,9 @@ let () =
       "sqrt(square(-4))", 4.; "inv(2)", 0.5; "exp(ln(3))", 3. ];
   solve ~mode:Rad "cos(π)" (-1.);
   solve ~mode:Rad "asin(1)" (Float.pi /. 2.);
+  assert (evaluate ~mode:Rad ~ans:None (parse_ok "cos(-11*pi/2)") = Ok 0.);
+  assert (evaluate ~mode:Deg ~ans:None (parse_ok "sin(-180)") = Ok 0.);
+  solve ~mode:Rad "tan(pi/2 - 1e-5)" (tan (Float.pi /. 2. -. 1e-5));
   List.iter (fun s ->
       match parse s with
       | Error _ -> ()
@@ -36,7 +39,8 @@ let () =
     [ Deg, "1/0"; Deg, "inv(0)"; Deg, "ln(0)"; Deg, "sqrt(-4)";
       Deg, "asin(2)"; Deg, "(-1)!"; Deg, "0.5!"; Deg, "171!";
       Deg, "exp(900)"; Deg, "1e999/2"; Deg, "(-2)^.5"; Deg, "0^-1";
-      Deg, "tan(-270)"; Rad, "tan(3*pi/2)"; Deg, "Ans" ];
+      Deg, "tan(-270)"; Rad, "tan(3*pi/2)"; Rad, "tan(-11*pi/2)";
+      Rad, "cos(1e10)"; Deg, "Ans" ];
   assert (display (-0.) = "0");
   (match (parse_ok "2^3^2").term with
    | Binary (Pow, {term=Number "2"; _}, {term=Binary (Pow, _, _); start=2; stop=5}) -> ()

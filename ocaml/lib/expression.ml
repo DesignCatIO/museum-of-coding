@@ -167,21 +167,43 @@ let parse source =
   with Invalid problem -> Error problem
 
 let evaluate ~mode ~ans root =
-  let radians x =
-    match mode with Rad -> x | Deg -> mod_float x 360. *. (Float.pi /. 180.)
-  in
   let output x = match mode with Rad -> x | Deg -> x *. (180. /. Float.pi) in
   let rec eval node =
     let error = fail (Span (node.start, node.stop)) in
     let divide a b = if b = 0. then error "Division by zero" else a /. b in
+    (* Reducing radians modulo pi first loses the low bits at 11*pi/2.
+       Recognize quarter-turns before reduction, within binary64 roundoff. *)
+    let angle x =
+      let a, quarter, tolerance =
+        match mode with
+        | Deg -> mod_float x 360., 90., 0.
+        | Rad ->
+            if abs_float x > 1e9 then error "Angle exceeds 1e9 radians";
+            x, Float.pi /. 2., 2. *. Float.epsilon *. abs_float x
+      in
+      let n = Float.round (a /. quarter) in
+      if abs_float (a -. n *. quarter) <= tolerance then
+        Some ((int_of_float n mod 4 + 4) mod 4)
+      else None
+    in
+    let radians x =
+      match mode with Rad -> x | Deg -> mod_float x 360. *. (Float.pi /. 180.)
+    in
     let call fn x =
       match fn with
-      | Sin -> sin (radians x)
-      | Cos -> cos (radians x)
+      | Sin ->
+          (match angle x with
+           | Some q -> [|0.; 1.; 0.; -1.|].(q)
+           | None -> sin (radians x))
+      | Cos ->
+          (match angle x with
+           | Some q -> [|1.; 0.; -1.; 0.|].(q)
+           | None -> cos (radians x))
       | Tan ->
-          let half = match mode with Deg -> 180. | Rad -> Float.pi in
-          if abs_float (mod_float x half) = half /. 2. then error "Tangent is undefined";
-          tan (radians x)
+          (match angle x with
+           | Some (1 | 3) -> error "Tangent is undefined"
+           | Some _ -> 0.
+           | None -> tan (radians x))
       | Asin -> output (asin x) | Acos -> output (acos x) | Atan -> output (atan x)
       | Sqrt -> sqrt x | Square -> x *. x | Inv -> divide 1. x
       | Fact ->
