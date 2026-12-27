@@ -1,3 +1,5 @@
+mod keypad;
+
 use calc_gui::{Angle, LIMIT, display, session::Session};
 use eframe::egui::{
     self, Align, Align2, Button, Color32, Context, Event, FontId, Frame, Id, Key, Layout, Margin,
@@ -19,6 +21,7 @@ const ALERT: Color32 = Color32::from_rgb(255, 142, 130);
 #[derive(Default)]
 struct Calc {
     session: Session,
+    pending: Option<Event>,
 }
 
 fn editor() -> Id {
@@ -95,6 +98,9 @@ impl Calc {
         // Drain command keys once, independent of the editor's focus transition.
         // All normal text and editing commands stay in egui's native event stream.
         ctx.input_mut(|input| {
+            if let Some(event) = self.pending.take() {
+                input.events.insert(0, event);
+            }
             input.events.retain(|event| {
                 match event {
                     Event::Key {
@@ -252,6 +258,11 @@ impl Calc {
                     .corner_radius(7)
                     .inner_margin(13)
                     .show(ui, |ui| self.readout(ui));
+                ui.add_space(10.);
+                if let Some(event) = keypad::show(ui) {
+                    self.pending = Some(event);
+                    ctx.request_repaint();
+                }
             });
     }
 }
@@ -298,6 +309,42 @@ mod tests {
         let _ = ctx.run(input, |ctx| app.show(ctx));
     }
 
+    fn click(ctx: &Context, app: &mut Calc, x: f32, y: f32) {
+        let pos = pos2(x, y);
+        for pressed in [true, false] {
+            frame(
+                ctx,
+                app,
+                vec![
+                    Event::PointerMoved(pos),
+                    Event::PointerButton {
+                        pos,
+                        button: egui::PointerButton::Primary,
+                        pressed,
+                        modifiers: Default::default(),
+                    },
+                ],
+            );
+        }
+        frame(ctx, app, vec![]);
+    }
+
+    #[test]
+    fn keypad_inserts_at_the_keyboard_caret() {
+        let ctx = Context::default();
+        let mut app = Calc::default();
+        frame(&ctx, &mut app, vec![Event::Text("1+3".into())]);
+        frame(
+            &ctx,
+            &mut app,
+            vec![key(Key::ArrowLeft, true), key(Key::ArrowLeft, false)],
+        );
+        // The numeric keys occupy the right four columns.
+        click(&ctx, &mut app, 469., 381.);
+        assert_eq!(app.session.expression, "1+23");
+        click(&ctx, &mut app, 520., 468.);
+        assert_eq!(app.session.ans(), Some(24.));
+    }
     fn key(key: Key, pressed: bool) -> Event {
         Event::Key {
             key,
